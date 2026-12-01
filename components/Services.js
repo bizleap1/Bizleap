@@ -3,18 +3,6 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Playfair_Display, Inter } from "next/font/google";
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  style: ["normal", "italic"],
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
 
 function ServiceIcon({ type }) {
   const iconProps = {
@@ -134,7 +122,7 @@ export const SERVICES_DATA = [
 
 export default function ServicesSection() {
   return (
-    <section className={`py-16 sm:py-24 md:py-32 bg-black text-white overflow-hidden relative ${inter.className}`} id="services">
+    <section className="py-16 sm:py-24 md:py-32 bg-black text-white overflow-hidden relative font-[family-name:var(--font-inter)]" id="services">
       {/* Background Ambience */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-yellow-500/5 blur-[140px] rounded-full pointer-events-none" />
 
@@ -153,7 +141,7 @@ export default function ServicesSection() {
               Our Services
             </span>
           </div>
-          <h2 className={`text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] ${playfair.className}`}>
+          <h2 className={`text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] font-[family-name:var(--font-playfair)]`}>
             Experience our digital <span className="text-[#FFC000] italic font-medium">solutions.</span>
           </h2>
           <p className="text-gray-400 text-sm sm:text-base md:text-lg max-w-2xl font-light leading-relaxed">
@@ -191,7 +179,7 @@ export default function ServicesSection() {
                       </span>
 
                       {/* Title */}
-                      <h3 className={`text-2xl sm:text-4xl md:text-5xl lg:text-[44px] font-bold leading-[1.15] mb-3 sm:mb-5 text-white tracking-tight ${playfair.className}`}>
+                      <h3 className={`text-2xl sm:text-4xl md:text-5xl lg:text-[44px] font-bold leading-[1.15] mb-3 sm:mb-5 text-white tracking-tight font-[family-name:var(--font-playfair)]`}>
                         <span className="block">{service.titleLine1}</span>
                         <span className="block">{service.titleLine2}</span>
                       </h3>

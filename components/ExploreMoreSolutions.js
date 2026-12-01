@@ -4,13 +4,6 @@ import Link from "next/link"
 import { motion } from "framer-motion"
 import { FiArrowRight } from "react-icons/fi"
 import { Code2, Palette, Megaphone, Search, Settings } from "lucide-react"
-import { Playfair_Display } from "next/font/google"
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  style: ["normal", "italic"],
-})
 
 const ALL_SERVICES = [
   {
@@ -115,7 +108,7 @@ export default function ExploreMoreSolutions({ currentSlug = "" }) {
 
         <ScrollReveal delay={0.1}>
           <div className="max-w-3xl mb-12">
-            <h2 className={`font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight mb-4 ${playfair.className}`}>
+            <h2 className={`font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight mb-4 font-[family-name:var(--font-playfair)]`}>
               Your brand,{" "}
               <span className="font-serif italic font-light text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-yellow-400 to-yellow-600">
                 {meta.tagline}
@@ -146,7 +139,7 @@ export default function ExploreMoreSolutions({ currentSlug = "" }) {
                       <Icon className="w-6 h-6 sm:w-7 sm:h-7 stroke-[1.6]" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className={`font-serif text-lg sm:text-xl lg:text-2xl font-bold text-white group-hover:text-yellow-400 transition-colors ${playfair.className}`}>
+                      <h3 className={`font-serif text-lg sm:text-xl lg:text-2xl font-bold text-white group-hover:text-yellow-400 transition-colors font-[family-name:var(--font-playfair)]`}>
                         {solution.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-gray-400 mt-1.5 font-normal leading-relaxed font-sans">

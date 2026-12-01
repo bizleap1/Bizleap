@@ -6,18 +6,6 @@ import Image from "next/image"
 import Link from "next/link"
 import ExploreMoreSolutions from "../components/ExploreMoreSolutions"
 import { FiArrowRight, FiArrowUpRight, FiSearch, FiBarChart2, FiTrendingUp, FiGlobe, FiTool, FiTarget, FiZap, FiShield } from "react-icons/fi"
-import { Playfair_Display, Inter } from "next/font/google"
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  style: ["normal", "italic"],
-})
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-})
 
 // ------------------- InView Scroll Reveal -------------------
 function ScrollReveal({ children, delay = 0, className = "" }) {
@@ -415,7 +403,7 @@ export default function SEOAuditsService() {
           }}
         />
       </Head>
-      <main className={`bg-black text-white min-h-screen ${inter.className}`}>
+      <main className={`bg-black text-white min-h-screen font-[family-name:var(--font-inter)]`}>
         {/* Hero Section with Charcoal Backdrop and Cream Audit Report */}
         <section className="relative min-h-[82vh] lg:min-h-[860px] flex items-center pt-32 lg:pt-36 pb-20 px-6 sm:px-8 lg:px-16 overflow-hidden bg-black text-white">
           {/* Full-bleed Background Image */}
@@ -916,7 +904,7 @@ export default function SEOAuditsService() {
                     DIAGNOSTIC BENCHMARKS
                   </span>
                 </div>
-                <h2 className={`font-serif font-bold text-3xl sm:text-4xl lg:text-[46px] text-white tracking-tight leading-[1.1] ${playfair.className}`}>
+                <h2 className={`font-serif font-bold text-3xl sm:text-4xl lg:text-[46px] text-white tracking-tight leading-[1.1] font-[family-name:var(--font-playfair)]`}>
                   Common issues{" "}
                   <span className="font-serif italic font-light text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-yellow-400 to-yellow-600">
                     we identify & fix.
@@ -955,7 +943,7 @@ export default function SEOAuditsService() {
                     </span>
                   </div>
 
-                  <h3 className={`font-serif text-2xl sm:text-[28px] font-bold text-white mb-2.5 tracking-tight ${playfair.className}`}>
+                  <h3 className={`font-serif text-2xl sm:text-[28px] font-bold text-white mb-2.5 tracking-tight font-[family-name:var(--font-playfair)]`}>
                     Technical & Speed Bottlenecks
                   </h3>
                   <p className="font-sans text-gray-400 text-xs sm:text-sm leading-relaxed mb-6 font-light">
@@ -1030,7 +1018,7 @@ export default function SEOAuditsService() {
                     </span>
                   </div>
 
-                  <h3 className={`font-serif text-2xl sm:text-[28px] font-bold text-white mb-2.5 tracking-tight ${playfair.className}`}>
+                  <h3 className={`font-serif text-2xl sm:text-[28px] font-bold text-white mb-2.5 tracking-tight font-[family-name:var(--font-playfair)]`}>
                     SEO, Content & Keyword Gaps
                   </h3>
                   <p className="font-sans text-gray-400 text-xs sm:text-sm leading-relaxed mb-6 font-light">

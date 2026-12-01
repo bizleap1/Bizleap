@@ -5,21 +5,9 @@ import Head from "next/head"
 import { motion, AnimatePresence, useInView, useReducedMotion } from "framer-motion"
 import Image from "next/image"
 import Link from "next/link"
-import { Playfair_Display, Inter } from "next/font/google"
 import { FiArrowRight, FiArrowUpRight, FiPlay, FiLayers, FiX, FiEye } from "react-icons/fi"
 import { FaInstagram, FaFacebookF, FaLinkedinIn, FaYoutube } from "react-icons/fa6"
 import { Code2, Palette, Search, Settings } from "lucide-react"
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  style: ["normal", "italic"],
-})
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-})
 
 // ------------------- Scroll Reveal Component -------------------
 function ScrollReveal({ children, delay = 0, y = 20, duration = 0.5, className = "" }) {
@@ -347,7 +335,7 @@ export default function SocialMediaMarketingService() {
         />
       </Head>
 
-      <main className={`bg-black text-white min-h-screen ${inter.className}`}>
+      <main className={`bg-black text-white min-h-screen font-[family-name:var(--font-inter)]`}>
         {/* ========================================================= */}
         {/* 1. HERO SECTION WITH PROPER FULL-BLEED BACKGROUND IMAGE   */}
         {/* ========================================================= */}
@@ -381,7 +369,7 @@ export default function SocialMediaMarketingService() {
               </ScrollReveal>
 
               <ScrollReveal delay={0.1}>
-                <h1 className={`font-serif text-5xl sm:text-6xl lg:text-[72px] font-bold tracking-tight text-white leading-[1.08] mb-6 ${playfair.className}`}>
+                <h1 className={`font-serif text-5xl sm:text-6xl lg:text-[72px] font-bold tracking-tight text-white leading-[1.08] mb-6 font-[family-name:var(--font-playfair)]`}>
                   Stop the scroll.<br />
                   Start a<br />
                   <span className="font-serif italic font-medium text-[#FFC000]">conversation.</span>
@@ -494,7 +482,7 @@ export default function SocialMediaMarketingService() {
                   </div>
                 </ScrollReveal>
                 <ScrollReveal delay={0.1}>
-                  <h2 className={`font-serif text-4xl sm:text-5xl lg:text-[56px] font-bold text-white tracking-tight leading-[1.08] ${playfair.className}`}>
+                  <h2 className={`font-serif text-4xl sm:text-5xl lg:text-[56px] font-bold text-white tracking-tight leading-[1.08] font-[family-name:var(--font-playfair)]`}>
                     Your social presence.<br />
                     Built with <span className="font-serif italic font-medium text-[#FFC000]">purpose.</span>
                   </h2>
@@ -532,7 +520,7 @@ export default function SocialMediaMarketingService() {
                             {item.num}
                           </span>
                           <div className="flex-1 min-w-0">
-                            <h3 className={`font-sans text-xl sm:text-2xl font-bold text-white group-hover:text-[#FFC000] transition-colors leading-snug ${inter.className}`}>
+                            <h3 className={`font-sans text-xl sm:text-2xl font-bold text-white group-hover:text-[#FFC000] transition-colors leading-snug font-[family-name:var(--font-inter)]`}>
                               {item.title}
                             </h3>
                             <p className="font-sans text-xs sm:text-sm text-gray-400 leading-relaxed mt-1.5 max-w-md">
@@ -574,7 +562,7 @@ export default function SocialMediaMarketingService() {
                             {item.num}
                           </span>
                           <div className="flex-1 min-w-0">
-                            <h3 className={`font-sans text-xl sm:text-2xl font-bold text-white group-hover:text-[#FFC000] transition-colors leading-snug ${inter.className}`}>
+                            <h3 className={`font-sans text-xl sm:text-2xl font-bold text-white group-hover:text-[#FFC000] transition-colors leading-snug font-[family-name:var(--font-inter)]`}>
                               {item.title}
                             </h3>
                             <p className="font-sans text-xs sm:text-sm text-gray-400 leading-relaxed mt-1.5 max-w-md">
@@ -616,7 +604,7 @@ export default function SocialMediaMarketingService() {
                             {item.num}
                           </span>
                           <div className="flex-1 min-w-0">
-                            <h3 className={`font-sans text-xl sm:text-2xl font-bold text-white group-hover:text-[#FFC000] transition-colors leading-snug ${inter.className}`}>
+                            <h3 className={`font-sans text-xl sm:text-2xl font-bold text-white group-hover:text-[#FFC000] transition-colors leading-snug font-[family-name:var(--font-inter)]`}>
                               {item.title}
                             </h3>
                             <p className="font-sans text-xs sm:text-sm text-gray-400 leading-relaxed mt-1.5 max-w-md">
@@ -671,7 +659,7 @@ export default function SocialMediaMarketingService() {
                   OUR EXPERTISE
                 </span>
               </div>
-              <h2 className={`font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[48px] font-bold text-white tracking-tight leading-tight ${playfair.className}`}>
+              <h2 className={`font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[48px] font-bold text-white tracking-tight leading-tight font-[family-name:var(--font-playfair)]`}>
                 Different platforms.{" "}
                 <span className="font-serif italic font-medium text-[#FFC000] whitespace-nowrap">
                   One clear voice.
@@ -723,7 +711,7 @@ export default function SocialMediaMarketingService() {
                     <p className="font-sans text-xs sm:text-[13px] font-semibold tracking-[0.22em] text-[#FFC000] uppercase mb-3">
                       {expertisePlatforms[activeExpertiseTab].eyebrow}
                     </p>
-                    <h3 className={`font-serif text-3xl sm:text-4xl lg:text-[44px] font-bold text-white tracking-tight leading-[1.1] mb-5 ${playfair.className}`}>
+                    <h3 className={`font-serif text-3xl sm:text-4xl lg:text-[44px] font-bold text-white tracking-tight leading-[1.1] mb-5 font-[family-name:var(--font-playfair)]`}>
                       {expertisePlatforms[activeExpertiseTab].headlineMain} <br />
                       <span className="font-serif italic font-medium text-[#FFC000]">
                         {expertisePlatforms[activeExpertiseTab].headlineAccent}
@@ -840,7 +828,7 @@ export default function SocialMediaMarketingService() {
                   </div>
                 </ScrollReveal>
                 <ScrollReveal delay={0.1}>
-                  <h2 className={`font-serif text-4xl sm:text-5xl lg:text-[56px] font-bold text-white tracking-tight leading-[1.08] ${playfair.className}`}>
+                  <h2 className={`font-serif text-4xl sm:text-5xl lg:text-[56px] font-bold text-white tracking-tight leading-[1.08] font-[family-name:var(--font-playfair)]`}>
                     Content that earns<br />
                     <span className="font-serif italic font-medium text-[#FFC000]">attention.</span>
                   </h2>
@@ -916,7 +904,7 @@ export default function SocialMediaMarketingService() {
 
                     {/* Card Body */}
                     <div className="p-4 sm:p-5 flex-1 flex flex-col justify-start bg-[#0a0a0c]">
-                      <h3 className={`font-sans text-base sm:text-lg font-bold text-white group-hover:text-[#FFC000] transition-colors leading-snug ${inter.className}`}>
+                      <h3 className={`font-sans text-base sm:text-lg font-bold text-white group-hover:text-[#FFC000] transition-colors leading-snug font-[family-name:var(--font-inter)]`}>
                         {format.title}
                       </h3>
                       <p className="font-sans text-xs text-gray-400 mt-1.5 leading-relaxed">
@@ -959,7 +947,7 @@ export default function SocialMediaMarketingService() {
 
             {/* Headline: A clear plan. A consistent rhythm. */}
             <ScrollReveal delay={0.1}>
-              <h2 className={`font-serif text-3xl sm:text-5xl lg:text-[54px] font-bold text-white tracking-tight leading-[1.08] mb-12 sm:mb-16 ${playfair.className}`}>
+              <h2 className={`font-serif text-3xl sm:text-5xl lg:text-[54px] font-bold text-white tracking-tight leading-[1.08] mb-12 sm:mb-16 font-[family-name:var(--font-playfair)]`}>
                 A clear plan. A consistent <span className="font-serif italic font-medium text-[#FFC000]">rhythm.</span>
               </h2>
             </ScrollReveal>
@@ -981,7 +969,7 @@ export default function SocialMediaMarketingService() {
                   }`}
                 >
                   {/* Large Serif Number */}
-                  <div className={`font-serif text-5xl sm:text-6xl text-[#52525b] font-normal leading-none mb-3 select-none ${playfair.className}`}>
+                  <div className={`font-serif text-5xl sm:text-6xl text-[#52525b] font-normal leading-none mb-3 select-none font-[family-name:var(--font-playfair)]`}>
                     {step.num}
                   </div>
 
@@ -992,7 +980,7 @@ export default function SocialMediaMarketingService() {
                   </div>
 
                   {/* Step Title */}
-                  <h3 className={`font-sans text-lg sm:text-xl font-bold text-white mb-2 leading-tight tracking-tight ${inter.className}`}>
+                  <h3 className={`font-sans text-lg sm:text-xl font-bold text-white mb-2 leading-tight tracking-tight font-[family-name:var(--font-inter)]`}>
                     {step.title}
                   </h3>
 
@@ -1023,7 +1011,7 @@ export default function SocialMediaMarketingService() {
 
             <ScrollReveal delay={0.1}>
               <div className="max-w-3xl mb-12">
-                <h2 className={`font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight mb-4 ${playfair.className}`}>
+                <h2 className={`font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight mb-4 font-[family-name:var(--font-playfair)]`}>
                   Your brand, <span className="font-serif italic font-light text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-yellow-400 to-yellow-600">beyond social.</span>
                 </h2>
                 <p className="text-gray-400 text-sm sm:text-base leading-relaxed font-sans">
@@ -1047,7 +1035,7 @@ export default function SocialMediaMarketingService() {
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2.5 flex-wrap">
-                        <h3 className={`font-serif text-lg sm:text-xl lg:text-2xl font-bold text-white group-hover:text-yellow-400 transition-colors ${playfair.className}`}>
+                        <h3 className={`font-serif text-lg sm:text-xl lg:text-2xl font-bold text-white group-hover:text-yellow-400 transition-colors font-[family-name:var(--font-playfair)]`}>
                           Development Services
                         </h3>
                         <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-yellow-400 bg-yellow-400/10 border border-yellow-400/25 px-2 py-0.5 rounded-md font-sans">
@@ -1076,7 +1064,7 @@ export default function SocialMediaMarketingService() {
                       <Palette className="w-6 h-6 sm:w-7 sm:h-7 stroke-[1.6]" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className={`font-serif text-lg sm:text-xl lg:text-2xl font-bold text-white group-hover:text-yellow-400 transition-colors ${playfair.className}`}>
+                      <h3 className={`font-serif text-lg sm:text-xl lg:text-2xl font-bold text-white group-hover:text-yellow-400 transition-colors font-[family-name:var(--font-playfair)]`}>
                         Brand Identity Design
                       </h3>
                       <p className="text-xs sm:text-sm text-gray-400 mt-1.5 font-normal leading-relaxed">
@@ -1101,7 +1089,7 @@ export default function SocialMediaMarketingService() {
                       <Search className="w-6 h-6 sm:w-7 sm:h-7 stroke-[1.6]" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className={`font-serif text-lg sm:text-xl lg:text-2xl font-bold text-white group-hover:text-yellow-400 transition-colors ${playfair.className}`}>
+                      <h3 className={`font-serif text-lg sm:text-xl lg:text-2xl font-bold text-white group-hover:text-yellow-400 transition-colors font-[family-name:var(--font-playfair)]`}>
                         SEO & website audits
                       </h3>
                       <p className="text-xs sm:text-sm text-gray-400 mt-1.5 font-normal leading-relaxed">
@@ -1126,7 +1114,7 @@ export default function SocialMediaMarketingService() {
                       <Settings className="w-6 h-6 sm:w-7 sm:h-7 stroke-[1.6]" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className={`font-serif text-lg sm:text-xl lg:text-2xl font-bold text-white group-hover:text-yellow-400 transition-colors ${playfair.className}`}>
+                      <h3 className={`font-serif text-lg sm:text-xl lg:text-2xl font-bold text-white group-hover:text-yellow-400 transition-colors font-[family-name:var(--font-playfair)]`}>
                         AI & automation
                       </h3>
                       <p className="text-xs sm:text-sm text-gray-400 mt-1.5 font-normal leading-relaxed">

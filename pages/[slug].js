@@ -2,7 +2,6 @@ import { useState } from "react";
 import Head from "next/head";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Playfair_Display, Inter } from "next/font/google";
 import {
   FiArrowRight,
   FiArrowUpRight,
@@ -13,17 +12,6 @@ import {
   FiBriefcase,
 } from "react-icons/fi";
 import { SEO_LANDING_PAGES, getLandingPage } from "../data/seoLandingPages";
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  style: ["normal", "italic"],
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
 
 function ScrollReveal({ children, delay = 0, className = "" }) {
   return (
@@ -234,7 +222,7 @@ export default function SeoLandingPage({ page, relatedPages }) {
         />
       </Head>
 
-      <div className={`bg-black text-white min-h-screen ${inter.className}`}>
+      <div className="bg-black text-white min-h-screen font-[family-name:var(--font-inter)]">
         {/* Hero & Intro Section */}
         <section className="relative pt-32 lg:pt-36 pb-14 sm:pb-16 px-6 sm:px-8 lg:px-12 overflow-hidden">
           <div className="absolute -top-20 right-0 w-[460px] h-[460px] bg-[#FFC000]/[0.05] rounded-full blur-[130px] pointer-events-none" />
@@ -276,7 +264,7 @@ export default function SeoLandingPage({ page, relatedPages }) {
             {/* H1 */}
             <ScrollReveal delay={0.05}>
               <h1
-                className={`text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.08] max-w-4xl mb-6 ${playfair.className}`}
+                className={`text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.08] max-w-4xl mb-6 font-[family-name:var(--font-playfair)]`}
               >
                 {page.h1}
               </h1>
@@ -330,7 +318,7 @@ export default function SeoLandingPage({ page, relatedPages }) {
                       </div>
                       <div>
                         <p
-                          className={`text-2xl sm:text-3xl font-bold text-[#FFC000] mb-1.5 ${playfair.className}`}
+                          className={`text-2xl sm:text-3xl font-bold text-[#FFC000] mb-1.5 font-[family-name:var(--font-playfair)]`}
                         >
                           {stat.value}
                         </p>
@@ -362,7 +350,7 @@ export default function SeoLandingPage({ page, relatedPages }) {
                       </span>
                     </div>
                     <h2
-                      className={`text-3xl sm:text-4xl font-bold text-white tracking-tight leading-[1.15] ${playfair.className}`}
+                      className={`text-3xl sm:text-4xl font-bold text-white tracking-tight leading-[1.15] font-[family-name:var(--font-playfair)]`}
                     >
                       {section.heading}
                     </h2>
@@ -431,7 +419,7 @@ export default function SeoLandingPage({ page, relatedPages }) {
                     HOW WE WORK
                   </span>
                   <h2
-                    className={`text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight ${playfair.className}`}
+                    className={`text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight font-[family-name:var(--font-playfair)]`}
                   >
                     Our structured{" "}
                     <span className="text-[#FFC000] italic">workflow.</span>
@@ -493,7 +481,7 @@ export default function SeoLandingPage({ page, relatedPages }) {
                       WHY BIZLEAP
                     </span>
                     <h2
-                      className={`text-3xl sm:text-4xl font-bold text-white tracking-tight leading-[1.15] ${playfair.className}`}
+                      className={`text-3xl sm:text-4xl font-bold text-white tracking-tight leading-[1.15] font-[family-name:var(--font-playfair)]`}
                     >
                       Built in Nagpur.{" "}
                       <span className="text-[#FFC000] italic">
@@ -549,7 +537,7 @@ export default function SeoLandingPage({ page, relatedPages }) {
                   FREQUENTLY ASKED QUESTIONS
                 </span>
                 <h2
-                  className={`text-3xl sm:text-4xl font-bold text-white tracking-tight ${playfair.className}`}
+                  className={`text-3xl sm:text-4xl font-bold text-white tracking-tight font-[family-name:var(--font-playfair)]`}
                 >
                   Clear answers before we begin.
                 </h2>
@@ -609,7 +597,7 @@ export default function SeoLandingPage({ page, relatedPages }) {
                   RELATED CAPABILITIES &amp; LOCATIONS
                 </span>
                 <h2
-                  className={`text-2xl sm:text-3xl font-bold text-white tracking-tight ${playfair.className}`}
+                  className={`text-2xl sm:text-3xl font-bold text-white tracking-tight font-[family-name:var(--font-playfair)]`}
                 >
                   Explore more ways Bizleap supports growth.
                 </h2>

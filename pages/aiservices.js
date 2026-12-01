@@ -5,7 +5,6 @@ import Head from "next/head";
 import { motion } from "framer-motion"
 import Image from "next/image"
 import Link from "next/link"
-import { Playfair_Display } from "next/font/google"
 import { FiCheck, FiArrowRight, FiArrowUpRight, FiCpu, FiBarChart2, FiZap, FiSettings, FiStar, FiSearch, FiLink, FiDatabase, FiSmile, FiActivity, FiCloud, FiLayers, FiBox } from "react-icons/fi"
 import { Code2, Megaphone, Search, Palette } from "lucide-react"
 import {
@@ -15,12 +14,6 @@ import {
   SiPytorch,
   SiClaude,
 } from "react-icons/si"
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  style: ["normal", "italic"],
-})
 
 // ------------------- Badge Component -------------------
 function Badge({ children, variant = "secondary", className = "" }) {
