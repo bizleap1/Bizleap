@@ -168,6 +168,25 @@ export default function SeoLandingPage({ page, relatedPages }) {
     ],
   };
 
+  const webPageSpeakableSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: page.h1,
+    description: page.metaDescription,
+    isPartOf: {
+      "@id": "https://www.bizleap.in/#website",
+    },
+    about: {
+      "@id": `${canonicalUrl}#service`,
+    },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "#quick-answer"],
+    },
+  };
+
   return (
     <>
       <Head>
@@ -220,6 +239,12 @@ export default function SeoLandingPage({ page, relatedPages }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(webPageSpeakableSchema),
+          }}
+        />
       </Head>
 
       <div className="bg-black text-white min-h-screen font-[family-name:var(--font-inter)]">
@@ -270,12 +295,42 @@ export default function SeoLandingPage({ page, relatedPages }) {
               </h1>
             </ScrollReveal>
 
+            {/* Quick Answer (AEO/GEO) */}
+            {page.quickAnswer && (
+              <ScrollReveal delay={0.08}>
+                <div
+                  id="quick-answer"
+                  className="max-w-4xl mb-8 p-5 sm:p-6 rounded-2xl bg-[#0B0D12] border border-[#FFC000]/30 relative overflow-hidden"
+                >
+                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#FFC000]" />
+                  <p className="text-[11px] font-bold tracking-[0.22em] text-[#FFC000] uppercase mb-2">
+                    Quick Answer
+                  </p>
+                  <p className="text-gray-200 text-sm sm:text-base leading-relaxed">
+                    {page.quickAnswer}
+                  </p>
+                </div>
+              </ScrollReveal>
+            )}
+
             {/* Intro Paragraphs */}
             <ScrollReveal delay={0.1}>
               <div className="space-y-4 max-w-4xl text-gray-300 text-base sm:text-lg leading-relaxed mb-8">
                 {page.intro.map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}
+                {page.specialistCallout && (
+                  <p className="text-gray-200 text-base sm:text-lg leading-relaxed pt-1">
+                    {page.specialistCallout.prefix}
+                    <Link
+                      href={page.specialistCallout.href}
+                      className="text-[#FFC000] font-semibold hover:underline"
+                    >
+                      {page.specialistCallout.name}
+                    </Link>
+                    {page.specialistCallout.suffix}
+                  </p>
+                )}
               </div>
             </ScrollReveal>
 
@@ -331,6 +386,32 @@ export default function SeoLandingPage({ page, relatedPages }) {
                 );
               })}
             </div>
+
+            {/* Key Facts <dl> */}
+            {page.keyFacts && page.keyFacts.length > 0 && (
+              <ScrollReveal delay={0.1}>
+                <div className="mt-6 p-6 sm:p-8 rounded-2xl bg-[#0B0D12] border border-white/[0.08]">
+                  <p className="text-xs font-bold tracking-[0.22em] text-[#FFC000] uppercase mb-5">
+                    Key Facts
+                  </p>
+                  <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
+                    {page.keyFacts.map((fact) => (
+                      <div
+                        key={fact.label}
+                        className="border-l border-[#FFC000]/40 pl-4"
+                      >
+                        <dt className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">
+                          {fact.label}
+                        </dt>
+                        <dd className="text-sm sm:text-[15px] text-gray-100 leading-relaxed">
+                          {fact.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </ScrollReveal>
+            )}
           </div>
         </section>
 
@@ -421,8 +502,8 @@ export default function SeoLandingPage({ page, relatedPages }) {
                   <h2
                     className={`text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight font-[family-name:var(--font-playfair)]`}
                   >
-                    Our structured{" "}
-                    <span className="text-[#FFC000] italic">workflow.</span>
+                    How does Bizleap{" "}
+                    <span className="text-[#FFC000] italic">work?</span>
                   </h2>
                 </div>
                 <p className="text-sm sm:text-base text-gray-400 max-w-md leading-relaxed">
@@ -483,9 +564,9 @@ export default function SeoLandingPage({ page, relatedPages }) {
                     <h2
                       className={`text-3xl sm:text-4xl font-bold text-white tracking-tight leading-[1.15] font-[family-name:var(--font-playfair)]`}
                     >
-                      Built in Nagpur.{" "}
+                      Why choose Bizleap{" "}
                       <span className="text-[#FFC000] italic">
-                        Trusted by 350+ brands.
+                        in Nagpur &amp; across India?
                       </span>
                     </h2>
                     <p className="text-gray-300 text-base leading-relaxed">
@@ -539,7 +620,7 @@ export default function SeoLandingPage({ page, relatedPages }) {
                 <h2
                   className={`text-3xl sm:text-4xl font-bold text-white tracking-tight font-[family-name:var(--font-playfair)]`}
                 >
-                  Clear answers before we begin.
+                  What should you know before getting started?
                 </h2>
               </div>
             </ScrollReveal>
@@ -599,7 +680,7 @@ export default function SeoLandingPage({ page, relatedPages }) {
                 <h2
                   className={`text-2xl sm:text-3xl font-bold text-white tracking-tight font-[family-name:var(--font-playfair)]`}
                 >
-                  Explore more ways Bizleap supports growth.
+                  Which related services and locations does Bizleap serve?
                 </h2>
               </div>
               <Link

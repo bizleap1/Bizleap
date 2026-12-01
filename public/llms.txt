@@ -1,0 +1,57 @@
+# Bizleap (BizLeap India Pvt. Ltd.)
+
+> BizLeap India Pvt. Ltd. (Bizleap) is a full-service digital marketing and technology agency headquartered at 2 Wardha Road, Sawarkar Nagar, Nagpur 440015, Maharashtra, India. Backed by a 35+ member multidisciplinary team, Bizleap has worked with 350+ brands across Maharashtra, Gujarat, Delhi, Karnataka, and West Bengal—including Britannia, Honda, Tunwal E-Motors, ECE India, and TONI&GUY.
+
+## Core Agency Pages
+
+- [Home](https://www.bizleap.in/): Overview of Bizleap's design, marketing, SEO, web engineering, and AI services.
+- [About Bizleap](https://www.bizleap.in/about): Agency story, leadership philosophy, and Nagpur headquarters overview.
+- [All Services](https://www.bizleap.in/services): Summary of core digital marketing, branding, web, SEO, and AI capabilities.
+- [Portfolio & Work](https://www.bizleap.in/work): Case studies and client work across FMCG, automotive, hospitality, education, real estate, and retail.
+- [Free SEO Audit Tool](https://www.bizleap.in/free-seo-audit): Free automated website audit checking SEO, technical health, and Core Web Vitals.
+- [Creators Network](https://www.bizleap.in/creators): Influencer and creator collaboration network for regional and national campaigns.
+- [Team](https://www.bizleap.in/team): Leadership and specialists across marketing, design, engineering, and operations.
+- [Contact](https://www.bizleap.in/contact): Enquiry form, email (bizleapinc@gmail.com), and Nagpur studio contact information.
+
+## Main Service Pages
+
+- [UI/UX & Web Design](https://www.bizleap.in/webdesign): Custom website design, Next.js web engineering, prototypes, and conversion-focused UI/UX.
+- [Brand Identity Design](https://www.bizleap.in/brandidentity): Brand positioning, logo systems, visual identity guidelines, and collateral design.
+- [Social Media Marketing](https://www.bizleap.in/socialmedia): Instagram Reels, editorial content systems, social media management, and paid social campaigns.
+- [SEO & Website Audits](https://www.bizleap.in/seowebsite): Technical SEO audits, Core Web Vitals optimization, keyword strategy, and search visibility.
+- [AI Services & Automation](https://www.bizleap.in/aiservices): Custom AI workflows, chatbots, and intelligent business process automation.
+
+## Specialized Service & Regional Landing Pages
+
+- [Digital Marketing Agency in Maharashtra](https://www.bizleap.in/best-digital-marketing-agency-in-maharashtra): Integrated SEO, social media, branding, web, and paid acquisition across Maharashtra.
+- [Digital Marketing Agency in Vidarbha](https://www.bizleap.in/digital-marketing-agency-in-vidarbha): Regional marketing services across Amravati, Akola, Chandrapur, Wardha, Yavatmal, Gondia, Bhandara, and Washim.
+- [Digital Marketing Agency in Nagpur](https://www.bizleap.in/digital-marketing-agency-in-nagpur): Full-service digital studio headquartered at 2 Wardha Road, Sawarkar Nagar, Nagpur 440015.
+- [SEO Company in Nagpur](https://www.bizleap.in/seo-company-in-nagpur): Technical SEO, local Google Business Profile visibility, and website audits in Nagpur.
+- [Social Media Marketing Agency](https://www.bizleap.in/social-media-marketing-agency): Organic content production, Instagram management, and Meta social advertising led by Praveer Tarudkar.
+- [PPC Advertising Agency](https://www.bizleap.in/ppc-advertising-agency): Google Search, YouTube, Meta Ads, and mobile app campaigns with in-house landing page design.
+- [Meta Ads Agency in Nagpur](https://www.bizleap.in/meta-ads-agency-in-nagpur): Facebook and Instagram advertising across Nagpur and Vidarbha led by Meta Ads Specialist & Web Developer Praveer Tarudkar.
+- [Branding & Brand Management Agency](https://www.bizleap.in/branding-agency): Visual identity architecture, verbal positioning, packaging, and brand governance.
+- [Content Marketing Agency](https://www.bizleap.in/content-marketing-agency): Search-led editorial strategy, B2B/B2C copywriting, and multi-format content repurposing.
+- [Ecommerce Digital Marketing Agency](https://www.bizleap.in/ecommerce-digital-marketing-agency): Storefront conversion UX, product schema SEO, catalog feeds, and D2C paid acquisition.
+- [Digital Marketing for Small Businesses](https://www.bizleap.in/digital-marketing-for-small-businesses): Phased website, local SEO, social media, and lead-generation support for growing businesses.
+- [Digital Strategy Company](https://www.bizleap.in/digital-strategy-company): Omnichannel customer journey architecture, martech sequencing, and quarterly growth roadmaps.
+
+## Authors & Specialists
+
+- [Akshat Soni](https://www.bizleap.in/authors/akshat-soni): Co-Founder & CEO, Lead Designer & Strategist at Bizleap focusing on B2B design and conversion strategy.
+- [Kaushal B](https://www.bizleap.in/authors/kaushal-b): Co-Founder & CTO, Growth Specialist & AI marketer leading enterprise automation and growth initiatives.
+- [Indrajit Kshirsagar](https://www.bizleap.in/authors/indrajit-kshirsagar): AI Specialist & General Manager Technology and Operations overseeing site architecture and technical performance.
+- [Praveer Sunil Tarudkar](https://www.bizleap.in/authors/praveer-tarudkar): Meta Ads Specialist & Web Developer at Bizleap in Nagpur; manages ₹1 lakh+ in monthly ad spend across Meta Ads and Google Ads (highest ROAS achieved on a campaign: 24.05x).
+
+## Insights & Blog Articles
+
+- [All Blogs](https://www.bizleap.in/blogs): Articles on generative AI, technical SEO, UI/UX conversion psychology, marketing automation, and omnichannel strategy.
+- [Transforming Enterprise Operations with Generative AI](https://www.bizleap.in/blogs/generative-ai-enterprise): Guide to integrating custom LLMs and AI agents into enterprise workflows.
+- [How Bizleap Automates Growth with AI Marketing](https://www.bizleap.in/blogs/automating-growth-ai-marketing): Overview of predictive lead scoring, personalization, and automated inbound marketing pipelines.
+- [Anatomy of a High-Converting B2B Web Design](https://www.bizleap.in/blogs/anatomy-high-converting-web-design): Design principles covering cognitive load management, layout hierarchy, and mobile responsiveness.
+- [Modern Technical SEO & Core Web Vitals Framework](https://www.bizleap.in/blogs/technical-seo-core-web-vitals): Technical SEO guide covering crawlability, Core Web Vitals, and structured data.
+- [Creator & Influencer Partnerships Guide](https://www.bizleap.in/blogs/creator-influencer-partnerships-guide): Framework for structuring creator collaborations that build brand trust and measurable reach.
+- [Data-Driven Omnichannel Brand Scaling](https://www.bizleap.in/blogs/data-driven-brand-scaling): How unified customer journeys and analytics align brand and performance touchpoints.
+- [Psychology of Conversions in UI/UX](https://www.bizleap.in/blogs/psychology-of-conversions-ui-ux): Practical UI/UX conversion principles for reducing friction across digital touchpoints.
+- [Scaling Engineering Teams with Agile AI](https://www.bizleap.in/blogs/scaling-dev-teams-future): Applying AI-assisted development workflows to ship digital products faster.
+- [B2B Marketing Automation Playbook](https://www.bizleap.in/blogs/marketing-automation-b2b): Structuring B2B lead nurturing workflows to support longer enterprise sales cycles.

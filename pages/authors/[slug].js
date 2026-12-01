@@ -7,7 +7,7 @@ import { AUTHORS_DATA } from "../../data/authorsData";
 import { BLOGS_DATA } from "../../data/blogsData";
 
 export async function getStaticPaths() {
-  // Only generate paths for the 3 approved authors. Aditya Sule is NOT included.
+  // Only generate paths for approved authors. Aditya Sule is NOT included.
   const paths = AUTHORS_DATA.map((author) => ({
     params: { slug: author.id },
   }));
@@ -30,15 +30,25 @@ export default function AuthorProfile({ author, authorBlogs }) {
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": `${canonicalUrl}#person`,
     "name": author.name,
+    ...(author.alternateName && { "alternateName": author.alternateName }),
     "url": canonicalUrl,
+    ...(author.image && { "image": `https://www.bizleap.in${author.image}` }),
     "jobTitle": author.role,
     "description": author.bio,
     "worksFor": {
-      "@type": "Organization",
-      "name": "Bizleap",
-      "url": "https://www.bizleap.in",
+      "@id": "https://www.bizleap.in/#organization",
     },
+    ...(author.sameAs && { "sameAs": author.sameAs }),
+    ...(author.knowsAbout && { "knowsAbout": author.knowsAbout }),
+    ...(author.alumniOf && {
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": author.alumniOf,
+      },
+    }),
+    ...(author.areaServed && { "areaServed": author.areaServed }),
   };
 
   const breadcrumbSchema = {
@@ -123,6 +133,68 @@ export default function AuthorProfile({ author, authorBlogs }) {
               <p className="text-neutral-500 text-sm mt-4">
                 {authorBlogs.length} article{authorBlogs.length !== 1 ? "s" : ""} published on Bizleap
               </p>
+
+              {(author.skills || author.brands || author.education || author.sameAs) && (
+                <div className="mt-6 pt-6 border-t border-white/10 space-y-4 text-left">
+                  {author.education && (
+                    <p className="text-sm text-neutral-300">
+                      <span className="text-neutral-500 font-semibold uppercase tracking-wider text-xs mr-2">
+                        Education:
+                      </span>
+                      {author.education}
+                    </p>
+                  )}
+                  {author.skills && author.skills.length > 0 && (
+                    <div>
+                      <p className="text-neutral-500 font-semibold uppercase tracking-wider text-xs mb-2">
+                        Core Skills
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {author.skills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-200"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {author.brands && author.brands.length > 0 && (
+                    <div>
+                      <p className="text-neutral-500 font-semibold uppercase tracking-wider text-xs mb-2">
+                        Brands Worked On
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {author.brands.map((brand) => (
+                          <span
+                            key={brand}
+                            className="px-3 py-1 rounded-full bg-yellow-400/10 border border-yellow-400/20 text-xs text-yellow-200"
+                          >
+                            {brand}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {author.sameAs && author.sameAs.length > 0 && (
+                    <div className="flex flex-wrap gap-4 pt-1 text-xs">
+                      {author.sameAs.map((profileUrl) => (
+                        <a
+                          key={profileUrl}
+                          href={profileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-yellow-400 hover:underline"
+                        >
+                          {profileUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </motion.div>
 

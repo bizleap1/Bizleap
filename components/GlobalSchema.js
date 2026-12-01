@@ -3,29 +3,117 @@ import Head from 'next/head';
 const GlobalSchema = () => {
     const siteUrl = "https://www.bizleap.in";
     const brandName = "Bizleap";
-    
+
     const schema = {
         "@context": "https://schema.org",
         "@graph": [
             {
-                "@type": "Organization",
+                "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
                 "@id": `${siteUrl}/#organization`,
                 "name": brandName,
+                "legalName": "BizLeap India Pvt. Ltd.",
+                "alternateName": "Bizleap",
                 "url": siteUrl,
+                "image": `${siteUrl}/og-image.png`,
                 "logo": {
                     "@type": "ImageObject",
                     "url": `${siteUrl}/logo.png`,
                     "width": "140",
                     "height": "50"
                 },
+                "description": "BizLeap India Pvt. Ltd. (Bizleap) is a full-service digital marketing and technology agency headquartered in Nagpur with a 35+ member team serving 350+ brands across Maharashtra, Gujarat, Delhi, Karnataka, and West Bengal.",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "2 Wardha Road, Sawarkar Nagar",
+                    "addressLocality": "Nagpur",
+                    "addressRegion": "Maharashtra",
+                    "postalCode": "440015",
+                    "addressCountry": "IN"
+                },
+                "geo": {
+                    "@type": "GeoCoordinates",
+                    "latitude": "21.107778",
+                    "longitude": "79.055833"
+                },
+                "telephone": "+91 812 812 1004",
+                "email": "bizleapinc@gmail.com",
+                "openingHoursSpecification": [
+                    {
+                        "@type": "OpeningHoursSpecification",
+                        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                        "opens": "10:00",
+                        "closes": "19:00"
+                    }
+                ],
+                "areaServed": [
+                    { "@type": "City", "name": "Nagpur" },
+                    { "@type": "Place", "name": "Vidarbha" },
+                    { "@type": "State", "name": "Maharashtra" },
+                    { "@type": "State", "name": "Gujarat" },
+                    { "@type": "State", "name": "Delhi" },
+                    { "@type": "State", "name": "Karnataka" },
+                    { "@type": "State", "name": "West Bengal" },
+                    { "@type": "Country", "name": "India" }
+                ],
+                "knowsAbout": [
+                    "SEO",
+                    "Social Media Marketing",
+                    "Meta Ads",
+                    "Google Ads",
+                    "Branding",
+                    "Web Design",
+                    "AI Automation",
+                    "Content Marketing"
+                ],
+                "founder": [
+                    {
+                        "@type": "Person",
+                        "@id": `${siteUrl}/authors/akshat-soni#person`,
+                        "name": "Akshat Soni",
+                        "jobTitle": "Co-Founder & CEO",
+                        "url": `${siteUrl}/authors/akshat-soni`,
+                        "sameAs": "https://www.linkedin.com/in/theakshatsoni/"
+                    },
+                    {
+                        "@type": "Person",
+                        "@id": `${siteUrl}/authors/kaushal-b#person`,
+                        "name": "Kaushal B",
+                        "jobTitle": "Co-Founder & CTO",
+                        "url": `${siteUrl}/authors/kaushal-b`,
+                        "sameAs": "https://www.linkedin.com/in/kaushalbanginwar"
+                    }
+                ],
+                "employee": [
+                    {
+                        "@type": "Person",
+                        "@id": `${siteUrl}/authors/indrajit-kshirsagar#person`,
+                        "name": "Indrajit Kshirsagar",
+                        "jobTitle": "AI Specialist & General Manager Technology and Operations",
+                        "url": `${siteUrl}/authors/indrajit-kshirsagar`,
+                        "sameAs": "https://www.linkedin.com/in/indrajit-kshirsagar-869430257/"
+                    },
+                    {
+                        "@type": "Person",
+                        "@id": `${siteUrl}/authors/praveer-tarudkar#person`,
+                        "name": "Praveer Sunil Tarudkar",
+                        "alternateName": "Praveer Tarudkar",
+                        "jobTitle": "Meta Ads Specialist & Web Developer, Bizleap",
+                        "url": `${siteUrl}/authors/praveer-tarudkar`,
+                        "sameAs": [
+                            "https://praveertarudkar.in",
+                            "https://www.linkedin.com/in/praveer-tarudkar-5806a936b",
+                            "https://www.instagram.com/praveer_tarudkar"
+                        ]
+                    }
+                ],
                 "sameAs": [
+                    "https://www.linkedin.com/company/bizleapinc",
                     "https://www.instagram.com/bizleap.in/",
-                    "https://www.linkedin.com/company/bizleap1/",
                     "https://www.facebook.com/bizleap.in/"
                 ],
                 "contactPoint": {
                     "@type": "ContactPoint",
-                    "telephone": "+91-70970-95152",
+                    "telephone": "+91 812 812 1004",
                     "contactType": "customer service",
                     "email": "bizleapinc@gmail.com",
                     "areaServed": "IN",
@@ -44,36 +132,6 @@ const GlobalSchema = () => {
                     "target": `${siteUrl}/?s={search_term_string}`,
                     "query-input": "required name=search_term_string"
                 }
-            },
-            {
-                "@type": "ProfessionalService",
-                "@id": `${siteUrl}/#localbusiness`,
-                "name": `${brandName} Studio`,
-                "image": `${siteUrl}/og-image.png`,
-                "address": {
-                    "@type": "PostalAddress",
-                    "streetAddress": "8, Wardha Rd, Near Sai Mandir, Sawarkar Nagar, Gajanan Nagar",
-                    "addressLocality": "Nagpur",
-                    "addressRegion": "Maharashtra",
-                    "postalCode": "440015",
-                    "addressCountry": "IN"
-                },
-                "geo": {
-                    "@type": "GeoCoordinates",
-                    "latitude": "21.107778",
-                    "longitude": "79.055833"
-                },
-                "url": siteUrl,
-                "telephone": "+91-70970-95152",
-                "priceRange": "$$",
-                "openingHoursSpecification": [
-                    {
-                        "@type": "OpeningHoursSpecification",
-                        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-                        "opens": "10:00",
-                        "closes": "19:00"
-                    }
-                ]
             },
             {
                 "@type": "Service",
