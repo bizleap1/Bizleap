@@ -330,7 +330,7 @@ export default function FreeSeoAuditPage() {
         />
         <meta property="og:url" content="https://www.bizleap.in/free-seo-audit" key="og:url" />
         <meta property="og:type" content="website" key="og:type" />
-        <meta property="og:image" content="https://bizleap.in/og-image.png" key="og:image" />
+        <meta property="og:image" content="https://www.bizleap.in/og-image.png" key="og:image" />
         <meta
           name="twitter:title"
           content="Free SEO Audit Tool | Check Your Website SEO Score – Bizleap"
@@ -359,7 +359,7 @@ export default function FreeSeoAuditPage() {
               provider: {
                 "@type": "Organization",
                 name: "Bizleap",
-                url: "https://bizleap.in",
+                url: "https://www.bizleap.in",
               },
             }),
           }}

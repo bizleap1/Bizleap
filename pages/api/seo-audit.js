@@ -104,8 +104,8 @@ async function sendEmailNotification({ name, email, phone, website, seoScore = n
       headers: {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "Origin": "https://bizleap.in",
-        "Referer": "https://bizleap.in/free-seo-audit",
+        "Origin": "https://www.bizleap.in",
+        "Referer": "https://www.bizleap.in/free-seo-audit",
       },
       body: JSON.stringify(payload),
     });

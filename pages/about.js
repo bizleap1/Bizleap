@@ -55,24 +55,24 @@ export default function About() {
         <title key="title">About BizLeap | Driven by Design. Backed by Results.</title>
         <meta name="description" content="Discover the story behind BizLeap - a team of dreamers and builders dedicated to high-impact design and digital growth." key="description" />
         <meta name="keywords" content="bizleap about, bizleap team, digital marketing agency about" />
-        <link rel="canonical" href="https://bizleap.in/about" />
+        <link rel="canonical" href="https://www.bizleap.in/about" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "AboutPage",
-              "@id": "https://bizleap.in/about#webpage",
-              "url": "https://bizleap.in/about",
+              "@id": "https://www.bizleap.in/about#webpage",
+              "url": "https://www.bizleap.in/about",
               "name": "About BizLeap | Driven by Design. Backed by Results.",
               "description": "Discover the story behind BizLeap - a team of 30+ creatives, developers, and strategists dedicated to high-impact design and digital growth since 2020.",
-              "isPartOf": { "@id": "https://bizleap.in/#website" },
-              "about": { "@id": "https://bizleap.in/#organization" },
+              "isPartOf": { "@id": "https://www.bizleap.in/#website" },
+              "about": { "@id": "https://www.bizleap.in/#organization" },
               "breadcrumb": {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bizleap.in/" },
-                  { "@type": "ListItem", "position": 2, "name": "About", "item": "https://bizleap.in/about" }
+                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.bizleap.in/" },
+                  { "@type": "ListItem", "position": 2, "name": "About", "item": "https://www.bizleap.in/about" }
                 ]
               },
               "mainEntity": {

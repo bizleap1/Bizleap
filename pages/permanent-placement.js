@@ -122,25 +122,25 @@ export default function PermanentPlacementPage() {
         <title key="title">Permanent Placement | Bizleap</title>
         <meta name="description" content="Dedicated professionals committed to your long-term success." key="description" />
         <meta name="keywords" content="permanent placement, full-time hire, direct hire" />
-        <link rel="canonical" href="https://bizleap.in/permanent-placement" />
+        <link rel="canonical" href="https://www.bizleap.in/permanent-placement" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Service",
-              "@id": "https://bizleap.in/aiservices#service",
-              "url": "https://bizleap.in/permanent-placement",
+              "@id": "https://www.bizleap.in/aiservices#service",
+              "url": "https://www.bizleap.in/permanent-placement",
               "name": "Permanent Placement",
               "description": "Dedicated professionals committed to your long-term success.",
-              "provider": { "@id": "https://bizleap.in/#organization" },
+              "provider": { "@id": "https://www.bizleap.in/#organization" },
               "serviceType": "AI & Technology Services",
               "breadcrumb": {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bizleap.in/" },
-                  { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://bizleap.in/services" },
-                  { "@type": "ListItem", "position": 3, "name": "AI Services", "item": "https://bizleap.in/aiservices" }
+                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.bizleap.in/" },
+                  { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.bizleap.in/services" },
+                  { "@type": "ListItem", "position": 3, "name": "AI Services", "item": "https://www.bizleap.in/aiservices" }
                 ]
               },
               "hasOfferCatalog": {

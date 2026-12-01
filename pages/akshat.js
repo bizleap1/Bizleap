@@ -115,7 +115,7 @@ export default function AkshatProfile() {
         <title key="title">Akshat Soni | Co-founder & CEO | Bizleap</title>
         <meta name="description" content="Official profile of Akshat Soni, Co-founder & CEO of Bizleap. Explore his journey in strategic business development, revenue growth systems, and brand scaling." key="description" />
         <meta name="keywords" content="akshat soni, bizleap ceo, co-founder akshat" />
-        <link rel="canonical" href="https://bizleap.in/akshat" />
+        <link rel="canonical" href="https://www.bizleap.in/akshat" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -128,7 +128,7 @@ export default function AkshatProfile() {
                 "@type": "Organization",
                 "name": "Bizleap"
               },
-              "url": "https://bizleap.in/akshat",
+              "url": "https://www.bizleap.in/akshat",
               "sameAs": [
                 "https://www.linkedin.com/in/theakshatsoni/",
                 "https://www.instagram.com/akshatsoni.in"

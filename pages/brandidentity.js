@@ -351,25 +351,25 @@ export default function BrandIdentityService() {
         <title key="title">Brand Identity Design | Bizleap</title>
         <meta name="description" content="Bizleap crafts memorable brand identities that connect emotionally with your audience. From logos to complete brand systems, we build foundations for lasting success." key="description" />
         <meta name="keywords" content="brand identity, logo design Nagpur, corporate branding, brand systems" />
-        <link rel="canonical" href="https://bizleap.in/brandidentity" />
+        <link rel="canonical" href="https://www.bizleap.in/brandidentity" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Service",
-              "@id": "https://bizleap.in/brandidentity#service",
-              "url": "https://bizleap.in/brandidentity",
+              "@id": "https://www.bizleap.in/brandidentity#service",
+              "url": "https://www.bizleap.in/brandidentity",
               "name": "Brand Identity Design",
               "description": "Bizleap crafts memorable brand identities that connect emotionally with your audience. From logos to complete brand systems, we build foundations for lasting success.",
-              "provider": { "@id": "https://bizleap.in/#organization" },
+              "provider": { "@id": "https://www.bizleap.in/#organization" },
               "serviceType": "Brand Identity & Design",
               "breadcrumb": {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bizleap.in/" },
-                  { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://bizleap.in/services" },
-                  { "@type": "ListItem", "position": 3, "name": "Brand Identity Design", "item": "https://bizleap.in/brandidentity" }
+                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.bizleap.in/" },
+                  { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.bizleap.in/services" },
+                  { "@type": "ListItem", "position": 3, "name": "Brand Identity Design", "item": "https://www.bizleap.in/brandidentity" }
                 ]
               },
               "hasOfferCatalog": {

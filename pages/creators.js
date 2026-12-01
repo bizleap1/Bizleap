@@ -985,28 +985,28 @@ export default function CreatorsSection() {
         key="description"
         content="Discover Bizleap's creators network of designers, developers, and digital experts building impactful digital and brand solutions."
       />
-      <link rel="canonical" href="https://bizleap.in/creators" />
+      <link rel="canonical" href="https://www.bizleap.in/creators" />
       
       {/* Open Graph */}
       <meta property="og:title" content="Bizleap Creators – Designers, Developers & Digital Experts" key="og:title" />
       <meta property="og:description" content="Discover Bizleap's creators network of designers, developers, and digital experts building impactful digital and brand solutions." key="og:description" />
-      <meta property="og:url" content="https://bizleap.in/creators" key="og:url" />
+      <meta property="og:url" content="https://www.bizleap.in/creators" key="og:url" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            "@id": "https://bizleap.in/creators#webpage",
-            "url": "https://bizleap.in/creators",
+            "@id": "https://www.bizleap.in/creators#webpage",
+            "url": "https://www.bizleap.in/creators",
             "name": "Creators Network | Bizleap",
             "description": "Discover Bizleap's curated network of social media influencers, print magazines, newspapers, and digital platforms for impactful brand partnerships and media placements.",
-            "isPartOf": { "@id": "https://bizleap.in/#website" },
+            "isPartOf": { "@id": "https://www.bizleap.in/#website" },
             "breadcrumb": {
               "@type": "BreadcrumbList",
               "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bizleap.in/" },
-                { "@type": "ListItem", "position": 2, "name": "Creators Network", "item": "https://bizleap.in/creators" }
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.bizleap.in/" },
+                { "@type": "ListItem", "position": 2, "name": "Creators Network", "item": "https://www.bizleap.in/creators" }
               ]
             }
           })

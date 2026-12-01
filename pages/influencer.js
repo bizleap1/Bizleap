@@ -34,23 +34,23 @@ export default function InfluencerPage() {
         <title key="title">Influencer Registry | Bizleap</title>
         <meta name="description" content="Discover and connect with top social media influencers from Nagpur and beyond across fitness, beauty, business, and food categories." key="description" />
         <meta name="keywords" content="influencer registry, Nagpur influencers, fitness beauty influencer Nagpur" />
-        <link rel="canonical" href="https://bizleap.in/influencer" />
+        <link rel="canonical" href="https://www.bizleap.in/influencer" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebPage",
-              "@id": "https://bizleap.in/influencer#webpage",
-              "url": "https://bizleap.in/influencer",
+              "@id": "https://www.bizleap.in/influencer#webpage",
+              "url": "https://www.bizleap.in/influencer",
               "name": "Influencer Registry | Bizleap",
               "description": "Discover and connect with top social media influencers from Nagpur and beyond across fitness, beauty, business, and food categories.",
-              "isPartOf": { "@id": "https://bizleap.in/#website" },
+              "isPartOf": { "@id": "https://www.bizleap.in/#website" },
               "breadcrumb": {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bizleap.in/" },
-                  { "@type": "ListItem", "position": 2, "name": "Influencer Network", "item": "https://bizleap.in/influencer" }
+                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.bizleap.in/" },
+                  { "@type": "ListItem", "position": 2, "name": "Influencer Network", "item": "https://www.bizleap.in/influencer" }
                 ]
               }
             })

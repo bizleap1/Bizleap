@@ -299,7 +299,7 @@ export default function SocialMediaMarketingService() {
           content="We plan, create and manage social content that gives your brand a clear voice. Stop the scroll and start a conversation with Bizleap's social media services."
         />
         <meta name="keywords" content="social media marketing, Instagram management, content creation, social strategy, paid social campaigns" />
-        <link rel="canonical" href="https://bizleap.in/socialmedia" />
+        <link rel="canonical" href="https://www.bizleap.in/socialmedia" />
 
         {/* Open Graph */}
         <meta property="og:title" content="Social Media Marketing Services | Bizleap" key="og:title" />
@@ -308,7 +308,7 @@ export default function SocialMediaMarketingService() {
           content="We plan, create and manage social content that gives your brand a clear voice. Stop the scroll and start a conversation."
           key="og:description"
         />
-        <meta property="og:url" content="https://bizleap.in/socialmedia" key="og:url" />
+        <meta property="og:url" content="https://www.bizleap.in/socialmedia" key="og:url" />
         <meta property="og:type" content="service" key="og:type" />
         <script
           type="application/ld+json"
@@ -316,18 +316,18 @@ export default function SocialMediaMarketingService() {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Service",
-              "@id": "https://bizleap.in/socialmedia#service",
-              "url": "https://bizleap.in/socialmedia",
+              "@id": "https://www.bizleap.in/socialmedia#service",
+              "url": "https://www.bizleap.in/socialmedia",
               "name": "Social Media Marketing",
               "description": "Bizleap creates social media strategies that drive engagement, build communities, and generate real business results through content creation, community management, and paid campaigns.",
-              "provider": { "@id": "https://bizleap.in/#organization" },
+              "provider": { "@id": "https://www.bizleap.in/#organization" },
               "serviceType": "Social Media Marketing",
               "breadcrumb": {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bizleap.in/" },
-                  { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://bizleap.in/services" },
-                  { "@type": "ListItem", "position": 3, "name": "Social Media Marketing", "item": "https://bizleap.in/socialmedia" }
+                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.bizleap.in/" },
+                  { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.bizleap.in/services" },
+                  { "@type": "ListItem", "position": 3, "name": "Social Media Marketing", "item": "https://www.bizleap.in/socialmedia" }
                 ]
               },
               "hasOfferCatalog": {

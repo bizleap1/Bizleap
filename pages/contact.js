@@ -74,7 +74,7 @@ export default function ContactPage() {
       <Head>
         <title key="title">Contact | Bizleap</title>
         <meta name="description" content="Get in touch with Bizleap to discuss digital marketing, web development, branding, or creative solutions tailored to your business goals." key="description" />
-        <link rel="canonical" href="https://bizleap.in/contact" />
+        <link rel="canonical" href="https://www.bizleap.in/contact" />
       </Head>
 
       <main className={`min-h-screen bg-black text-white pt-32 pb-24 selection:bg-yellow-500/30 selection:text-white ${inter.className}`}>

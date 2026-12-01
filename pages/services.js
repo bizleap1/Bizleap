@@ -62,7 +62,7 @@ export default function ServicesPage() {
           key="description"
         />
         <meta name="keywords" content="bizleap services, seo web design branding Nagpur" />
-        <link rel="canonical" href="https://bizleap.in/services" />
+        <link rel="canonical" href="https://www.bizleap.in/services" />
       </Head>
 
       <main className={`bg-[#050505] min-h-screen text-white ${inter.className} selection:bg-yellow-500/30 selection:text-white pb-[100px]`}>

@@ -47,6 +47,17 @@ const nextConfig = {
         destination: '/authors/indrajit-kshirsagar',
         permanent: true,
       },
+      // Legacy temporary routes → live destinations (permanent)
+      {
+        source: '/tempwork',
+        destination: '/work',
+        permanent: true,
+      },
+      {
+        source: '/test-logos',
+        destination: '/',
+        permanent: true,
+      },
     ];
   },
 }

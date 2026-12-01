@@ -373,30 +373,30 @@ export default function SEOAuditsService() {
         <title key="title">SEO & Website Audit Services | Bizleap</title>
         <meta name="keywords" content="seo Nagpur, technical seo audit, core web vitals speed audit" />
         <meta name="description" key="description" content="Improve your search visibility with Bizleap's SEO and website audits covering technical SEO, content, keywords, and backlinks." />
-        <link rel="canonical" href="https://bizleap.in/seowebsite" />
+        <link rel="canonical" href="https://www.bizleap.in/seowebsite" />
         
         {/* Open Graph */}
         <meta property="og:title" content="SEO & Website Audit Services | Bizleap" key="og:title" />
         <meta property="og:description" content="Improve your search visibility with Bizleap's SEO and website audits covering technical SEO, content, keywords, and backlinks." key="og:description" />
-        <meta property="og:url" content="https://bizleap.in/seowebsite" key="og:url" />
+        <meta property="og:url" content="https://www.bizleap.in/seowebsite" key="og:url" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Service",
-              "@id": "https://bizleap.in/seowebsite#service",
-              "url": "https://bizleap.in/seowebsite",
+              "@id": "https://www.bizleap.in/seowebsite#service",
+              "url": "https://www.bizleap.in/seowebsite",
               "name": "SEO & Website Audits",
               "description": "Bizleap provides comprehensive SEO and website audits including technical SEO analysis, content evaluation, backlink profile review, and keyword research to drive organic growth.",
-              "provider": { "@id": "https://bizleap.in/#organization" },
+              "provider": { "@id": "https://www.bizleap.in/#organization" },
               "serviceType": "SEO & Digital Marketing",
               "breadcrumb": {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bizleap.in/" },
-                  { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://bizleap.in/services" },
-                  { "@type": "ListItem", "position": 3, "name": "SEO & Website Audits", "item": "https://bizleap.in/seowebsite" }
+                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.bizleap.in/" },
+                  { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.bizleap.in/services" },
+                  { "@type": "ListItem", "position": 3, "name": "SEO & Website Audits", "item": "https://www.bizleap.in/seowebsite" }
                 ]
               },
               "hasOfferCatalog": {

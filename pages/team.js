@@ -275,32 +275,32 @@ export default function Team() {
       <title key="title">Our Team | Bizleap</title>
       <meta name="description" content="Meet the Bizleap team — a passionate group of designers, developers, marketers, and creators driving innovation and digital growth." key="description" />
       <meta name="keywords" content="bizleap team, co-founders bizleap, creators designers Nagpur" />
-      <link rel="canonical" href="https://bizleap.in/team" />
+      <link rel="canonical" href="https://www.bizleap.in/team" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            "@id": "https://bizleap.in/team#webpage",
-            "url": "https://bizleap.in/team",
+            "@id": "https://www.bizleap.in/team#webpage",
+            "url": "https://www.bizleap.in/team",
             "name": "Our Team | Bizleap",
             "description": "Meet the Bizleap team — 30+ passionate designers, developers, marketers, and creators driving digital growth.",
-            "isPartOf": { "@id": "https://bizleap.in/#website" },
+            "isPartOf": { "@id": "https://www.bizleap.in/#website" },
             "breadcrumb": {
               "@type": "BreadcrumbList",
               "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bizleap.in/" },
-                { "@type": "ListItem", "position": 2, "name": "Team", "item": "https://bizleap.in/team" }
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.bizleap.in/" },
+                { "@type": "ListItem", "position": 2, "name": "Team", "item": "https://www.bizleap.in/team" }
               ]
             },
             "mainEntity": {
               "@type": "Organization",
               "name": "Bizleap",
-              "url": "https://bizleap.in",
+              "url": "https://www.bizleap.in",
               "member": [
-                { "@type": "Person", "name": "Akshat Soni", "jobTitle": "Co-Founder & CEO", "url": "https://bizleap.in/akshat" },
-                { "@type": "Person", "name": "Kaushal B", "jobTitle": "Co-Founder & CTO", "url": "https://bizleap.in/kaushal" }
+                { "@type": "Person", "name": "Akshat Soni", "jobTitle": "Co-Founder & CEO", "url": "https://www.bizleap.in/akshat" },
+                { "@type": "Person", "name": "Kaushal B", "jobTitle": "Co-Founder & CTO", "url": "https://www.bizleap.in/kaushal" }
               ]
             }
           })

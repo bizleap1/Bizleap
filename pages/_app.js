@@ -86,10 +86,10 @@ export default function App({ Component, pageProps }) {
         <meta name="description" content="Driven by Design. Backed by Results. Bizleap creates thoughtful design and digital experiences that help businesses grow." key="description" />
 
         {/* International & Geographic Targeting (USA, UK, UAE) */}
-        <link rel="alternate" href="https://bizleap.in/" hrefLang="en-us" />
-        <link rel="alternate" href="https://bizleap.in/" hrefLang="en-gb" />
-        <link rel="alternate" href="https://bizleap.in/" hrefLang="en-ae" />
-        <link rel="alternate" href="https://bizleap.in/" hrefLang="x-default" />
+        <link rel="alternate" href="https://www.bizleap.in/" hrefLang="en-us" />
+        <link rel="alternate" href="https://www.bizleap.in/" hrefLang="en-gb" />
+        <link rel="alternate" href="https://www.bizleap.in/" hrefLang="en-ae" />
+        <link rel="alternate" href="https://www.bizleap.in/" hrefLang="x-default" />
         <meta name="geo.region" content="AE-DU, GB-LND, US-NY" />
         <meta name="geo.placename" content="Dubai, London, New York" />
         <meta name="geo.position" content="25.2048;55.2708;51.5074;-0.1278;40.7128;-74.0060" />
@@ -103,10 +103,10 @@ export default function App({ Component, pageProps }) {
           key="og:description"
         />
         <meta property="og:type" content="website" key="og:type" />
-        <meta property="og:url" content="https://bizleap.in/" key="og:url" />
+        <meta property="og:url" content="https://www.bizleap.in/" key="og:url" />
         <meta
           property="og:image"
-          content="https://bizleap.in/og-image.png"
+          content="https://www.bizleap.in/og-image.png"
           key="og:image"
         />
         <meta property="og:image:width" content="1200" key="og:image:width" />
@@ -122,7 +122,7 @@ export default function App({ Component, pageProps }) {
         />
         <meta
           name="twitter:image"
-          content="https://bizleap.in/og-image.png"
+          content="https://www.bizleap.in/og-image.png"
           key="twitter:image"
         />
 

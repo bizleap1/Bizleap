@@ -1,7 +1,7 @@
 import Head from 'next/head';
 
 const GlobalSchema = () => {
-    const siteUrl = "https://bizleap.in";
+    const siteUrl = "https://www.bizleap.in";
     const brandName = "Bizleap";
     
     const schema = {

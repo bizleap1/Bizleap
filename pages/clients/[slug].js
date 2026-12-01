@@ -32,7 +32,7 @@ export default function ClientCaseStudy({ client }) {
       <Head>
         <title>{client.name} Project | Bizleap</title>
         <meta name="description" content={`Case study and project overview for ${client.name} by Bizleap.`} />
-        <link rel="canonical" href={`https://bizleap.in/clients/${client.slug}`} />
+        <link rel="canonical" href={`https://www.bizleap.in/clients/${client.slug}`} />
       </Head>
       <div className="w-full min-h-screen bg-white text-black">
         {/* Hero Section */}

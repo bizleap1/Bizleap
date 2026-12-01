@@ -25,28 +25,28 @@ export default function BlogsPage() {
         <title key="title">Bizleap Blog – Digital Marketing, AI & Technology Insights</title>
         <meta name="keywords" content="bizleap blog, digital marketing insights, web design tips, technical seo blog" />
         <meta name="description" key="description" content="Explore Bizleap's latest insights on digital marketing, web design, technology audits, SEO, and generative AI innovations." />
-        <link rel="canonical" href="https://bizleap.in/blogs" />
+        <link rel="canonical" href="https://www.bizleap.in/blogs" />
 
         {/* Open Graph */}
         <meta property="og:title" content="Bizleap Blog – Digital Marketing, AI & Technology Insights" key="og:title" />
         <meta property="og:description" content="Explore Bizleap's latest insights on digital marketing, web design, technology audits, SEO, and generative AI innovations." key="og:description" />
-        <meta property="og:url" content="https://bizleap.in/blogs" key="og:url" />
+        <meta property="og:url" content="https://www.bizleap.in/blogs" key="og:url" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "CollectionPage",
-              "@id": "https://bizleap.in/blogs#webpage",
-              "url": "https://bizleap.in/blogs",
+              "@id": "https://www.bizleap.in/blogs#webpage",
+              "url": "https://www.bizleap.in/blogs",
               "name": "Insightful Blogs | Bizleap",
               "description": "Explore Bizleap's latest articles and insights on digital marketing, web design, technology audits, and advanced generative AI innovations.",
-              "isPartOf": { "@id": "https://bizleap.in/#website" },
+              "isPartOf": { "@id": "https://www.bizleap.in/#website" },
               "breadcrumb": {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bizleap.in/" },
-                  { "@type": "ListItem", "position": 2, "name": "Blogs", "item": "https://bizleap.in/blogs" }
+                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.bizleap.in/" },
+                  { "@type": "ListItem", "position": 2, "name": "Blogs", "item": "https://www.bizleap.in/blogs" }
                 ]
               },
               "mainEntity": {
@@ -55,7 +55,7 @@ export default function BlogsPage() {
                   "@type": "ListItem",
                   "position": idx + 1,
                   "name": blog.title,
-                  "url": `https://bizleap.in/blogs?post=${blog.id}`
+                  "url": `https://www.bizleap.in/blogs?post=${blog.id}`
                 }))
               }
             })

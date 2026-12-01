@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FaInstagram, FaLinkedin, FaXTwitter, FaYoutube } from 'react-icons/fa6';
+import { SEO_LANDING_PAGES } from '../data/seoLandingPages';
 
 const companyLinks = [
   { name: "Home", href: "/" },
@@ -145,6 +146,24 @@ const Footer = () => {
             </ul>
           </div>
 
+        </div>
+
+        {/* Popular Searches */}
+        <div className="mt-12 pt-8 border-t border-white/5">
+          <p className="text-[11px] uppercase tracking-[0.2em] text-gray-500 font-semibold mb-3">
+            Popular Searches
+          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-gray-600">
+            {SEO_LANDING_PAGES.map((page) => (
+              <Link
+                key={page.slug}
+                href={`/${page.slug}`}
+                className="hover:text-[#E5A900] transition-colors"
+              >
+                {page.footerLabel}
+              </Link>
+            ))}
+          </div>
         </div>
 
         {/* Bottom bar */}

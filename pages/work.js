@@ -176,32 +176,32 @@ export default function Work() {
   <title key="title">Our Work | Bizleap - Where Brands Leap Forward</title>
   <meta name="description" content="Explore Bizleap’s portfolio showcasing successful web development, digital marketing, branding, and creative projects delivered for growing brands." key="description" />
         <meta name="keywords" content="bizleap work, branding portfolio, website portfolio Nagpur" />
-  <link rel="canonical" href="https://bizleap.in/work" />
+  <link rel="canonical" href="https://www.bizleap.in/work" />
   <script
     type="application/ld+json"
     dangerouslySetInnerHTML={{
       __html: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "@id": "https://bizleap.in/work#webpage",
-        "url": "https://bizleap.in/work",
+        "@id": "https://www.bizleap.in/work#webpage",
+        "url": "https://www.bizleap.in/work",
         "name": "Our Work | Bizleap Portfolio",
         "description": "Explore Bizleap's portfolio showcasing branding, web development, digital marketing, and creative projects delivered for growing brands.",
-        "isPartOf": { "@id": "https://bizleap.in/#website" },
+        "isPartOf": { "@id": "https://www.bizleap.in/#website" },
         "breadcrumb": {
           "@type": "BreadcrumbList",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bizleap.in/" },
-            { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://bizleap.in/work" }
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.bizleap.in/" },
+            { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://www.bizleap.in/work" }
           ]
         },
         "mainEntity": {
           "@type": "ItemList",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Solar Ark - Branding", "url": "https://bizleap.in/solarark" },
-            { "@type": "ListItem", "position": 2, "name": "Masato - Branding", "url": "https://bizleap.in/masato" },
-            { "@type": "ListItem", "position": 3, "name": "Meher Infra Solutions - Branding", "url": "https://bizleap.in/meher" },
-            { "@type": "ListItem", "position": 4, "name": "Tuli Restro - Branding", "url": "https://bizleap.in/tulirestro" }
+            { "@type": "ListItem", "position": 1, "name": "Solar Ark - Branding", "url": "https://www.bizleap.in/solarark" },
+            { "@type": "ListItem", "position": 2, "name": "Masato - Branding", "url": "https://www.bizleap.in/masato" },
+            { "@type": "ListItem", "position": 3, "name": "Meher Infra Solutions - Branding", "url": "https://www.bizleap.in/meher" },
+            { "@type": "ListItem", "position": 4, "name": "Tuli Restro - Branding", "url": "https://www.bizleap.in/tulirestro" }
           ]
         }
       })

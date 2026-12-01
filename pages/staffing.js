@@ -124,25 +124,25 @@ export default function StaffingServicesPage() {
         <title key="title">Staffing Services | Bizleap</title>
         <meta name="description" content="End-to-end staffing solutions to help you build your dream team." key="description" />
         <meta name="keywords" content="staffing, recruitment, talent acquisition, headhunting" />
-        <link rel="canonical" href="https://bizleap.in/staffing" />
+        <link rel="canonical" href="https://www.bizleap.in/staffing" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Service",
-              "@id": "https://bizleap.in/aiservices#service",
-              "url": "https://bizleap.in/staffing",
+              "@id": "https://www.bizleap.in/aiservices#service",
+              "url": "https://www.bizleap.in/staffing",
               "name": "Staffing Services",
               "description": "End-to-end staffing solutions to help you build your dream team.",
-              "provider": { "@id": "https://bizleap.in/#organization" },
+              "provider": { "@id": "https://www.bizleap.in/#organization" },
               "serviceType": "AI & Technology Services",
               "breadcrumb": {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bizleap.in/" },
-                  { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://bizleap.in/services" },
-                  { "@type": "ListItem", "position": 3, "name": "AI Services", "item": "https://bizleap.in/aiservices" }
+                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.bizleap.in/" },
+                  { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.bizleap.in/services" },
+                  { "@type": "ListItem", "position": 3, "name": "AI Services", "item": "https://www.bizleap.in/aiservices" }
                 ]
               },
               "hasOfferCatalog": {

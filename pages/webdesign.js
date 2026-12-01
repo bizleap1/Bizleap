@@ -310,25 +310,25 @@ export default function WebDesignService() {
         <title key="title">UI/UX &amp; Web Design | Bizleap</title>
         <meta name="description" content="Bizleap crafts intuitive, visually stunning websites and applications. Our user-centered UI/UX design approach ensures every decision drives engagement." key="description" />
         <meta name="keywords" content="web design Nagpur, ui ux design agency, custom website development" />
-        <link rel="canonical" href="https://bizleap.in/webdesign" />
+        <link rel="canonical" href="https://www.bizleap.in/webdesign" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Service",
-              "@id": "https://bizleap.in/webdesign#service",
-              "url": "https://bizleap.in/webdesign",
+              "@id": "https://www.bizleap.in/webdesign#service",
+              "url": "https://www.bizleap.in/webdesign",
               "name": "UI/UX & Web Design",
               "description": "Bizleap crafts intuitive, visually stunning websites and applications using user-centered design principles. Mobile-first, responsive, and SEO-friendly by default.",
-              "provider": { "@id": "https://bizleap.in/#organization" },
+              "provider": { "@id": "https://www.bizleap.in/#organization" },
               "serviceType": "Web Design & UI/UX",
               "breadcrumb": {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bizleap.in/" },
-                  { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://bizleap.in/services" },
-                  { "@type": "ListItem", "position": 3, "name": "UI/UX & Web Design", "item": "https://bizleap.in/webdesign" }
+                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.bizleap.in/" },
+                  { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.bizleap.in/services" },
+                  { "@type": "ListItem", "position": 3, "name": "UI/UX & Web Design", "item": "https://www.bizleap.in/webdesign" }
                 ]
               },
               "hasOfferCatalog": {

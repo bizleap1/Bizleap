@@ -17,7 +17,7 @@ export default function Home() {
     <Head>
         <title key="title">Bizleap - The best digital marketing company in Nagpur</title>
         <meta name="description" content="Bizleap is a digital marketing and web development agency helping brands grow online through SEO, modern websites, creative design, and technology-driven solutions." key="description" />
-        <link rel="canonical" href="https://bizleap.in/" />
+        <link rel="canonical" href="https://www.bizleap.in/" />
         <meta
           name="keywords"
           content="bizleap, digital marketing, web development, branding, seo services, B2B web design USA, creative design London UK, SEO agency Dubai UAE, global brand growth"
@@ -30,16 +30,16 @@ export default function Home() {
               "@graph": [
                 {
                   "@type": "WebPage",
-                  "@id": "https://bizleap.in/#webpage",
-                  "url": "https://bizleap.in/",
+                  "@id": "https://www.bizleap.in/#webpage",
+                  "url": "https://www.bizleap.in/",
                   "name": "Bizleap - The best digital marketing company in Nagpur",
                   "description": "Bizleap is a digital marketing and web development agency helping brands grow online through SEO, modern websites, creative design, and technology-driven solutions.",
-                  "isPartOf": { "@id": "https://bizleap.in/#website" },
-                  "about": { "@id": "https://bizleap.in/#organization" },
+                  "isPartOf": { "@id": "https://www.bizleap.in/#website" },
+                  "about": { "@id": "https://www.bizleap.in/#organization" },
                   "breadcrumb": {
                     "@type": "BreadcrumbList",
                     "itemListElement": [
-                      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bizleap.in/" }
+                      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.bizleap.in/" }
                     ]
                   }
                 },

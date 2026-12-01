@@ -186,7 +186,7 @@ export default function KaushalProfile() {
         <title key="title">Kaushal B | Co-founder & CTO</title>
         <meta name="description" content="Official portfolio of Kaushal B - A premium founder and digital marketing visionary." key="description" />
         <meta name="keywords" content="kaushal banginwar, bizleap cto, co-founder kaushal" />
-        <link rel="canonical" href="https://bizleap.in/kaushal" />
+        <link rel="canonical" href="https://www.bizleap.in/kaushal" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -196,13 +196,13 @@ export default function KaushalProfile() {
               "name": "Kaushal B",
               "jobTitle": "Co-founder & CTO",
               "description": "Strategic digital marketing visionary and Co-founder of Bizleap. Expert in automotive, hospitality, and healthcare marketing.",
-              "image": "https://bizleap.in/team/77.png",
+              "image": "https://www.bizleap.in/team/77.png",
               "worksFor": {
                 "@type": "Organization",
                 "name": "Bizleap",
-                "url": "https://bizleap.in"
+                "url": "https://www.bizleap.in"
               },
-              "url": "https://bizleap.in/kaushal",
+              "url": "https://www.bizleap.in/kaushal",
               "sameAs": [
                 "https://www.linkedin.com/in/kaushalbanginwar",
                 "https://www.instagram.com/kaushalbanginwar.in"

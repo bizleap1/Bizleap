@@ -1,0 +1,656 @@
+import { useState } from "react";
+import Head from "next/head";
+import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
+import { Playfair_Display, Inter } from "next/font/google";
+import {
+  FiArrowRight,
+  FiArrowUpRight,
+  FiChevronDown,
+  FiMapPin,
+  FiUsers,
+  FiLayers,
+  FiBriefcase,
+} from "react-icons/fi";
+import { SEO_LANDING_PAGES, getLandingPage } from "../data/seoLandingPages";
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  style: ["normal", "italic"],
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+});
+
+function ScrollReveal({ children, delay = 0, className = "" }) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -20px 0px" }}
+      transition={{ delay, duration: 0.45, ease: [0.25, 0.1, 0.25, 1.0] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+const STATS = [
+  {
+    value: "350+",
+    label: "Brands Partnered",
+    detail: "Across B2C, D2C & B2B sectors",
+    icon: FiBriefcase,
+  },
+  {
+    value: "35+",
+    label: "Member Team",
+    detail: "Strategists, designers, devs & media buyers",
+    icon: FiUsers,
+  },
+  {
+    value: "5 States",
+    label: "Active Footprint",
+    detail: "Maharashtra, Gujarat, Delhi, Karnataka & West Bengal",
+    icon: FiLayers,
+  },
+  {
+    value: "Nagpur HQ",
+    label: "Studio Location",
+    detail: "2 Wardha Road, Sawarkar Nagar, Nagpur 440015",
+    icon: FiMapPin,
+  },
+];
+
+const FEATURED_CLIENTS = [
+  "Britannia",
+  "Honda",
+  "Tunwal E-Motors",
+  "ECE India",
+  "TONI&GUY",
+];
+
+export async function getStaticPaths() {
+  const paths = SEO_LANDING_PAGES.map((page) => ({
+    params: { slug: page.slug },
+  }));
+
+  return {
+    paths,
+    fallback: false,
+  };
+}
+
+export async function getStaticProps({ params }) {
+  const page = getLandingPage(params.slug);
+
+  if (!page) {
+    return { notFound: true };
+  }
+
+  const currentIndex = SEO_LANDING_PAGES.findIndex(
+    (item) => item.slug === params.slug
+  );
+  const relatedPages = [];
+  for (let offset = 1; offset <= 4; offset += 1) {
+    const idx = (currentIndex + offset) % SEO_LANDING_PAGES.length;
+    const candidate = SEO_LANDING_PAGES[idx];
+    if (candidate && candidate.slug !== page.slug) {
+      relatedPages.push({
+        slug: candidate.slug,
+        footerLabel: candidate.footerLabel,
+        eyebrow: candidate.eyebrow,
+        metaDescription: candidate.metaDescription,
+      });
+    }
+  }
+
+  return {
+    props: {
+      page,
+      relatedPages,
+    },
+  };
+}
+
+export default function SeoLandingPage({ page, relatedPages }) {
+  const [openFaq, setOpenFaq] = useState(0);
+
+  const canonicalUrl = `https://www.bizleap.in/${page.slug}`;
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${canonicalUrl}#service`,
+    name: page.h1,
+    serviceType: page.footerLabel,
+    description: page.metaDescription,
+    url: canonicalUrl,
+    provider: {
+      "@id": "https://www.bizleap.in/#organization",
+    },
+    areaServed: [
+      "Maharashtra",
+      "Gujarat",
+      "Delhi",
+      "Karnataka",
+      "West Bengal",
+    ],
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: page.faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://www.bizleap.in/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Services",
+        item: "https://www.bizleap.in/services",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: page.footerLabel,
+        item: canonicalUrl,
+      },
+    ],
+  };
+
+  return (
+    <>
+      <Head>
+        <title key="title">{page.metaTitle}</title>
+        <meta
+          name="description"
+          key="description"
+          content={page.metaDescription}
+        />
+        <meta name="keywords" content={page.keywords.join(", ")} />
+        <link rel="canonical" href={canonicalUrl} />
+
+        {/* Open Graph */}
+        <meta property="og:title" content={page.metaTitle} key="og:title" />
+        <meta
+          property="og:description"
+          content={page.metaDescription}
+          key="og:description"
+        />
+        <meta property="og:type" content="website" key="og:type" />
+        <meta property="og:url" content={canonicalUrl} key="og:url" />
+        <meta
+          property="og:image"
+          content="https://www.bizleap.in/og-image.png"
+          key="og:image"
+        />
+
+        {/* Twitter */}
+        <meta
+          name="twitter:title"
+          content={page.metaTitle}
+          key="twitter:title"
+        />
+        <meta
+          name="twitter:description"
+          content={page.metaDescription}
+          key="twitter:description"
+        />
+
+        {/* Structured Data */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        />
+      </Head>
+
+      <div className={`bg-black text-white min-h-screen ${inter.className}`}>
+        {/* Hero & Intro Section */}
+        <section className="relative pt-32 lg:pt-36 pb-14 sm:pb-16 px-6 sm:px-8 lg:px-12 overflow-hidden">
+          <div className="absolute -top-20 right-0 w-[460px] h-[460px] bg-[#FFC000]/[0.05] rounded-full blur-[130px] pointer-events-none" />
+          <div className="max-w-[1280px] mx-auto relative z-10">
+            {/* Breadcrumb */}
+            <nav
+              aria-label="Breadcrumb"
+              className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-gray-400 mb-6"
+            >
+              <Link
+                href="/"
+                className="hover:text-[#FFC000] transition-colors"
+              >
+                Home
+              </Link>
+              <span className="text-gray-600">/</span>
+              <Link
+                href="/services"
+                className="hover:text-[#FFC000] transition-colors"
+              >
+                Services
+              </Link>
+              <span className="text-gray-600">/</span>
+              <span className="text-gray-200 font-medium">
+                {page.footerLabel}
+              </span>
+            </nav>
+
+            {/* Eyebrow */}
+            <ScrollReveal>
+              <div className="flex items-center gap-3 mb-4">
+                <span className="w-8 h-[2px] bg-[#FFC000] inline-block" />
+                <span className="text-xs sm:text-[13px] font-bold tracking-[0.22em] text-[#FFC000] uppercase">
+                  {page.eyebrow}
+                </span>
+              </div>
+            </ScrollReveal>
+
+            {/* H1 */}
+            <ScrollReveal delay={0.05}>
+              <h1
+                className={`text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.08] max-w-4xl mb-6 ${playfair.className}`}
+              >
+                {page.h1}
+              </h1>
+            </ScrollReveal>
+
+            {/* Intro Paragraphs */}
+            <ScrollReveal delay={0.1}>
+              <div className="space-y-4 max-w-4xl text-gray-300 text-base sm:text-lg leading-relaxed mb-8">
+                {page.intro.map((paragraph, index) => (
+                  <p key={index}>{paragraph}</p>
+                ))}
+              </div>
+            </ScrollReveal>
+
+            {/* Hero CTAs */}
+            <ScrollReveal delay={0.15}>
+              <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#FFC000] hover:bg-[#e6ad00] text-black font-semibold text-sm sm:text-base rounded-lg transition-all duration-300 shadow-lg shadow-yellow-500/10"
+                >
+                  <span>Start a project</span>
+                  <FiArrowUpRight className="w-5 h-5 stroke-[2.2]" />
+                </Link>
+                <a
+                  href="#process"
+                  className="inline-flex items-center gap-2 text-white hover:text-[#FFC000] font-medium text-sm sm:text-base transition-colors group"
+                >
+                  <span>See how we work</span>
+                  <FiArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </a>
+              </div>
+            </ScrollReveal>
+          </div>
+        </section>
+
+        {/* Stats Row */}
+        <section className="pb-14 sm:pb-16 px-6 sm:px-8 lg:px-12">
+          <div className="max-w-[1280px] mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+              {STATS.map((stat, idx) => {
+                const IconComponent = stat.icon;
+                return (
+                  <ScrollReveal key={stat.label} delay={idx * 0.06}>
+                    <div className="h-full p-6 rounded-2xl bg-[#0B0D12] border border-white/[0.08] hover:border-white/20 transition-all duration-300 flex flex-col justify-between">
+                      <div className="flex items-center justify-between mb-4">
+                        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-400">
+                          {stat.label}
+                        </span>
+                        <IconComponent className="w-4 h-4 text-[#FFC000]" />
+                      </div>
+                      <div>
+                        <p
+                          className={`text-2xl sm:text-3xl font-bold text-[#FFC000] mb-1.5 ${playfair.className}`}
+                        >
+                          {stat.value}
+                        </p>
+                        <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                          {stat.detail}
+                        </p>
+                      </div>
+                    </div>
+                  </ScrollReveal>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Content Sections */}
+        <section className="py-10 sm:py-14 px-6 sm:px-8 lg:px-12 border-t border-white/[0.06]">
+          <div className="max-w-[1280px] mx-auto space-y-14 sm:space-y-16">
+            {page.sections.map((section, sIdx) => (
+              <ScrollReveal key={section.heading} delay={0.04}>
+                <div className="space-y-6">
+                  <div className="max-w-4xl space-y-4">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[#FFC000] font-bold text-xs tracking-wider">
+                        0{sIdx + 1}
+                      </span>
+                      <span className="text-gray-500 text-xs font-semibold tracking-[0.2em] uppercase">
+                        / KEY FOCUS
+                      </span>
+                    </div>
+                    <h2
+                      className={`text-3xl sm:text-4xl font-bold text-white tracking-tight leading-[1.15] ${playfair.className}`}
+                    >
+                      {section.heading}
+                    </h2>
+                    {section.body && (
+                      <div className="space-y-4 text-gray-300 text-base sm:text-[17px] leading-relaxed">
+                        {section.body.map((paragraph, pIdx) => (
+                          <p key={pIdx}>{paragraph}</p>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {section.list && section.list.length > 0 && (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5 pt-2">
+                      {section.list.map((item, lIdx) => (
+                        <div
+                          key={item.title}
+                          className="p-6 rounded-2xl bg-[#0B0D12] border border-white/[0.08] hover:border-yellow-500/30 transition-all duration-300 flex flex-col justify-between"
+                        >
+                          <div>
+                            <div className="flex items-center justify-between mb-3">
+                              <span className="inline-block w-5 h-[2px] bg-[#FFC000] rounded-full" />
+                              <span className="text-xs text-gray-500 font-medium">
+                                0{lIdx + 1}
+                              </span>
+                            </div>
+                            <h3 className="text-lg sm:text-xl font-bold text-white mb-2 tracking-tight">
+                              {item.title}
+                            </h3>
+                            <p className="text-sm sm:text-[15px] text-gray-400 leading-relaxed">
+                              {item.text}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {section.cta && (
+                    <div className="pt-2">
+                      <Link
+                        href={section.cta.href}
+                        className="inline-flex items-center gap-2.5 px-6 py-3 bg-[#FFC000] hover:bg-[#e6ad00] text-black font-semibold text-sm sm:text-base rounded-lg transition-all duration-300 group"
+                      >
+                        <span>{section.cta.label}</span>
+                        <FiArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                      </Link>
+                    </div>
+                  )}
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </section>
+
+        {/* How We Work Process Section */}
+        <section
+          id="process"
+          className="py-14 sm:py-16 px-6 sm:px-8 lg:px-12 border-t border-white/[0.06]"
+        >
+          <div className="max-w-[1280px] mx-auto">
+            <ScrollReveal>
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                  <span className="text-xs sm:text-[13px] font-bold tracking-[0.22em] text-[#FFC000] uppercase mb-3 block">
+                    HOW WE WORK
+                  </span>
+                  <h2
+                    className={`text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight ${playfair.className}`}
+                  >
+                    Our structured{" "}
+                    <span className="text-[#FFC000] italic">workflow.</span>
+                  </h2>
+                </div>
+                <p className="text-sm sm:text-base text-gray-400 max-w-md leading-relaxed">
+                  A disciplined four-stage process built by our 35+ member team
+                  to keep strategy, design, and execution aligned.
+                </p>
+              </div>
+            </ScrollReveal>
+
+            {/* Desktop Timeline Bar */}
+            <div className="hidden lg:grid grid-cols-4 gap-5 mb-6 items-center relative">
+              <div className="absolute inset-x-10 top-1/2 -translate-y-1/2 h-[1px] bg-white/[0.16]" />
+              {page.process.map((_, idx) => (
+                <div
+                  key={idx}
+                  className="relative flex items-center justify-center"
+                >
+                  <div className="relative z-10 w-10 h-10 rounded-full border-2 border-[#FFC000] bg-black text-[#FFC000] font-bold text-xs flex items-center justify-center">
+                    0{idx + 1}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+              {page.process.map((item, idx) => (
+                <ScrollReveal key={item.step} delay={idx * 0.07}>
+                  <div className="h-full p-6 rounded-2xl bg-[#0B0D12] border border-white/[0.08] hover:border-white/20 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                      <div className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full border border-[#FFC000] text-[#FFC000] text-xs font-bold mb-4">
+                        0{idx + 1}
+                      </div>
+                      <h3 className="text-lg font-bold text-white mb-2.5 tracking-tight">
+                        {item.step}
+                      </h3>
+                      <p className="text-sm text-gray-400 leading-relaxed">
+                        {item.text}
+                      </p>
+                    </div>
+                  </div>
+                </ScrollReveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Why Bizleap Block Linking to /work */}
+        <section className="py-14 sm:py-16 px-6 sm:px-8 lg:px-12 border-t border-white/[0.06]">
+          <div className="max-w-[1280px] mx-auto">
+            <ScrollReveal>
+              <div className="p-8 sm:p-10 lg:p-12 rounded-2xl bg-[#0B0D12] border border-white/[0.08] relative overflow-hidden">
+                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#FFC000]/70 to-transparent" />
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                  <div className="lg:col-span-8 space-y-4">
+                    <span className="text-xs font-bold tracking-[0.22em] text-[#FFC000] uppercase block">
+                      WHY BIZLEAP
+                    </span>
+                    <h2
+                      className={`text-3xl sm:text-4xl font-bold text-white tracking-tight leading-[1.15] ${playfair.className}`}
+                    >
+                      Built in Nagpur.{" "}
+                      <span className="text-[#FFC000] italic">
+                        Trusted by 350+ brands.
+                      </span>
+                    </h2>
+                    <p className="text-gray-300 text-base leading-relaxed">
+                      From our headquarters at 2 Wardha Road, Sawarkar Nagar,
+                      Nagpur 440015, Bizleap&apos;s 35+ member team collaborates
+                      with businesses operating across Maharashtra, Gujarat,
+                      Delhi, Karnataka, and West Bengal. Our portfolio spans
+                      350+ brand partnerships—including Britannia, Honda, Tunwal
+                      E-Motors, ECE India, and TONI&amp;GUY.
+                    </p>
+                    <div className="flex flex-wrap gap-2 pt-2">
+                      {FEATURED_CLIENTS.map((client) => (
+                        <span
+                          key={client}
+                          className="px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs font-medium text-gray-200"
+                        >
+                          {client}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
+                    <Link
+                      href="/work"
+                      className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-[#FFC000] hover:bg-[#e6ad00] text-black font-semibold text-sm sm:text-base rounded-lg transition-all duration-300 w-full sm:w-auto lg:w-full"
+                    >
+                      <span>Explore our work</span>
+                      <FiArrowRight className="w-4 h-4" />
+                    </Link>
+                    <Link
+                      href="/contact"
+                      className="inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-white/15 hover:border-[#FFC000] text-white hover:text-[#FFC000] font-medium text-sm sm:text-base rounded-lg transition-colors w-full sm:w-auto lg:w-full"
+                    >
+                      <span>Talk to our team</span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
+        </section>
+
+        {/* FAQ Accordion */}
+        <section className="py-14 sm:py-16 px-6 sm:px-8 lg:px-12 border-t border-white/[0.06]">
+          <div className="max-w-[1280px] mx-auto">
+            <ScrollReveal>
+              <div className="mb-10">
+                <span className="text-xs font-bold tracking-[0.22em] text-[#FFC000] uppercase mb-3 block">
+                  FREQUENTLY ASKED QUESTIONS
+                </span>
+                <h2
+                  className={`text-3xl sm:text-4xl font-bold text-white tracking-tight ${playfair.className}`}
+                >
+                  Clear answers before we begin.
+                </h2>
+              </div>
+            </ScrollReveal>
+
+            <div className="space-y-3">
+              {page.faqs.map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={faq.q}
+                    className="rounded-2xl bg-[#0B0D12] border border-white/[0.08] overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left focus:outline-none"
+                    >
+                      <span className="text-base sm:text-lg font-semibold text-white">
+                        {faq.q}
+                      </span>
+                      <FiChevronDown
+                        className={`w-5 h-5 shrink-0 text-[#FFC000] transition-transform duration-300 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.25, ease: "easeInOut" }}
+                        >
+                          <div className="px-6 pb-5 text-sm sm:text-base text-gray-400 leading-relaxed border-t border-white/[0.06] pt-4">
+                            {faq.a}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Related Pages Links */}
+        <section className="py-14 sm:py-16 px-6 sm:px-8 lg:px-12 border-t border-white/[0.06]">
+          <div className="max-w-[1280px] mx-auto">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <span className="text-xs font-bold tracking-[0.22em] text-[#FFC000] uppercase mb-2 block">
+                  RELATED CAPABILITIES &amp; LOCATIONS
+                </span>
+                <h2
+                  className={`text-2xl sm:text-3xl font-bold text-white tracking-tight ${playfair.className}`}
+                >
+                  Explore more ways Bizleap supports growth.
+                </h2>
+              </div>
+              <Link
+                href="/services"
+                className="text-sm font-medium text-[#FFC000] hover:underline inline-flex items-center gap-1.5"
+              >
+                <span>All services</span>
+                <FiArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+              {relatedPages.map((rel) => (
+                <Link
+                  key={rel.slug}
+                  href={`/${rel.slug}`}
+                  className="group p-6 rounded-2xl bg-[#0B0D12] border border-white/[0.08] hover:border-[#FFC000]/40 transition-all duration-300 flex flex-col justify-between"
+                >
+                  <div>
+                    <span className="text-[11px] font-bold tracking-[0.18em] text-[#FFC000] uppercase block mb-2">
+                      {rel.eyebrow}
+                    </span>
+                    <h3 className="text-lg font-bold text-white group-hover:text-[#FFC000] transition-colors mb-2">
+                      {rel.footerLabel}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-gray-400 leading-relaxed line-clamp-3">
+                      {rel.metaDescription}
+                    </p>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs font-semibold text-gray-300 group-hover:text-[#FFC000]">
+                    <span>View page</span>
+                    <FiArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+    </>
+  );
+}

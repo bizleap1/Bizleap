@@ -163,25 +163,25 @@ export default function AIServicesPage() {
         <title key="title">AI Innovation & Services | Bizleap</title>
         <meta name="description" content="Unlock the potential of Artificial Intelligence with Bizleap. We provide Generative AI, Automation, and Custom AI solutions for modern businesses." key="description" />
         <meta name="keywords" content="artificial intelligence, generative ai, custom llm, ai automation, bizleap ai" />
-        <link rel="canonical" href="https://bizleap.in/aiservices" />
+        <link rel="canonical" href="https://www.bizleap.in/aiservices" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Service",
-              "@id": "https://bizleap.in/aiservices#service",
-              "url": "https://bizleap.in/aiservices",
+              "@id": "https://www.bizleap.in/aiservices#service",
+              "url": "https://www.bizleap.in/aiservices",
               "name": "AI Innovation & Services",
               "description": "Bizleap provides Generative AI integration, AI-powered automation, predictive analytics, and custom AI solutions to help businesses stay competitive.",
-              "provider": { "@id": "https://bizleap.in/#organization" },
+              "provider": { "@id": "https://www.bizleap.in/#organization" },
               "serviceType": "AI & Technology Services",
               "breadcrumb": {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bizleap.in/" },
-                  { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://bizleap.in/services" },
-                  { "@type": "ListItem", "position": 3, "name": "AI Services", "item": "https://bizleap.in/aiservices" }
+                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.bizleap.in/" },
+                  { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.bizleap.in/services" },
+                  { "@type": "ListItem", "position": 3, "name": "AI Services", "item": "https://www.bizleap.in/aiservices" }
                 ]
               },
               "hasOfferCatalog": {
