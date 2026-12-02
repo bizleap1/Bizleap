@@ -177,7 +177,6 @@ export default function Work() {
                   fill
                   sizes="(max-width: 768px) 100vw, 60vw"
                   className="object-cover transition-transform duration-1000 group-hover:scale-105"
-                  priority
                 />
                 
                 <div className="absolute inset-0 bg-black/20" />

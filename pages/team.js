@@ -372,7 +372,7 @@ export default function Team() {
                         width={300}
                         height={300}
                         className="object-cover h-full w-full group-hover:scale-110 transition-transform duration-500"
-                        priority={true}
+                        priority={i === 0}
                       />
                     </div>
                   </div>
@@ -467,7 +467,6 @@ export default function Team() {
                     height={250}
                     className="object-cover h-full w-full group-hover:scale-110 transition-transform duration-500"
                     style={person.style}
-                    priority={i < 4}
                   />
                 </div>
 

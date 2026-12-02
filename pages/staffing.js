@@ -201,6 +201,7 @@ export default function StaffingServicesPage() {
                       src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&q=80&w=1200"
                       alt="Talent Acquisition"
                       fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover object-top transform hover:scale-105 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>

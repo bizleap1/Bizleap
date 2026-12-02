@@ -147,6 +147,8 @@ export default function BlogsPage() {
                       <img
                         src={blog.image}
                         alt={blog.title}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-90 group-hover:opacity-100"
                       />
                       {/* Elegant overlay gradient on hover */}

@@ -413,8 +413,8 @@ export default function SEOAuditsService() {
                 src="/service/Charcoal backdrop and cream audit report.png"
                 alt="Bizleap SEO & Website Audit Report"
                 fill
+                sizes="100vw"
                 priority
-                quality={100}
                 className="object-cover object-right md:object-center select-none"
               />
             </div>

@@ -77,13 +77,21 @@ function ProjectsCarousel() {
   useEffect(() => {
     const container = scrollContainerRef.current
     if (!container) return
+    let rafId = null
     const onScroll = () => {
-      const itemW = container.children[0]?.clientWidth || 1
-      const idx = Math.round(container.scrollLeft / itemW)
-      if (idx !== currentIndex && idx >= 0 && idx < PROJECTS.length) setCurrentIndex(idx)
+      if (rafId !== null) return
+      rafId = requestAnimationFrame(() => {
+        rafId = null
+        const itemW = container.children[0]?.clientWidth || 1
+        const idx = Math.round(container.scrollLeft / itemW)
+        if (idx !== currentIndex && idx >= 0 && idx < PROJECTS.length) setCurrentIndex(idx)
+      })
     }
     container.addEventListener('scroll', onScroll, { passive: true })
-    return () => container.removeEventListener('scroll', onScroll)
+    return () => {
+      container.removeEventListener('scroll', onScroll)
+      if (rafId !== null) cancelAnimationFrame(rafId)
+    }
   }, [currentIndex])
 
   return (
@@ -348,7 +356,6 @@ export default function WebDesignService() {
               alt="UI/UX & Web Design - Digital experiences designed to work beautifully"
               fill
               priority
-              quality={100}
               className="object-cover object-right md:object-right"
               sizes="100vw"
             />

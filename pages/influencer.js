@@ -113,6 +113,8 @@ export default function InfluencerPage() {
             <img
               src={inf.image}
               alt={inf.name}
+              loading="lazy"
+              decoding="async"
               className="w-full h-56 object-cover"
             />
             <div className="p-5">

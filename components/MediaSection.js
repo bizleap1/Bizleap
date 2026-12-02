@@ -60,12 +60,12 @@ function ReelCard({ reel, index, onClick }) {
     >
       <video
         ref={videoRef}
-        src={inView ? `${reel.src}#t=0.1` : null}
+        src={inView ? `${reel.src}#t=0.1` : undefined}
         className="w-full h-full object-cover"
         muted
         loop
         playsInline
-        preload="metadata"
+        preload={inView ? "metadata" : "none"}
         poster={reel.poster}
       />
 
@@ -74,6 +74,8 @@ function ReelCard({ reel, index, onClick }) {
         <img
           src={reel.poster}
           alt="reel cover"
+          loading="lazy"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 group-hover:opacity-0"
         />
       )}

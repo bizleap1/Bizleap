@@ -42,6 +42,7 @@ export default function Masato() {
           src="/images/Masato.png"
           alt="Masato Hero"
           fill
+          sizes="100vw"
           className="object-cover"
           priority
         />

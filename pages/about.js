@@ -200,6 +200,7 @@ export default function About() {
                 src="/images/Office2.webp"
                 alt="BizLeap Culture"
                 fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover transition-all duration-1000 group-hover:scale-105 opacity-80 group-hover:opacity-100"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80" />

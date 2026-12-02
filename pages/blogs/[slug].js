@@ -126,6 +126,7 @@ export default function BlogPost({ blog, authorDetails, authorSlug, relatedBlogs
                 transition={{ duration: 1.5, ease: "easeOut" }}
                 src={blog.image}
                 alt={blog.title}
+                decoding="async"
                 className="w-full h-full object-cover object-center"
               />
             ) : (
@@ -190,7 +191,7 @@ export default function BlogPost({ blog, authorDetails, authorSlug, relatedBlogs
                 >
                   <div className="w-14 h-14 rounded-full bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center text-black font-black text-xl shadow-lg overflow-hidden border-2 border-transparent group-hover:border-yellow-400 transition-colors shrink-0">
                     {authorDetails?.image ? (
-                      <img src={authorDetails.image} alt={`Profile photo of ${blog.author}`} className="w-full h-full object-cover" />
+                      <img src={authorDetails.image} alt={`Profile photo of ${blog.author}`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                     ) : (
                       <span>{blog.author.split(" ").map((n) => n[0]).join("")}</span>
                     )}
@@ -364,6 +365,8 @@ export default function BlogPost({ blog, authorDetails, authorSlug, relatedBlogs
                               <img
                                 src={related.image}
                                 alt={related.title}
+                                loading="lazy"
+                                decoding="async"
                                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                               />
                             ) : (

@@ -199,6 +199,7 @@ export default function ContractStaffingPage() {
                       src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=80&w=1200"
                       alt="Flexible Workforce"
                       fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover object-top transform hover:scale-105 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>

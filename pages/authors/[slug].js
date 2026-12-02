@@ -118,6 +118,7 @@ export default function AuthorProfile({ author, authorBlogs }) {
                 <img
                   src={author.image}
                   alt={`Profile photo of ${author.name}`}
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               ) : (
@@ -223,6 +224,8 @@ export default function AuthorProfile({ author, authorBlogs }) {
                           <img
                             src={blog.image}
                             alt={blog.title}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                           />
                         )}

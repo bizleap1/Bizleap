@@ -81,6 +81,8 @@ export default function BizleapChatbot() {
   const chatPanelRef = useRef(null);
 
   useEffect(() => {
+    let rafId = null;
+
     function handleOutsideInteraction(e) {
       // 1. Handle tooltip hiding
       if (showTooltip) {
@@ -100,13 +102,22 @@ export default function BizleapChatbot() {
         }
       }
     }
+
+    function handleScroll() {
+      if (!showTooltip || rafId !== null) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        setShowTooltip(false);
+      });
+    }
     
     document.addEventListener("mousedown", handleOutsideInteraction);
-    document.addEventListener("scroll", handleOutsideInteraction, true);
+    document.addEventListener("scroll", handleScroll, { capture: true, passive: true });
     
     return () => {
       document.removeEventListener("mousedown", handleOutsideInteraction);
-      document.removeEventListener("scroll", handleOutsideInteraction, true);
+      document.removeEventListener("scroll", handleScroll, { capture: true });
+      if (rafId !== null) cancelAnimationFrame(rafId);
     };
   }, [isOpen, showTooltip]);
 

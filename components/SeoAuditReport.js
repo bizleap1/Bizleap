@@ -190,6 +190,8 @@ export default function SeoAuditReport({ report, onReset, fontClassName = "" }) 
               <img
                 src="/logo.png"
                 alt="Bizleap"
+                loading="lazy"
+                decoding="async"
                 className="h-9 sm:h-10 w-auto object-contain mb-4"
               />
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white !font-sans">

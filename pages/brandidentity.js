@@ -138,17 +138,25 @@ function BrandWorkCarousel() {
   useEffect(() => {
     const container = scrollContainerRef.current
     if (!container) return
+    let rafId = null
     const handleScroll = () => {
-      const itemWidth = container.children[0]?.clientWidth || 1
-      const gap = 24
-      const scrollPos = container.scrollLeft
-      const idx = Math.round(scrollPos / (itemWidth + gap))
-      if (idx >= 0 && idx < BRAND_PORTFOLIO.length && idx !== currentIndex) {
-        setCurrentIndex(idx)
-      }
+      if (rafId !== null) return
+      rafId = requestAnimationFrame(() => {
+        rafId = null
+        const itemWidth = container.children[0]?.clientWidth || 1
+        const gap = 24
+        const scrollPos = container.scrollLeft
+        const idx = Math.round(scrollPos / (itemWidth + gap))
+        if (idx >= 0 && idx < BRAND_PORTFOLIO.length && idx !== currentIndex) {
+          setCurrentIndex(idx)
+        }
+      })
     }
     container.addEventListener("scroll", handleScroll, { passive: true })
-    return () => container.removeEventListener("scroll", handleScroll)
+    return () => {
+      container.removeEventListener("scroll", handleScroll)
+      if (rafId !== null) cancelAnimationFrame(rafId)
+    }
   }, [currentIndex])
 
   return (
@@ -396,8 +404,8 @@ export default function BrandIdentityService() {
             src="/service/Premium BIZLEAP Brand Stationery.png"
             alt="Premium BIZLEAP Brand Stationery"
             fill
+            sizes="100vw"
             priority
-            quality={100}
             className="object-cover object-right md:object-center"
           />
           {/* Subtle gradient overlays to ensure text is crisp & readable across all screen sizes */}
@@ -540,7 +548,6 @@ export default function BrandIdentityService() {
                     alt="BIZLEAP Brand Guidelines open manual on stone specimen showing typography, colour swatches, and logo variations"
                     width={1536}
                     height={1024}
-                    priority
                     className="w-full h-auto object-cover rounded-sm"
                     sizes="(max-width: 900px) 100vw, 58vw"
                   />

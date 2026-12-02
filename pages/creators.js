@@ -85,7 +85,7 @@ function SafeImage({ src, alt, width, height, className = "" }) {
   const safeSrc = src?.startsWith("/") ? src : `/${src}`;
 
   if (isExternal || src?.endsWith(".svg") || safeSrc?.endsWith(".svg")) {
-    return <img src={isExternal ? src : safeSrc} alt={alt} width={width} height={height} className={className} onError={() => setError(true)} />;
+    return <img src={isExternal ? src : safeSrc} alt={alt} width={width} height={height} loading="lazy" decoding="async" className={className} onError={() => setError(true)} />;
   }
 
   return <Image src={safeSrc} alt={alt} width={width} height={height} className={className} onError={() => setError(true)} />;
@@ -669,6 +669,7 @@ function CreatorsHero() {
                   <img
                     src={creator.image}
                     alt={creator.name}
+                    decoding="async"
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     onError={(e) => { e.target.onerror = null; e.target.src = '/Creators/Vogue India.png' }}
                   />
@@ -705,7 +706,7 @@ function CreatorsHero() {
                     boxShadow: isActive ? '0 0 30px rgba(250,204,21,0.4)' : 'none'
                   }}
                 >
-                  <img src={creator.image} alt={creator.name} className="w-full h-full object-cover object-top" />
+                  <img src={creator.image} alt={creator.name} decoding="async" className="w-full h-full object-cover object-top" />
                 </div>
               );
             })}
@@ -731,6 +732,8 @@ function CreatorsHero() {
             <img
               src={hoveredCreator.image}
               alt={hoveredCreator.name}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover object-top"
               onError={(e) => { e.target.onerror = null; e.target.src = '/Creators/Vogue India.png' }}
             />

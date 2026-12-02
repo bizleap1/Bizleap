@@ -42,6 +42,7 @@ export default function TuliRestro() {
           src="/images/Tuii.png"
           alt="Tuli Restro Hero"
           fill
+          sizes="100vw"
           className="object-cover"
           priority
         />

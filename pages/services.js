@@ -175,7 +175,6 @@ export default function ServicesPage() {
                           fill
                           className="object-cover"
                           sizes="100vw"
-                          priority={index === 0}
                         />
                       </div>
                     </div>
@@ -240,7 +239,6 @@ export default function ServicesPage() {
                         fill
                         className="object-cover transition-transform duration-700 hover:scale-[1.02]"
                         sizes="(max-width: 1024px) 100vw, 54vw"
-                        priority={index === 0}
                       />
                     </motion.div>
                   </div>

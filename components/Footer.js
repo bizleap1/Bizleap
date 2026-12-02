@@ -73,7 +73,6 @@ const Footer = () => {
                 fill
                 sizes="192px"
                 className="object-contain object-left"
-                priority
               />
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed max-w-sm">

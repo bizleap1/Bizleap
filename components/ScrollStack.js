@@ -17,12 +17,14 @@ const ScrollStack = ({ children }) => {
 
   useEffect(() => {
     const container = containerRef.current;
+    if (!container) return;
     const cards = Array.from(container.querySelectorAll(".scroll-stack-card"));
     cardsRef.current = cards;
 
-    const handleScroll = () => {
+    let rafId = null;
+    const updateCards = () => {
+      rafId = null;
       const scrollTop = container.scrollTop;
-      const containerHeight = container.clientHeight;
 
       cardsRef.current.forEach((card, i) => {
         const cardOffset = i * 60; // spacing between stacked cards
@@ -36,10 +38,18 @@ const ScrollStack = ({ children }) => {
       });
     };
 
-    container.addEventListener("scroll", handleScroll);
-    handleScroll(); // initial update
+    const handleScroll = () => {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(updateCards);
+    };
 
-    return () => container.removeEventListener("scroll", handleScroll);
+    container.addEventListener("scroll", handleScroll, { passive: true });
+    updateCards(); // initial update
+
+    return () => {
+      container.removeEventListener("scroll", handleScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return (

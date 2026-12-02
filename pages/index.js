@@ -1,15 +1,15 @@
 import Head from "next/head";
+import dynamic from "next/dynamic";
 import AboutSection from "../components/AboutSection";
-import ClientsSection from "../components/ClientsSection";
 import Hero from "../components/Hero";
-import MediaSection from "../components/MediaSection";
-import PortfolioCard from "../components/PortfolioCard";
-import ServicesSection2 from "../components/Services";
-import Stats from "../components/Stats";
 
-import Work from "../components/Work";
-import BrandSlider from "../components/Logo";
-import FAQSection from "../components/FAQSection";
+const BrandSlider = dynamic(() => import("../components/Logo"));
+const Stats = dynamic(() => import("../components/Stats"));
+const ServicesSection2 = dynamic(() => import("../components/Services"));
+const Work = dynamic(() => import("../components/Work"));
+const MediaSection = dynamic(() => import("../components/MediaSection"));
+const ClientsSection = dynamic(() => import("../components/ClientsSection"));
+const FAQSection = dynamic(() => import("../components/FAQSection"));
 
 export default function Home() {
   return (

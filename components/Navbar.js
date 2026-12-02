@@ -52,9 +52,19 @@ export default function Navbar({ topOffset = false }) {
 
   // Handle scroll to toggle background
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50)
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
+    let rafId = null
+    const handleScroll = () => {
+      if (rafId !== null) return
+      rafId = requestAnimationFrame(() => {
+        rafId = null
+        setScrolled(window.scrollY > 50)
+      })
+    }
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", handleScroll)
+      if (rafId !== null) cancelAnimationFrame(rafId)
+    }
   }, [])
 
   // Lock body scroll when mobile menu is open
@@ -89,7 +99,6 @@ export default function Navbar({ topOffset = false }) {
                 fill
                 sizes="(max-width: 768px) 100px, 140px"
                 className="object-contain"
-                priority
               />
             </div>
           </Link>

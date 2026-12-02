@@ -199,6 +199,7 @@ export default function ContractToHirePage() {
                       src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=1200"
                       alt="Risk-Free Hiring"
                       fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover object-top transform hover:scale-105 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>

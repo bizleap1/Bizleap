@@ -2,7 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    qualities: [75, 100],
+    qualities: [75],
     remotePatterns: [
       {
         protocol: 'https',
@@ -57,6 +57,42 @@ const nextConfig = {
         source: '/test-logos',
         destination: '/',
         permanent: true,
+      },
+    ];
+  },
+  async headers() {
+    const cacheHeaders = [
+      {
+        key: 'Cache-Control',
+        value: 'public, max-age=2592000, stale-while-revalidate=86400',
+      },
+    ];
+    const mediaFolders = [
+      'videos',
+      'images',
+      'service',
+      'Casestudy',
+      'brands',
+      'clients',
+      'Creators',
+      'healthcare',
+      'influencers pic',
+      'influencers%20pic',
+      'new logos',
+      'new%20logos',
+      'portfolio',
+      'publications',
+      'startups',
+      'team',
+    ];
+    return [
+      ...mediaFolders.map((folder) => ({
+        source: `/${folder}/:path*`,
+        headers: cacheHeaders,
+      })),
+      {
+        source: '/:asset(jhol-momo\\.mp4|meher-ganga-2\\.mp4|oswal-jwellers\\.mp4|balaji-enterprise\\.mp4|luxury-greenacres\\.mp4|taubys\\.mp4)',
+        headers: cacheHeaders,
       },
     ];
   },

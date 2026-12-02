@@ -42,6 +42,7 @@ export default function Meher() {
           src="/images/Meher.png"
           alt="Meher Infra Solutions Hero"
           fill
+          sizes="100vw"
           className="object-cover"
           priority
         />

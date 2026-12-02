@@ -49,20 +49,23 @@ export default function App({ Component, pageProps }) {
   };
 
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.5, // Super smooth "makhan" duration
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      smoothTouch: true, // Enable for mobile/iOS
-      touchMultiplier: 2, // Make mobile feel responsive
-    });
-
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
     }
 
-    requestAnimationFrame(raf);
+    const lenis = new Lenis({
+      duration: 1.1,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+
+    let rafId = null;
+    function raf(time) {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    }
+
+    rafId = requestAnimationFrame(raf);
 
     const handleRouteChange = () => {
       lenis.scrollTo(0, { immediate: true });
@@ -71,6 +74,9 @@ export default function App({ Component, pageProps }) {
     router.events.on("routeChangeComplete", handleRouteChange);
 
     return () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
       router.events.off("routeChangeComplete", handleRouteChange);
       lenis.destroy();
     };
@@ -82,7 +88,7 @@ export default function App({ Component, pageProps }) {
       <Head>
         {/* Primary SEO */}
         <title key="title">Bizleap - The best digital marketing company in Nagpur</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content="Driven by Design. Backed by Results. Bizleap creates thoughtful design and digital experiences that help businesses grow." key="description" />
 
         {/* International & Geographic Targeting (USA, UK, UAE) */}

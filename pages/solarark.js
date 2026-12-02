@@ -42,6 +42,7 @@ export default function SolarArk() {
           src="/images/Solar.png"
           alt="Solar Ark Hero"
           fill
+          sizes="100vw"
           className="object-cover"
           priority
         />

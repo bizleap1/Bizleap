@@ -347,7 +347,6 @@ export default function SocialMediaMarketingService() {
               alt="Social Media Marketing - Smartphones showcase food reels and social grids"
               fill
               priority
-              quality={100}
               className="object-cover object-right md:object-right"
               sizes="100vw"
             />
@@ -769,10 +768,8 @@ export default function SocialMediaMarketingService() {
                           alt={expertisePlatforms[activeExpertiseTab].imageAlt}
                           width={1586}
                           height={992}
-                          quality={100}
                           sizes="(max-width: 1024px) 100vw, 58vw"
                           className="w-full h-auto object-cover block group-hover:scale-[1.02] transition-transform duration-500"
-                          priority
                         />
                         <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#FFC000] text-black flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
                           <FiArrowUpRight className="w-4 h-4 stroke-[2.5]" />
@@ -785,10 +782,8 @@ export default function SocialMediaMarketingService() {
                           alt={expertisePlatforms[activeExpertiseTab].imageAlt}
                           width={1586}
                           height={992}
-                          quality={100}
                           sizes="(max-width: 1024px) 100vw, 58vw"
                           className="w-full h-auto object-cover block"
-                          priority
                         />
                       </div>
                     )}
