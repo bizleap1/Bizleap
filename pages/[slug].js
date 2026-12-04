@@ -110,6 +110,14 @@ export default function SeoLandingPage({ page, relatedPages }) {
 
   const canonicalUrl = `https://www.bizleap.in/${page.slug}`;
 
+  const validCityClients = (page.cityClientsSection?.clients || []).filter(
+    (item) =>
+      item &&
+      !item.isPlaceholder &&
+      !(typeof item === "string" && item.includes("[CLIENT")) &&
+      !(typeof item?.client === "string" && item.client.includes("[CLIENT"))
+  );
+
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -121,7 +129,7 @@ export default function SeoLandingPage({ page, relatedPages }) {
     provider: {
       "@id": "https://www.bizleap.in/#organization",
     },
-    areaServed: [
+    areaServed: page.areaServed || [
       "Maharashtra",
       "Gujarat",
       "Delhi",
@@ -486,6 +494,66 @@ export default function SeoLandingPage({ page, relatedPages }) {
             ))}
           </div>
         </section>
+
+        {/* Pune/Mumbai Clients & Results (rendered only once real entries exist) */}
+        {validCityClients.length > 0 && (
+          <section className="py-12 sm:py-14 px-6 sm:px-8 lg:px-12 border-t border-white/[0.06]">
+            <div className="max-w-[1280px] mx-auto">
+              <ScrollReveal>
+                <span className="text-xs sm:text-[13px] font-bold tracking-[0.22em] text-[#FFC000] uppercase mb-3 block">
+                  CLIENT TRACK RECORD
+                </span>
+                <h2
+                  className={`text-3xl sm:text-4xl font-bold text-white tracking-tight mb-8 font-[family-name:var(--font-playfair)]`}
+                >
+                  {page.cityClientsSection?.title || "Pune/Mumbai clients & results"}
+                </h2>
+              </ScrollReveal>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5">
+                {validCityClients.map((entry, idx) => {
+                  const isObj = typeof entry === "object";
+                  const label = isObj ? entry.client : entry;
+                  const meta = isObj
+                    ? [entry.city, entry.service].filter(Boolean).join(" · ")
+                    : "";
+                  const detail = isObj ? entry.result || entry.description : "";
+
+                  return (
+                    <div
+                      key={idx}
+                      className="p-6 rounded-2xl bg-[#0B0D12] border border-white/[0.08] flex flex-col justify-between gap-3"
+                    >
+                      <div>
+                        {meta && (
+                          <p className="text-xs font-semibold uppercase tracking-wider text-[#FFC000] mb-2">
+                            {meta}
+                          </p>
+                        )}
+                        <h3 className="text-lg font-bold text-white mb-2">
+                          {label}
+                        </h3>
+                        {detail && (
+                          <p className="text-sm text-gray-300 leading-relaxed">
+                            {detail}
+                          </p>
+                        )}
+                      </div>
+                      {isObj && entry.href && (
+                        <Link
+                          href={entry.href}
+                          className="text-xs font-semibold text-[#FFC000] hover:underline inline-flex items-center gap-1.5 pt-2"
+                        >
+                          <span>View case study</span>
+                          <FiArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* How We Work Process Section */}
         <section

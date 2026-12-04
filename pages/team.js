@@ -299,8 +299,8 @@ export default function Team() {
               "name": "Bizleap",
               "url": "https://www.bizleap.in",
               "member": [
-                { "@type": "Person", "name": "Akshat Soni", "jobTitle": "Co-Founder & CEO", "url": "https://www.bizleap.in/akshat" },
-                { "@type": "Person", "name": "Kaushal B", "jobTitle": "Co-Founder & CTO", "url": "https://www.bizleap.in/kaushal" }
+                { "@type": "Person", "name": "Akshat Soni", "jobTitle": "Co-Founder & CEO", "url": "https://www.bizleap.in/authors/akshat-soni" },
+                { "@type": "Person", "name": "Kaushal B", "jobTitle": "Co-Founder & CTO", "url": "https://www.bizleap.in/authors/kaushal-b" }
               ]
             }
           })

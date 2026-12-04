@@ -38,11 +38,11 @@ export default function Navbar({ topOffset = false }) {
 
   const teamSubmenu = [
     { 
-      name: "Founder", 
+      name: "Co-Founders", 
       href: "#",
       subItems: [
-        { name: "Akshat Soni", href: "/akshat" },
-        { name: "Kaushal B", href: "/kaushal" },
+        { name: "Akshat Soni", href: "/authors/akshat-soni" },
+        { name: "Kaushal B", href: "/authors/kaushal-b" },
       ]
     },
     { name: "Our Team", href: "/team" },

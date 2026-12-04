@@ -8,8 +8,8 @@ export const AUTHORS_DATA = [
   {
     id: "kaushal-b",
     name: "Kaushal B",
-    role: "Co-Founder & Growth Specialist",
-    bio: "Kaushal is a growth marketer and AI specialist with a deep understanding of enterprise-scale automation. He helps brands transform their operations through advanced technology.",
+    role: "Co-Founder & CTO",
+    bio: "Kaushal B is Co-Founder & CTO at Bizleap, a growth marketer and AI specialist with a deep understanding of enterprise-scale automation. He helps brands transform their operations through advanced technology.",
     image: "/kaushal banginwar.JPEG",
     socials: {
       linkedin: "https://www.linkedin.com/in/kaushalbanginwar",
@@ -19,8 +19,8 @@ export const AUTHORS_DATA = [
   {
     id: "akshat-soni",
     name: "Akshat Soni",
-    role: "Lead Designer & Strategist",
-    bio: "Akshat merges premium visual design with psychological conversion strategies to craft B2B experiences that drive measurable impact.",
+    role: "Co-Founder & CEO",
+    bio: "Akshat Soni is Co-Founder & CEO at Bizleap, merging premium visual design with psychological conversion strategies to craft B2B experiences that drive measurable impact.",
     image: "/team/akshat soni.jpg",
     socials: {
       linkedin: "https://www.linkedin.com/in/theakshatsoni/",
