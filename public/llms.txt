@@ -43,7 +43,7 @@
 ## Authors & Specialists
 
 - [Akshat Soni](https://www.bizleap.in/authors/akshat-soni): Co-Founder & CEO, Lead Designer & Strategist at Bizleap focusing on B2B design and conversion strategy.
-- [Kaushal B](https://www.bizleap.in/authors/kaushal-b): Co-Founder & CTO, Growth Specialist & AI marketer leading enterprise automation and growth initiatives.
+- [Kaushal B](https://www.bizleap.in/authors/kaushal-b): Co-Founder & CTO, Growth Specialist & AI marketer leading enterprise automation and growth initiatives ([kaushalbanginwar.in](https://kaushalbanginwar.in)).
 - [Indrajit Kshirsagar](https://www.bizleap.in/authors/indrajit-kshirsagar): AI Specialist & General Manager Technology and Operations overseeing site architecture and technical performance.
 - [Praveer Sunil Tarudkar](https://www.bizleap.in/authors/praveer-tarudkar): Meta Ads Specialist & Web Developer at Bizleap in Nagpur; manages ₹1 lakh+ in monthly ad spend across Meta Ads and Google Ads (highest ROAS achieved on a campaign: 24.05x).
 

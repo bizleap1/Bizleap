@@ -80,7 +80,10 @@ const GlobalSchema = () => {
                         "name": "Kaushal B",
                         "jobTitle": "Co-Founder & CTO",
                         "url": `${siteUrl}/authors/kaushal-b`,
-                        "sameAs": "https://www.linkedin.com/in/kaushalbanginwar"
+                        "sameAs": [
+                            "https://kaushalbanginwar.in",
+                            "https://www.linkedin.com/in/kaushalbanginwar"
+                        ]
                     }
                 ],
                 "employee": [

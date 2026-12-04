@@ -2,7 +2,7 @@
 import Head from "next/head";
 import Image from "next/image";
 import { motion, useInView } from "framer-motion";
-import { Linkedin, Instagram, Mail } from "lucide-react";
+import { Linkedin, Instagram, Mail, Globe } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
 import MediaSection from "../components/MediaSection";
@@ -300,7 +300,7 @@ export default function Team() {
               "url": "https://www.bizleap.in",
               "member": [
                 { "@type": "Person", "name": "Akshat Soni", "jobTitle": "Co-Founder & CEO", "url": "https://www.bizleap.in/authors/akshat-soni" },
-                { "@type": "Person", "name": "Kaushal B", "jobTitle": "Co-Founder & CTO", "url": "https://www.bizleap.in/authors/kaushal-b" }
+                { "@type": "Person", "name": "Kaushal B", "jobTitle": "Co-Founder & CTO", "url": "https://www.bizleap.in/authors/kaushal-b", "sameAs": ["https://kaushalbanginwar.in", "https://www.linkedin.com/in/kaushalbanginwar"] }
               ]
             }
           })
@@ -387,6 +387,18 @@ export default function Team() {
                 <div className="flex justify-center gap-4">
                   {person.name === "Kaushal B" ? (
                     <>
+                      <motion.a
+                        href="https://kaushalbanginwar.in"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Kaushal Banginwar Website"
+                        className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black hover:border-white transition-colors duration-300"
+                        whileHover={{ scale: 1.1 }}
+                        whileTap={{ scale: 0.95 }}
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <Globe className="w-4 h-4" />
+                      </motion.a>
                       <div className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white cursor-default" onClick={(e) => e.stopPropagation()}>
                         <Linkedin className="w-4 h-4" />
                       </div>

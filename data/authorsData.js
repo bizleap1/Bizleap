@@ -11,7 +11,12 @@ export const AUTHORS_DATA = [
     role: "Co-Founder & CTO",
     bio: "Kaushal B is Co-Founder & CTO at Bizleap, a growth marketer and AI specialist with a deep understanding of enterprise-scale automation. He helps brands transform their operations through advanced technology.",
     image: "/kaushal banginwar.JPEG",
+    sameAs: [
+      "https://kaushalbanginwar.in",
+      "https://www.linkedin.com/in/kaushalbanginwar"
+    ],
     socials: {
+      website: "https://kaushalbanginwar.in",
       linkedin: "https://www.linkedin.com/in/kaushalbanginwar",
       twitter: "https://twitter.com/"
     }
