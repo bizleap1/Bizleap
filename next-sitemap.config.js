@@ -5,13 +5,14 @@ module.exports = {
   sitemapSize: 5000,
   changefreq: 'weekly',
   priority: 0.7,
-  // Exclude: admin routes, API routes, temp/test routes, redirect-only routes, and the non-approved author page
+  // Exclude: admin routes, API routes, temp/test routes, redirect-only routes, draft reports with TODOs, and non-approved author page
   exclude: [
     '/authors/aditya-sule',
     '/kaushal',
     '/akshat',
     '/test-logos',
     '/tempwork',
+    '/reports/maharashtra-digital-marketing-report-2026', // TODO: remove once dataset TODO placeholders in data/maharashtraReportData.js are filled
     '/api/*',
     '/404',
     '/500',

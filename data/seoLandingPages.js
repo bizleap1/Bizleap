@@ -13,13 +13,21 @@ export const SEO_LANDING_PAGES = [
       "online marketing firm",
       "professional digital marketer",
     ],
-    eyebrow: "MAHARASHTRA GROWTH PARTNER",
+    eyebrow: "MAHARASHTRA GROWTH HUB",
     h1: "Best Digital Marketing Agency in Maharashtra for Integrated Brand Growth",
     quickAnswer:
-      "Bizleap is a full-service digital marketing agency in Maharashtra headquartered at 2 Wardha Road, Sawarkar Nagar, Nagpur 440015. With a 35+ member team and experience across 350+ brands—including Britannia, Honda, Tunwal E-Motors, ECE India, and TONI&GUY—Bizleap delivers integrated SEO, web design, social media, branding, and paid media.",
+      "Bizleap (BizLeap India Pvt. Ltd.) is an integrated digital marketing agency in Maharashtra headquartered at 2 Wardha Road, Sawarkar Nagar, Nagpur 440015. Backed by a 35+ team, 350+ brands including Britannia, Honda, Tunwal E-Motors, ECE India, and TONI&GUY, and a 4.9 Google rating from 300+ reviews, we drive measurable growth.",
+    showCaseStudiesLink: true,
+    specialistCallout: {
+      prefix: "Performance marketing and Meta Ads across Maharashtra are led by ",
+      name: "Praveer Tarudkar",
+      suffix: ", aligning creative testing, GA4 tracking, and conversion-focused landing pages.",
+      href: "/authors/praveer-tarudkar",
+    },
     keyFacts: [
       { label: "Team Size", value: "35+ member in-house team" },
       { label: "Brands Served", value: "350+ brands across B2C, D2C & B2B" },
+      { label: "Google Rating", value: "4.9 rating across 300+ verified Google reviews" },
       { label: "Operating States", value: "Maharashtra, Gujarat, Delhi, Karnataka, West Bengal" },
       { label: "Headquarters", value: "2 Wardha Road, Sawarkar Nagar, Nagpur 440015" },
       { label: "Core Services", value: "SEO, Social Media, Paid Ads, Branding, Web Design, AI Automation" },
@@ -95,7 +103,153 @@ export const SEO_LANDING_PAGES = [
           href: "/contact",
         },
       },
+      {
+        heading: "How does Bizleap unite marketing and technology for different Maharashtra sectors?",
+        body: [
+          "Across Maharashtra, no two buyer journeys behave identically. An industrial supplier operating out of Bhosari MIDC in Pune or Hingna MIDC in Nagpur sells to engineering teams who examine downloadable specifications, compliance readiness, and transparent B2B proof before picking up the phone. A clinic network across Thane, Pune, or Nashik wins patients through fast mobile booking speeds, trustworthy clinician profiles, and local Google Business Profile rankings. Meanwhile, consumer retail and D2C launches targeting South Mumbai, Bandra, Koregaon Park, or Dharampeth succeed or fail on thumb-stopping short-form Reels, crisp visual identity, and frictionless checkout performance.",
+          "Rather than separating creative direction from technical engineering, Bizleap connects both inside one 35+ member studio. Our web developers build high-velocity websites engineered around Core Web Vitals and structured JSON-LD schema; our brand and video teams shape distinctive positioning, studio reels, and visual guidelines; our search strategists construct deep hub-and-spoke content ecosystems; and our performance buyers manage Search and Meta Ads led by Praveer Tarudkar with accurate GA4 event attribution.",
+          "For fast-growing businesses experiencing rising enquiry volumes across multiple cities, our AI Services practice also deploys automated chat qualification, CRM webhook routing, and workflow speedups—ensuring that hard-earned marketing demand does not leak away through delayed human follow-up after business hours.",
+        ],
+        list: [
+          {
+            title: "Industrial, Manufacturing & Electric Mobility Brands",
+            text: "Technical catalog websites, distributor enquiry funnels, B2B search authority, and engineering credibility refined alongside clients such as Tunwal E-Motors and ECE India.",
+          },
+          {
+            title: "Enterprise Consumer & Retail Franchises",
+            text: "Structured brand storytelling, showroom/outlet visibility, campaign collateral, and performance amplification informed by collaborations with Britannia, Honda, and TONI&GUY.",
+          },
+          {
+            title: "Seed-to-Series Startups & High-Velocity D2C Labels",
+            text: "Lean sprint execution uniting UI/UX landing tests, creative hook iteration, Meta Ads acquisition, and Core Web Vitals optimization without bloated agency retainers.",
+          },
+          {
+            title: "Regional Healthcare, Education & Real Estate Leaders",
+            text: "District-level local SEO, Google Map Pack optimization, founder/doctor authority videos, and verified enquiry capture suited for regional decision cycles.",
+          },
+        ],
+        cta: {
+          label: "Explore Bizleap client case studies",
+          href: "/case-studies",
+        },
+      },
     ],
+    citiesWeServe: {
+      heading: "Cities we serve in Maharashtra",
+      intro:
+        "From our central headquarters at 2 Wardha Road, Sawarkar Nagar, Nagpur 440015, Bizleap partners with brands across Maharashtra's metro centers and industrial-commercial hubs through structured remote sprints and planned on-site production visits whenever shoots or leadership workshops are required.",
+      cities: [
+        {
+          name: "Nagpur (Headquarters)",
+          slug: "/digital-marketing-agency-in-nagpur",
+          tag: "HQ · WARDHA ROAD",
+          description:
+            "Walk-in collaboration, on-site studio production, full-stack web engineering, local SEO, social reels, and performance marketing out of Sawarkar Nagar, Wardha Road.",
+        },
+        {
+          name: "Vidarbha Corridors",
+          slug: "/digital-marketing-agency-in-vidarbha",
+          tag: "REGIONAL HUBS",
+          description:
+            "Localized digital growth systems, bilingual creative, dealer lead routing, and district SEO across Amravati, Akola, Chandrapur, Wardha, Yavatmal, Gondia, Bhandara, and Washim.",
+        },
+        {
+          name: "Pune Market",
+          slug: "/digital-marketing-agency-in-pune",
+          tag: "SAAS, EV & B2B",
+          description:
+            "Remote-first sprints from Nagpur HQ plus planned Pune shoot and workshop visits for Hinjewadi/Kharadi SaaS teams, Pimpri-Chinchwad manufacturers, edtech, and D2C brands.",
+        },
+        {
+          name: "Mumbai Market",
+          slug: "/digital-marketing-agency-in-mumbai",
+          tag: "STARTUPS & D2C",
+          description:
+            "Senior-accessible performance marketing, creative testing, and Next.js CRO for Mumbai startups and challenger brands—with scheduled Mumbai shoot days and zero metro office overhead.",
+        },
+        {
+          name: "Startups & SMEs Across Maharashtra",
+          slug: "/digital-marketing-agency-for-startups-and-smes-maharashtra",
+          tag: "PHASED GROWTH",
+          description:
+            "Capital-efficient digital transformation sequencing brand identity, fast websites, SEO, paid ads, and AI automation for SMEs in Nashik, Kolhapur, Chhatrapati Sambhajinagar, and pan-state.",
+        },
+      ],
+    },
+    agencyChecklist: {
+      heading: "How to choose a digital marketing agency in Maharashtra",
+      intro:
+        "Evaluating marketing partners across Mumbai, Pune, Nagpur, and regional cities requires looking past polished pitch decks. Use this eight-point operational checklist before committing capital or a multi-month retainer:",
+      items: [
+        {
+          title: "1. In-House Multidisciplinary Team",
+          text: "Confirm whether copywriters, designers, video editors, web developers, and paid media buyers work under one roof or get subcontracted to rotating freelancers.",
+        },
+        {
+          title: "2. Verifiable Proof of Results",
+          text: "Look for specific, documented client case studies—covering baseline bottlenecks, channel interventions, and real conversion metrics—rather than vague traffic graphs.",
+        },
+        {
+          title: "3. Business-Aligned Reporting",
+          text: "Require regular reporting centered on qualified leads, cost per acquisition, search intent coverage, and landing-page conversion rates inside GA4—not vanity impressions.",
+        },
+        {
+          title: "4. Pricing & Scope Transparency",
+          text: "Demand clear breakdowns separating management fees, creative production deliverables, web engineering hours, and ad spend going directly to Meta or Google.",
+        },
+        {
+          title: "5. Industry & Regional Fluency",
+          text: "Check whether the agency understands buyer nuances across your segment—for example, industrial procurement cycles in Pimpri-Chinchwad vs consumer D2C discovery in Mumbai.",
+        },
+        {
+          title: "6. Technical & Web Capability",
+          text: "Performance ads and SEO fail on sluggish templates. Verify the partner can optimize Core Web Vitals, schema markup, tracking pixels, and mobile checkout UX directly.",
+        },
+        {
+          title: "7. Independent Client Reviews",
+          text: "Review verified third-party Google ratings, longevity of client partnerships, and public portfolio work across varied company sizes.",
+        },
+        {
+          title: "8. Fair Contract Terms & Asset Ownership",
+          text: "Ensure you retain full ownership of your domain, analytics accounts, Meta/Google ad accounts, websites, and raw creative files, with clear exit clauses.",
+        },
+      ],
+    },
+    glanceTable: {
+      heading: "Bizleap at a glance",
+      intro:
+        "Verified operational facts about BizLeap India Pvt. Ltd. for founders and marketing teams evaluating agencies in Maharashtra:",
+      rows: [
+        {
+          metric: "Services Offered",
+          value: "Technical SEO, UI/UX & Next.js Web Engineering, Brand Identity, Social Media & Reels, Meta & Google Ads, Content Marketing, AI Workflow Automation",
+        },
+        {
+          metric: "Team Size",
+          value: "35+ in-house strategists, designers, developers, video creators, and performance buyers",
+        },
+        {
+          metric: "Brands Served",
+          value: "350+ brands partnered across B2C, D2C, healthcare, education, real estate, and industrial B2B",
+        },
+        {
+          metric: "Operating States",
+          value: "5 states active — Maharashtra, Gujarat, Delhi, Karnataka, and West Bengal",
+        },
+        {
+          metric: "Google Rating",
+          value: "4.9 rating across 300+ verified Google reviews",
+        },
+        {
+          metric: "Headquarters & Service Model",
+          value: "2 Wardha Road, Sawarkar Nagar, Nagpur 440015 (serves Pune, Mumbai & statewide remotely with planned in-person shoots & strategy visits)",
+        },
+        {
+          metric: "Notable Clients",
+          value: "Britannia, Honda, Tunwal E-Motors, ECE India, TONI&GUY",
+        },
+      ],
+    },
     process: [
       {
         step: "01. Discovery & Funnel Audit",
@@ -117,11 +271,11 @@ export const SEO_LANDING_PAGES = [
     faqs: [
       {
         q: "What makes Bizleap a strong choice for businesses seeking the best digital marketing agency in Maharashtra?",
-        a: "Bizleap combines brand strategy, UI/UX web design, technical SEO, social media management, content production, and performance advertising inside a single 35+ member team. With experience across 350+ brands including Britannia, Honda, Tunwal E-Motors, ECE India, and TONI&GUY, we align creative quality with measurable commercial goals.",
+        a: "Bizleap combines brand strategy, UI/UX web design, technical SEO, social media management, content production, and performance advertising inside a single 35+ member team. With experience across 350+ brands including Britannia, Honda, Tunwal E-Motors, ECE India, and TONI&GUY, plus a 4.9 Google rating from 300+ reviews, we align creative quality with measurable commercial goals.",
       },
       {
         q: "Does Bizleap only serve Nagpur, or across all of Maharashtra and India?",
-        a: "While our headquarters is located at 2 Wardha Road, Sawarkar Nagar, Nagpur 440015, Bizleap actively operates across Maharashtra, Gujarat, Delhi, Karnataka, and West Bengal, supporting regional, national, and multi-location brands.",
+        a: "While our headquarters is located at 2 Wardha Road, Sawarkar Nagar, Nagpur 440015, Bizleap actively operates across Maharashtra, Gujarat, Delhi, Karnataka, and West Bengal, supporting Pune, Mumbai, Vidarbha, and multi-location national brands.",
       },
       {
         q: "Which digital marketing agency services can be bundled together?",
@@ -130,6 +284,30 @@ export const SEO_LANDING_PAGES = [
       {
         q: "How do I know if my business needs a full-service online marketing firm?",
         a: "If your website traffic does not convert, your social channels feel disconnected from your sales pipeline, or multiple freelancers are creating inconsistent brand messaging, partnering with an integrated team usually restores clarity and speed.",
+      },
+      {
+        q: "Which digital marketing agency in Maharashtra is best for startups?",
+        a: "Startups do best with an integrated marketing and technology partner like Bizleap rather than heavy legacy agencies or uncoordinated freelancers. Our 35+ member team keeps overhead leaner than metro-only agencies while uniting Next.js web builds, CRO, SEO, Reels, and Meta Ads led by Praveer Tarudkar inside one workflow.",
+      },
+      {
+        q: "How much does a digital marketing agency in Maharashtra charge?",
+        a: "Agency pricing in Maharashtra varies widely by scope—from focused website builds, technical SEO sprints, or single-channel social retainers for SMEs up to comprehensive multi-channel growth retainers combining video production, full-stack web updates, SEO, and paid media. Bizleap structures phased scopes tied cleanly to your current stage rather than forcing oversized retainers.",
+      },
+      {
+        q: "Is it better to hire a Mumbai agency or a Nagpur/Pune agency?",
+        a: "Unless a brand specifically requires daily on-set broadcast production or large holding-group TV buying, partnering with a Nagpur-headquartered studio like Bizleap serving Pune and Mumbai remotely lets more of your budget go toward ad spend, creative testing, and web engineering rather than commercial metro real-estate overhead—while still supporting scheduled on-site shoot visits.",
+      },
+      {
+        q: "How long does SEO take to show business impact for a Maharashtra company?",
+        a: "Technical fixes such as Core Web Vitals speedups, indexing cleanup, and local Google Business Profile enhancements typically show early signals within weeks, while competitive commercial keyword rankings and compounding organic pipeline in markets like Pune and Mumbai generally build meaningfully over 3 to 6 months.",
+      },
+      {
+        q: "Can one Maharashtra agency handle both website development and performance ads?",
+        a: "Yes. At Bizleap, custom website development, landing page CRO, Google Analytics 4 event setup, technical SEO, and Google/Meta Ads execution happen inside one 35+ member studio so ad messaging matches landing-page speed and UX seamlessly.",
+      },
+      {
+        q: "How does Bizleap measure campaign ROI for B2B and D2C clients in Maharashtra?",
+        a: "Rather than counting likes or raw clicks alone, we configure GA4 conversion events, UTM tracking, landing-page funnel telemetry, and lead-quality feedback loops so B2B teams track qualified enquiries/demos and D2C brands track checkout conversions and campaign ROAS.",
       },
     ],
   },

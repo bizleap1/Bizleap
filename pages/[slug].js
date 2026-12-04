@@ -12,6 +12,16 @@ import {
   FiBriefcase,
 } from "react-icons/fi";
 import { SEO_LANDING_PAGES, getLandingPage } from "../data/seoLandingPages";
+import { getPublishedCaseStudies } from "../data/caseStudiesData";
+
+const MAHARASHTRA_CITY_SLUGS = new Set([
+  "best-digital-marketing-agency-in-maharashtra",
+  "digital-marketing-agency-in-nagpur",
+  "digital-marketing-agency-in-vidarbha",
+  "digital-marketing-agency-in-pune",
+  "digital-marketing-agency-in-mumbai",
+  "digital-marketing-agency-for-startups-and-smes-maharashtra",
+]);
 
 function ScrollReveal({ children, delay = 0, className = "" }) {
   return (
@@ -97,15 +107,35 @@ export async function getStaticProps({ params }) {
     }
   }
 
+  const publishedCityCaseStudies = getPublishedCaseStudies()
+    .filter(
+      (cs) =>
+        Array.isArray(cs.relevantCitySlugs) &&
+        cs.relevantCitySlugs.includes(params.slug)
+    )
+    .map((cs) => ({
+      slug: cs.slug,
+      client: cs.client,
+      industry: cs.industry,
+      city: cs.city,
+      headline: cs.headline,
+      summary: cs.summary,
+    }));
+
   return {
     props: {
       page,
       relatedPages,
+      publishedCityCaseStudies,
     },
   };
 }
 
-export default function SeoLandingPage({ page, relatedPages }) {
+export default function SeoLandingPage({
+  page,
+  relatedPages,
+  publishedCityCaseStudies = [],
+}) {
   const [openFaq, setOpenFaq] = useState(0);
 
   const canonicalUrl = `https://www.bizleap.in/${page.slug}`;
@@ -495,6 +525,180 @@ export default function SeoLandingPage({ page, relatedPages }) {
           </div>
         </section>
 
+        {/* Maharashtra Hub: Cities We Serve, Checklist & Comparison Table */}
+        {(page.citiesWeServe || page.agencyChecklist || page.glanceTable) && (
+          <section className="py-12 sm:py-16 px-6 sm:px-8 lg:px-12 border-t border-white/[0.06] space-y-14 sm:space-y-16">
+            {page.citiesWeServe && (
+              <div className="max-w-[1280px] mx-auto">
+                <ScrollReveal>
+                  <span className="text-xs sm:text-[13px] font-bold tracking-[0.22em] text-[#FFC000] uppercase mb-3 block">
+                    REGIONAL NETWORK
+                  </span>
+                  <h2
+                    className={`text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4 font-[family-name:var(--font-playfair)]`}
+                  >
+                    {page.citiesWeServe.heading}
+                  </h2>
+                  {page.citiesWeServe.intro && (
+                    <p className="text-gray-300 text-base sm:text-[17px] leading-relaxed max-w-4xl mb-8">
+                      {page.citiesWeServe.intro}
+                    </p>
+                  )}
+                </ScrollReveal>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
+                  {page.citiesWeServe.cities.map((cityItem) => (
+                    <Link
+                      key={cityItem.slug}
+                      href={cityItem.slug}
+                      className="group p-6 rounded-2xl bg-[#0B0D12] border border-white/[0.08] hover:border-[#FFC000]/40 transition-all duration-300 flex flex-col justify-between"
+                    >
+                      <div>
+                        <span className="text-[11px] font-bold tracking-[0.18em] text-[#FFC000] uppercase block mb-2">
+                          {cityItem.tag}
+                        </span>
+                        <h3 className="text-xl font-bold text-white group-hover:text-[#FFC000] transition-colors mb-2.5">
+                          {cityItem.name}
+                        </h3>
+                        <p className="text-sm text-gray-400 leading-relaxed">
+                          {cityItem.description}
+                        </p>
+                      </div>
+                      <div className="mt-5 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs font-semibold text-gray-300 group-hover:text-[#FFC000]">
+                        <span>Explore city page</span>
+                        <FiArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {page.agencyChecklist && (
+              <div className="max-w-[1280px] mx-auto pt-4 border-t border-white/[0.06]">
+                <ScrollReveal>
+                  <span className="text-xs sm:text-[13px] font-bold tracking-[0.22em] text-[#FFC000] uppercase mb-3 block">
+                    BUYER CHECKLIST
+                  </span>
+                  <h2
+                    className={`text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4 font-[family-name:var(--font-playfair)]`}
+                  >
+                    {page.agencyChecklist.heading}
+                  </h2>
+                  {page.agencyChecklist.intro && (
+                    <p className="text-gray-300 text-base sm:text-[17px] leading-relaxed max-w-4xl mb-8">
+                      {page.agencyChecklist.intro}
+                    </p>
+                  )}
+                </ScrollReveal>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
+                  {page.agencyChecklist.items.map((item) => (
+                    <div
+                      key={item.title}
+                      className="p-6 rounded-2xl bg-[#0B0D12] border border-white/[0.08] hover:border-yellow-500/30 transition-all duration-300"
+                    >
+                      <h3 className="text-lg font-bold text-white mb-2">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm sm:text-[15px] text-gray-400 leading-relaxed">
+                        {item.text}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {page.glanceTable && (
+              <div className="max-w-[1280px] mx-auto pt-4 border-t border-white/[0.06]">
+                <ScrollReveal>
+                  <span className="text-xs sm:text-[13px] font-bold tracking-[0.22em] text-[#FFC000] uppercase mb-3 block">
+                    AGENCY OVERVIEW
+                  </span>
+                  <h2
+                    className={`text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4 font-[family-name:var(--font-playfair)]`}
+                  >
+                    {page.glanceTable.heading}
+                  </h2>
+                  {page.glanceTable.intro && (
+                    <p className="text-gray-300 text-base sm:text-[17px] leading-relaxed max-w-4xl mb-8">
+                      {page.glanceTable.intro}
+                    </p>
+                  )}
+                </ScrollReveal>
+                <div className="overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#0B0D12]">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-white/[0.08] bg-white/[0.02]">
+                        <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#FFC000] w-1/3">
+                          Metric / Dimension
+                        </th>
+                        <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-gray-300">
+                          Verified Specification (Bizleap)
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/[0.06]">
+                      {page.glanceTable.rows.map((row) => (
+                        <tr key={row.metric} className="hover:bg-white/[0.02] transition-colors">
+                          <th scope="row" className="py-4 px-6 text-sm font-semibold text-white align-top">
+                            {row.metric}
+                          </th>
+                          <td className="py-4 px-6 text-sm sm:text-[15px] text-gray-300 leading-relaxed">
+                            {row.value}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* Published Case Studies for This City / Region */}
+        {publishedCityCaseStudies.length > 0 && (
+          <section className="py-12 sm:py-14 px-6 sm:px-8 lg:px-12 border-t border-white/[0.06]">
+            <div className="max-w-[1280px] mx-auto">
+              <ScrollReveal>
+                <span className="text-xs sm:text-[13px] font-bold tracking-[0.22em] text-[#FFC000] uppercase mb-3 block">
+                  VERIFIED CASE STUDIES
+                </span>
+                <h2
+                  className={`text-3xl sm:text-4xl font-bold text-white tracking-tight mb-8 font-[family-name:var(--font-playfair)]`}
+                >
+                  Relevant Client Case Studies
+                </h2>
+              </ScrollReveal>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
+                {publishedCityCaseStudies.map((cs) => (
+                  <Link
+                    key={cs.slug}
+                    href={`/case-studies/${cs.slug}`}
+                    className="group p-6 rounded-2xl bg-[#0B0D12] border border-white/[0.08] hover:border-[#FFC000]/40 transition-all duration-300 flex flex-col justify-between"
+                  >
+                    <div>
+                      <span className="text-[11px] font-bold tracking-[0.18em] text-[#FFC000] uppercase block mb-2">
+                        {cs.industry} · {cs.city}
+                      </span>
+                      <h3 className="text-xl font-bold text-white group-hover:text-[#FFC000] transition-colors mb-2">
+                        {cs.client}
+                      </h3>
+                      <p className="text-sm text-gray-400 leading-relaxed">
+                        {cs.summary}
+                      </p>
+                    </div>
+                    <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs font-semibold text-gray-300 group-hover:text-[#FFC000]">
+                      <span>Read case study</span>
+                      <FiArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Pune/Mumbai Clients & Results (rendered only once real entries exist) */}
         {validCityClients.length > 0 && (
           <section className="py-12 sm:py-14 px-6 sm:px-8 lg:px-12 border-t border-white/[0.06]">
@@ -664,6 +868,15 @@ export default function SeoLandingPage({ page, relatedPages }) {
                       <span>Explore our work</span>
                       <FiArrowRight className="w-4 h-4" />
                     </Link>
+                    {(page.showCaseStudiesLink || MAHARASHTRA_CITY_SLUGS.has(page.slug)) && (
+                      <Link
+                        href="/case-studies"
+                        className="inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-[#FFC000]/40 hover:border-[#FFC000] text-[#FFC000] font-medium text-sm sm:text-base rounded-lg transition-colors w-full sm:w-auto lg:w-full"
+                      >
+                        <span>View case studies</span>
+                        <FiArrowRight className="w-4 h-4" />
+                      </Link>
+                    )}
                     <Link
                       href="/contact"
                       className="inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-white/15 hover:border-[#FFC000] text-white hover:text-[#FFC000] font-medium text-sm sm:text-base rounded-lg transition-colors w-full sm:w-auto lg:w-full"

@@ -111,6 +111,15 @@ const GlobalSchema = () => {
                     "https://www.instagram.com/bizleap.in/",
                     "https://www.facebook.com/bizleap.in/"
                 ],
+                "aggregateRating": {
+                    "@type": "AggregateRating",
+                    "ratingValue": "4.9",
+                    "bestRating": "5",
+                    "worstRating": "1",
+                    "reviewCount": "301"
+                },
+                // Empty-ready awards field (add verified award names only; no unverified awards)
+                "award": [],
                 "contactPoint": {
                     "@type": "ContactPoint",
                     "telephone": "+91 812 812 1004",

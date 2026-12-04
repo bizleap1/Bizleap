@@ -8,6 +8,7 @@
 - [About Bizleap](https://www.bizleap.in/about): Agency story, leadership philosophy, and Nagpur headquarters overview.
 - [All Services](https://www.bizleap.in/services): Summary of core digital marketing, branding, web, SEO, and AI capabilities.
 - [Portfolio & Work](https://www.bizleap.in/work): Case studies and client work across FMCG, automotive, hospitality, education, real estate, and retail.
+- [Client Case Studies](https://www.bizleap.in/case-studies): Structured breakdown of client challenges, execution, and verified campaign outcomes.
 - [Free SEO Audit Tool](https://www.bizleap.in/free-seo-audit): Free automated website audit checking SEO, technical health, and Core Web Vitals.
 - [Creators Network](https://www.bizleap.in/creators): Influencer and creator collaboration network for regional and national campaigns.
 - [Team](https://www.bizleap.in/team): Leadership and specialists across marketing, design, engineering, and operations.
@@ -58,3 +59,7 @@
 - [Psychology of Conversions in UI/UX](https://www.bizleap.in/blogs/psychology-of-conversions-ui-ux): Practical UI/UX conversion principles for reducing friction across digital touchpoints.
 - [Scaling Engineering Teams with Agile AI](https://www.bizleap.in/blogs/scaling-dev-teams-future): Applying AI-assisted development workflows to ship digital products faster.
 - [B2B Marketing Automation Playbook](https://www.bizleap.in/blogs/marketing-automation-b2b): Structuring B2B lead nurturing workflows to support longer enterprise sales cycles.
+
+<!-- Pending publication (currently noindex + excluded from sitemap until TODO campaign numbers are added to data/maharashtraReportData.js):
+- [2026 Maharashtra Digital Marketing Report](https://www.bizleap.in/reports/maharashtra-digital-marketing-report-2026): Original campaign benchmarks on CPL by industry, best-performing channels, and SME trends across Maharashtra.
+-->
