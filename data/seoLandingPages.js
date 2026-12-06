@@ -2,6 +2,7 @@ export const SEO_LANDING_PAGES = [
   {
     slug: "best-digital-marketing-agency-in-maharashtra",
     footerLabel: "Digital Marketing Agency in Maharashtra",
+    dateModified: "2026-12-06",
     metaTitle: "Best Digital Marketing Agency in Maharashtra | Bizleap",
     metaDescription:
       "Partner with Bizleap, a full-service online marketing firm in Maharashtra backed by a 35+ member team and 350+ brand engagements.",
@@ -314,6 +315,7 @@ export const SEO_LANDING_PAGES = [
   {
     slug: "digital-marketing-agency-in-vidarbha",
     footerLabel: "Digital Marketing Agency in Vidarbha",
+    dateModified: "2026-12-06",
     metaTitle: "Best Digital Marketing Agency in Vidarbha | Bizleap",
     metaDescription:
       "Bizleap is a leading digital marketing agency in Vidarbha serving Amravati, Akola, Chandrapur, Wardha, Yavatmal, Gondia, Bhandara, and Washim.",
@@ -446,6 +448,7 @@ export const SEO_LANDING_PAGES = [
   {
     slug: "digital-marketing-agency-in-nagpur",
     footerLabel: "Digital Marketing Agency in Nagpur",
+    dateModified: "2026-12-06",
     metaTitle: "Digital Marketing Agency in Nagpur | Bizleap Studio",
     metaDescription:
       "Work with Bizleap, a full-service digital marketing company in Nagpur at 2 Wardha Road, Sawarkar Nagar, powered by a 35+ member team.",
@@ -577,6 +580,7 @@ export const SEO_LANDING_PAGES = [
   {
     slug: "seo-company-in-nagpur",
     footerLabel: "SEO Company in Nagpur",
+    dateModified: "2026-12-06",
     metaTitle: "SEO Company in Nagpur | Search Optimization Services | Bizleap",
     metaDescription:
       "Looking for search engine optimization in Nagpur? Bizleap delivers technical SEO, local map rankings, and a free website SEO audit.",
@@ -704,6 +708,7 @@ export const SEO_LANDING_PAGES = [
   {
     slug: "social-media-marketing-agency",
     footerLabel: "Social Media Marketing Agency",
+    dateModified: "2026-12-06",
     metaTitle: "Social Media & Instagram Marketing Agency | Bizleap",
     metaDescription:
       "Bizleap is a social media marketing agency for businesses offering Instagram Reels, content production, management, and paid social ads.",
@@ -842,6 +847,7 @@ export const SEO_LANDING_PAGES = [
   {
     slug: "ppc-advertising-agency",
     footerLabel: "PPC Advertising Agency",
+    dateModified: "2026-12-06",
     metaTitle: "Top PPC & Online Advertising Company | Bizleap",
     metaDescription:
       "Partner with Bizleap, an online advertising company and app advertising agency building structured Google, Meta, and YouTube PPC campaigns.",
@@ -982,6 +988,7 @@ export const SEO_LANDING_PAGES = [
   {
     slug: "meta-ads-agency-in-nagpur",
     footerLabel: "Meta Ads Agency in Nagpur",
+    dateModified: "2026-12-06",
     metaTitle: "Meta Ads Agency in Nagpur | Facebook & Instagram Ads | Bizleap",
     metaDescription:
       "Partner with Bizleap, a Meta Ads agency in Nagpur and Vidarbha. Facebook & Instagram campaigns led by Praveer Tarudkar with GA4 & CRO tracking.",
@@ -1131,6 +1138,7 @@ export const SEO_LANDING_PAGES = [
   {
     slug: "branding-agency",
     footerLabel: "Branding & Brand Management Agency",
+    dateModified: "2026-12-06",
     metaTitle: "Branding & Brand Management Agency | Bizleap",
     metaDescription:
       "One of India's focused branding and marketing companies—Bizleap builds brand identity, positioning, and design systems for 350+ brands.",
@@ -1269,6 +1277,7 @@ export const SEO_LANDING_PAGES = [
   {
     slug: "content-marketing-agency",
     footerLabel: "Content Marketing Agency",
+    dateModified: "2026-12-06",
     metaTitle: "Content Marketing Company & Consultants | Bizleap",
     metaDescription:
       "Work with Bizleap, a content marketing company combining editorial strategy, SEO articles, video scripts, and brand storytelling.",
@@ -1410,6 +1419,7 @@ export const SEO_LANDING_PAGES = [
   {
     slug: "ecommerce-digital-marketing-agency",
     footerLabel: "Ecommerce Digital Marketing Agency",
+    dateModified: "2026-12-06",
     metaTitle: "Ecommerce Digital Marketing Agency | Bizleap",
     metaDescription:
       "Scale your online store with Bizleap, a digital marketing ecommerce agency uniting storefront UX, catalog SEO, and paid acquisition.",
@@ -1551,6 +1561,7 @@ export const SEO_LANDING_PAGES = [
   {
     slug: "digital-marketing-for-small-businesses",
     footerLabel: "Digital Marketing for Small Businesses",
+    dateModified: "2026-12-06",
     metaTitle: "Digital Marketing for Small Businesses | Bizleap",
     metaDescription:
       "Practical digital marketing support from Bizleap—a dependable digital marketing company for small businesses focused on clarity and real enquiries.",
@@ -1688,6 +1699,7 @@ export const SEO_LANDING_PAGES = [
   {
     slug: "digital-strategy-company",
     footerLabel: "Digital Strategy Company",
+    dateModified: "2026-12-06",
     metaTitle: "Digital Strategy Company & Growth Advisory | Bizleap",
     metaDescription:
       "Partner with Bizleap, one of India's hands-on digital strategy companies uniting brand positioning, AI workflows, UX, SEO, and demand.",
@@ -1825,6 +1837,7 @@ export const SEO_LANDING_PAGES = [
   {
     slug: "digital-marketing-agency-in-pune",
     footerLabel: "Digital Marketing Agency in Pune",
+    dateModified: "2026-12-06",
     metaTitle: "Digital Marketing Agency in Pune | SEO, Social & Web | Bizleap",
     metaDescription:
       "Partner with Bizleap, an integrated marketing and technology agency serving Pune brands from our Nagpur HQ with a 35+ team, 350+ brands, and 4.9 Google rating.",
@@ -2012,6 +2025,7 @@ export const SEO_LANDING_PAGES = [
   {
     slug: "digital-marketing-agency-in-mumbai",
     footerLabel: "Digital Marketing Agency in Mumbai",
+    dateModified: "2026-12-06",
     metaTitle: "Digital Marketing Agency in Mumbai for Startups & Brands | Bizleap",
     metaDescription:
       "Integrated marketing & technology partner serving Mumbai startups and brands from Nagpur HQ. 35+ team, 350+ brands, 4.9 Google rating, Meta Ads led by Praveer Tarudkar.",
@@ -2199,6 +2213,7 @@ export const SEO_LANDING_PAGES = [
   {
     slug: "digital-marketing-agency-for-startups-and-smes-maharashtra",
     footerLabel: "Digital Marketing for Startups & SMEs",
+    dateModified: "2026-12-06",
     metaTitle: "Digital Marketing Agency for Startups & SMEs in Maharashtra | Bizleap",
     metaDescription:
       "Integrated, capital-efficient marketing and tech partner for startups and SMEs across Maharashtra—Pune, Mumbai, Nagpur & beyond. 35+ team, 350+ brands, 4.9 Google rating.",
@@ -2376,6 +2391,161 @@ export const SEO_LANDING_PAGES = [
       {
         q: "What track record backs Bizleap for startup and SME growth engagements?",
         a: "Our 35+ member team has partnered with 350+ brands across Maharashtra, Gujarat, Delhi, Karnataka, and West Bengal—including Britannia, Honda, Tunwal E-Motors, ECE India, and TONI&GUY—and holds a 4.9 Google rating across 300+ reviews.",
+      },
+    ],
+  },
+  {
+    slug: "digital-marketing-agency-nagpur-marathi",
+    footerLabel: "नागपूर डिजिटल मार्केटिंग एजन्सी (मराठी)",
+    dateModified: "2026-12-06",
+    lang: "mr",
+    metaTitle: "नागपूरमधील सर्वोत्तम डिजिटल मार्केटिंग एजन्सी | Bizleap",
+    metaDescription:
+      "नागपूरमधील बिझलीप (BizLeap India Pvt. Ltd.) कडून SEO, सोशल मीडिया, वेबसाइट डिझाइन, ब्रँडिंग आणि मेटा अ‍ॅड्स सेवा. ३५+ टीम, ३५०+ ब्रँड्स आणि ४.९ Google रेटिंग.",
+    keywords: [
+      "digital marketing agency nagpur marathi",
+      "nagpur digital marketing company in marathi",
+      "नागपूर डिजिटल मार्केटिंग एजन्सी",
+      "नागपूर एसईओ कंपनी",
+      "सोशल मीडिया मार्केटिंग नागपूर",
+    ],
+    areaServed: {
+      "@type": "City",
+      name: "Nagpur",
+      containedInPlace: {
+        "@type": "State",
+        name: "Maharashtra",
+      },
+    },
+    eyebrow: "नागपूर मुख्यालय · वर्धा रोड",
+    h1: "नागपूरमधील सर्वोत्तम डिजिटल मार्केटिंग आणि टेक्नॉलॉजी एजन्सी — Bizleap",
+    quickAnswer:
+      "बिझलीप (BizLeap India Pvt. Ltd.) ही नागपूरमधील 2 Wardha Road, Sawarkar Nagar, Nagpur 440015 येथे स्थित पूर्ण-सेवा डिजिटल मार्केटिंग व टेक्नॉलॉजी एजन्सी आहे. ३५+ जणांची टीम, ३५०+ ब्रँड्सचा अनुभव (Britannia, Honda, Tunwal E-Motors, ECE India, TONI&GUY) आणि ४.९ Google रेटिंगसह आम्ही SEO, वेबसाइट, सोशल मीडिया व जाहिरात सेवा देतो.",
+    specialistCallout: {
+      prefix: "बिझलीपमधील मेटा अ‍ॅड्स (Meta Ads) मोहिमांचे नेतृत्व ",
+      name: "प्रवीर तरुडकर (Praveer Tarudkar)",
+      suffix: " करतात.",
+      href: "/authors/praveer-tarudkar",
+    },
+    keyFacts: [
+      { label: "टीम संख्या", value: "३५+ इन-हाऊस तज्ज्ञ (डिझायनर्स, डेव्हलपर्स, एसईओ व अ‍ॅड्स टीम)" },
+      { label: "ब्रँड्स अनुभव", value: "३५०+ ब्रँड्स (B2C, D2C व B2B क्षेत्रातील कार्य)" },
+      { label: "Google रेटिंग", value: "३००+ रिव्ह्यूजवर आधारित ४.९ रेटिंग" },
+      { label: "कार्याचे राज्ये", value: "महाराष्ट्र, गुजरात, दिल्ली, कर्नाटक आणि पश्चिम बंगाल" },
+      { label: "नागपूर मुख्यालय", value: "2 Wardha Road, Sawarkar Nagar, Nagpur 440015" },
+      { label: "प्रमुख क्लायंट्स", value: "Britannia, Honda, Tunwal E-Motors, ECE India, TONI&GUY" },
+    ],
+    intro: [
+      "नागपूर हे मध्य भारतातील व्यापार, आरोग्य सेवा, शिक्षण, रिअल इस्टेट, ऑटोमोबाईल आणि आयटी उद्योगांचे मोठे केंद्र बनले आहे. धरमपेठ, सीताबर्डी, सदर, वर्धा रोड, हिंगणा MIDC आणि मिहान (MIHAN) परिसरात स्पर्धा वेगाने वाढत असताना व्यवसायांना केवळ सणासुदीच्या पोस्ट्सपेक्षा अधिक ठोस डिजिटल रणनीतीची गरज भासते. वेबसाइटची गुणवत्ता, स्थानिक गुगल शोध (Local SEO), सोशल मीडियावरील प्रभावी कंटेंट आणि अचूक पेड जाहिराती या चारही गोष्टी एकत्र काम करतात तेव्हाच व्यवसायाकडे सातत्यपूर्ण ग्राहक चौकशी (Enquiries) येतात.",
+      "BizLeap India Pvt. Ltd. (बिझलीप) चे मुख्यालय 2 Wardha Road, Sawarkar Nagar, Nagpur 440015 येथे आहे. आमची ३५+ जणांची इन-हाऊस टीम महाराष्ट्र, गुजरात, दिल्ली, कर्नाटक आणि पश्चिम बंगालमधील ३५०+ ब्रँड्ससोबत काम करत असून Britannia, Honda, Tunwal E-Motors, ECE India आणि TONI&GUY यांसारख्या नामांकित ब्रँड्सचा अनुभव नागपूरमधील स्थानिक व प्रादेशिक व्यवसायांच्या वाढीसाठी वापरते.",
+    ],
+    sections: [
+      {
+        heading: "नागपूरमधील व्यवसायांसाठी Bizleap कोणकोणत्या डिजिटल मार्केटिंग सेवा देते?",
+        body: [
+          "वेबसाइट वेगळ्या कंत्राटदाराकडे, डिझाइन वेगळ्या फ्रीलान्सरकडे आणि जाहिराती तिसऱ्याच एजन्सीकडे दिल्यास ब्रँडच्या संदेशात सुसंगती राहत नाही आणि खर्च वाया जातो. बिझलीपमध्ये स्ट्रॅटेजी, ब्रँड आयडेंटिटी, वेबसाइट डेव्हलपमेंट, तांत्रिक SEO, व्हिडिओ प्रॉडक्शन आणि पेड मीडिया या सर्व सेवा एकाच स्टुडिओखाली एकत्र चालतात.",
+        ],
+        list: [
+          {
+            title: "वेबसाइट डिझाइन व तांत्रिक विकास (UI/UX & Web Engineering)",
+            text: "मोबाईलवर वेगवान उघडणाऱ्या, विश्वासार्ह आणि थेट कॉल्स किंवा WhatsApp चौकशी वाढवणाऱ्या आधुनिक वेबसाइट्स.",
+          },
+          {
+            title: "एसईओ (SEO) आणि गुगल मॅप्स ऑप्टिमायझेशन",
+            text: "गुगल सर्च आणि Google Business Profile वर नागपूरमधील ग्राहकांपर्यंत पोहोचण्यासाठी तांत्रिक SEO, स्कीमा व स्थानिक कीवर्ड ऑप्टिमायझेशन.",
+          },
+          {
+            title: "सोशल मीडिया आणि रील्स प्रॉडक्शन",
+            text: "इन्स्टाग्राम रील्स, माहितीपूर्ण पोस्ट्स, प्रॉडक्ट शूट्स आणि नागपूर-विदर्भातील ग्राहकांना आवडणारा प्रभावी मराठी व इंग्रजी कंटेंट.",
+          },
+          {
+            title: "मेटा अ‍ॅड्स (Meta Ads) आणि गुगल जाहिराती",
+            text: "प्रवीर तरुडकर यांच्या नेतृत्वाखाली लीड जनरेशन, ब्रँड अवेअरनेस आणि योग्य ग्राहकांपर्यंत पोहोचणाऱ्या डेटा-आधारित जाहिरात मोहिमा.",
+          },
+        ],
+        cta: {
+          label: "आमच्या सर्व सेवा पहा",
+          href: "/services",
+        },
+      },
+      {
+        heading: "नागपूरमधील स्थानिक एसईओ (Local SEO) आणि गुगल मॅप्सद्वारे ग्राहक कसे मिळतात?",
+        body: [
+          "जेव्हा नागपूरमधील ग्राहक जवळचा दवाखाना, कोचिंग क्लास, रेस्टॉरंट, रिअल इस्टेट प्रकल्प किंवा औद्योगिक पुरवठादार शोधतो, तेव्हा तो थेट गुगलवर सर्च करतो. वेबसाइटची रचना धीमी असेल किंवा Google Business Profile अपूर्ण असेल, तर तयार ग्राहक स्पर्धकाकडे वळतात.",
+          "बिझलीप तांत्रिक ऑडिटद्वारे वेबसाइटचा वेग (Core Web Vitals), मोबाईल वापरणी, स्थानिक पत्त्याचा अचूक स्कीमा डेटा आणि सेवा-पेजेस सुधारते. तुम्ही आमच्या मोफत SEO ऑडिट टूलवरून तुमच्या वेबसाइटची प्राथमिक तपासणीही करू शकता.",
+        ],
+        cta: {
+          label: "मोफत वेबसाइट SEO ऑडिट तपासा",
+          href: "/free-seo-audit",
+        },
+      },
+      {
+        heading: "नागपूरच्या वर्धा रोड स्टुडिओसोबत प्रत्यक्ष काम करण्याचा काय फायदा होतो?",
+        body: [
+          "बाहेरच्या शहरातील एजन्सीसोबत शूट प्लॅन करणे किंवा स्थानिक भाषा व मार्केटचा संदर्भ समजावून सांगणे वेळखाऊ ठरते. 2 Wardha Road, Sawarkar Nagar, Nagpur 440015 येथे आमचा प्रत्यक्ष स्टुडिओ असल्याने तुम्ही आमच्या टीमसोबत समोरासमोर बैठक घेऊ शकता, शोरूम किंवा क्लिनिकमधील व्हिडिओ शूट सहज नियोजित करू शकता आणि दर आठवड्याचा अहवाल स्पष्टपणे तपासू शकता.",
+        ],
+        list: [
+          {
+            title: "समोरासमोर चर्चा व ऑन-साईट शूट्स",
+            text: "नागपूर व संपूर्ण विदर्भातील व्यवसायांसाठी प्रत्यक्ष भेट, प्रॉडक्ट फोटोग्राफी आणि संस्थापक व्हिडिओ शूट्सची सोय.",
+          },
+          {
+            title: "मराठी व इंग्रजी दोन्ही प्रेक्षकांशी अचूक संवाद",
+            text: "स्थानिक ग्राहकांच्या सवयी व भाषेचा संदर्भ समजून ब्रँडचा दर्जा कायम ठेवणारे क्रिएटिव्ह डिझाइन आणि कॉपीरायटिंग.",
+          },
+          {
+            title: "एआय चॅटबॉट आणि ऑटोमेशन सेवा (AI Workflows)",
+            text: "व्यवसायाकडे येणाऱ्या चौकशींना त्वरित प्रतिसाद देण्यासाठी आमच्या AI Services टीमद्वारे स्मार्ट ऑटोमेशन प्रणाली.",
+          },
+          {
+            title: "३००+ Google रिव्ह्यूजवर ४.९ रेटिंगचा विश्वास",
+            text: "स्पष्ट रिपोर्टिंग, पारदर्शक कामकाज आणि दीर्घकालीन व्यावसायिक भागीदारीवर भर.",
+          },
+        ],
+        cta: {
+          label: "नागपूर टीमशी संपर्क साधा",
+          href: "/contact",
+        },
+      },
+    ],
+    process: [
+      {
+        step: "०१. व्यवसाय व डिजिटल ऑडिट",
+        text: "तुमची सध्याची वेबसाइट, गुगल रँकिंग, सोशल मीडिया आणि प्रतिस्पर्धी मार्केटचा सखोल आढावा घेतला जातो.",
+      },
+      {
+        step: "०२. स्पष्ट डिजिटल रोडमॅप",
+        text: "ब्रँडिंग, वेबसाइट सुधारणा, SEO, रील्स कंटेंट आणि पेड जाहिरातींची टप्प्याटप्प्याने योजना तयार केली जाते.",
+      },
+      {
+        step: "०३. इन-हाऊस टीमद्वारे अंमलबजावणी",
+        text: "आमची ३५+ जणांची टीम डिझाइन, कोडिंग, शूट्स आणि कॅम्पेन लाँच एकाच वेगाने पूर्ण करते.",
+      },
+      {
+        step: "०४. मापन व सातत्यपूर्ण सुधारणा",
+        text: "प्रत्येक महिन्यात येणाऱ्या लीड्सची गुणवत्ता, कॉल्स आणि वेबसाइट कन्व्हर्जन तपासून मोहिमा अधिक अचूक केल्या जातात.",
+      },
+    ],
+    faqs: [
+      {
+        q: "नागपूरमध्ये Bizleap ची ऑफिस कोठे आहे?",
+        a: "बिझलीप (BizLeap India Pvt. Ltd.) चे मुख्यालय 2 Wardha Road, Sawarkar Nagar, Nagpur 440015 येथे आहे. येथे आमची ३५+ जणांची टीम एकत्र कार्यरत आहे.",
+      },
+      {
+        q: "Bizleap कोणकोणत्या क्षेत्रातील व्यवसायांसोबत काम करते?",
+        a: "आम्ही ३५०+ ब्रँड्ससोबत काम केले असून आरोग्य सेवा, शिक्षण, रिअल इस्टेट, हॉस्पिटॅलिटी, ऑटोमोबाईल, रिटेल, FMCG आणि B2B उद्योगांचा समावेश आहे—यात Britannia, Honda, Tunwal E-Motors, ECE India आणि TONI&GUY यांचाही समावेश आहे.",
+      },
+      {
+        q: "मराठी व स्थानिक प्रेक्षकांसाठी सोशल मीडिया व जाहिराती केल्या जातात का?",
+        a: "होय. नागपूर आणि विदर्भातील ग्राहकांशी प्रभावी संवाद साधण्यासाठी आम्ही गरजेनुसार मराठी व इंग्रजी दोन्ही भाषांमध्ये रील्स, ग्राफिक्स आणि Meta अ‍ॅड्स तयार करतो.",
+      },
+      {
+        q: "फक्त वेबसाइट किंवा फक्त सोशल मीडियासाठी Bizleap सोबत काम करता येते का?",
+        a: "होय. तुम्ही केवळ वेबसाइट डिझाइन, तांत्रिक SEO ऑडिट, ब्रँडिंग किंवा सोशल मीडिया व पेड अ‍ॅड्स अशा विशिष्ट सेवेपासून सुरुवात करू शकता किंवा संपूर्ण एकात्मिक पॅकेज निवडू शकता.",
+      },
+      {
+        q: "नवीन व्यवसायाने बिझलीपसोबत सुरुवात कशी करावी?",
+        a: "आमच्या Contact पेजवर जाऊन किंवा +91 812 812 1004 वर संपर्क साधून तुम्ही प्राथमिक चर्चेची वेळ ठरवू शकता. चर्चा करण्यापूर्वी आमची टीम तुमच्या सध्याच्या डिजिटल उपस्थितीचा आढावा घेते.",
       },
     ],
   },

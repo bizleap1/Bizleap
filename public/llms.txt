@@ -9,6 +9,7 @@
 - [All Services](https://www.bizleap.in/services): Summary of core digital marketing, branding, web, SEO, and AI capabilities.
 - [Portfolio & Work](https://www.bizleap.in/work): Case studies and client work across FMCG, automotive, hospitality, education, real estate, and retail.
 - [Client Case Studies](https://www.bizleap.in/case-studies): Structured breakdown of client challenges, execution, and verified campaign outcomes.
+- [Client Testimonials](https://www.bizleap.in/testimonials): Verified client feedback and Google review overview for BizLeap India Pvt. Ltd.
 - [Free SEO Audit Tool](https://www.bizleap.in/free-seo-audit): Free automated website audit checking SEO, technical health, and Core Web Vitals.
 - [Creators Network](https://www.bizleap.in/creators): Influencer and creator collaboration network for regional and national campaigns.
 - [Team](https://www.bizleap.in/team): Leadership and specialists across marketing, design, engineering, and operations.
@@ -39,6 +40,7 @@
 - [Digital Marketing Agency in Pune](https://www.bizleap.in/digital-marketing-agency-in-pune): Integrated SEO, social media marketing, Meta Ads, web engineering, and branding serving Pune clients remotely from Nagpur HQ with planned on-site visits.
 - [Digital Marketing Agency in Mumbai](https://www.bizleap.in/digital-marketing-agency-in-mumbai): Performance marketing, social media, technical SEO, and web systems tailored for Mumbai startups and brands from Nagpur HQ with planned Mumbai visits.
 - [Digital Marketing for Startups & SMEs in Maharashtra](https://www.bizleap.in/digital-marketing-agency-for-startups-and-smes-maharashtra): Capital-efficient digital marketing, websites, SEO, paid ads, and AI automation for startups and SMEs across Maharashtra.
+- [Digital Marketing Agency in Nagpur (Marathi)](https://www.bizleap.in/digital-marketing-agency-nagpur-marathi): Marathi-language guide to Bizleap's SEO, web design, social media, and Meta Ads services from Nagpur HQ.
 
 ## Authors & Specialists
 

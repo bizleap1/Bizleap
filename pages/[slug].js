@@ -13,6 +13,7 @@ import {
 } from "react-icons/fi";
 import { SEO_LANDING_PAGES, getLandingPage } from "../data/seoLandingPages";
 import { getPublishedCaseStudies } from "../data/caseStudiesData";
+import { getPublishedTestimonials } from "../data/testimonialsData";
 
 const MAHARASHTRA_CITY_SLUGS = new Set([
   "best-digital-marketing-agency-in-maharashtra",
@@ -21,7 +22,25 @@ const MAHARASHTRA_CITY_SLUGS = new Set([
   "digital-marketing-agency-in-pune",
   "digital-marketing-agency-in-mumbai",
   "digital-marketing-agency-for-startups-and-smes-maharashtra",
+  "digital-marketing-agency-nagpur-marathi",
 ]);
+
+const TESTIMONIAL_SLUGS = new Set([
+  "best-digital-marketing-agency-in-maharashtra",
+  "digital-marketing-agency-in-nagpur",
+  "digital-marketing-agency-in-vidarbha",
+]);
+
+function formatUpdatedMonthYear(isoDate) {
+  const safeIso = isoDate || "2026-12-06";
+  const parsed = new Date(`${safeIso}T00:00:00Z`);
+  if (Number.isNaN(parsed.getTime())) return "December 2026";
+  return parsed.toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
 
 function ScrollReveal({ children, delay = 0, className = "" }) {
   return (
@@ -122,11 +141,16 @@ export async function getStaticProps({ params }) {
       summary: cs.summary,
     }));
 
+  const testimonials = TESTIMONIAL_SLUGS.has(params.slug)
+    ? getPublishedTestimonials()
+    : [];
+
   return {
     props: {
       page,
       relatedPages,
       publishedCityCaseStudies,
+      testimonials,
     },
   };
 }
@@ -135,10 +159,13 @@ export default function SeoLandingPage({
   page,
   relatedPages,
   publishedCityCaseStudies = [],
+  testimonials = [],
 }) {
   const [openFaq, setOpenFaq] = useState(0);
 
   const canonicalUrl = `https://www.bizleap.in/${page.slug}`;
+  const dateModified = page.dateModified || "2026-12-06";
+  const updatedMonthYear = formatUpdatedMonthYear(dateModified);
 
   const validCityClients = (page.cityClientsSection?.clients || []).filter(
     (item) =>
@@ -213,11 +240,27 @@ export default function SeoLandingPage({
     url: canonicalUrl,
     name: page.h1,
     description: page.metaDescription,
+    inLanguage: page.lang || "en-IN",
+    dateModified,
     isPartOf: {
       "@id": "https://www.bizleap.in/#website",
     },
     about: {
       "@id": `${canonicalUrl}#service`,
+    },
+    author: {
+      "@type": "Person",
+      "@id": "https://www.bizleap.in/authors/kaushal-b#person",
+      name: "Kaushal B",
+      jobTitle: "Co-Founder & CTO",
+      url: "https://www.bizleap.in/authors/kaushal-b",
+    },
+    reviewedBy: {
+      "@type": "Person",
+      "@id": "https://www.bizleap.in/authors/indrajit-kshirsagar#person",
+      name: "Indrajit Kshirsagar",
+      jobTitle: "SEO Head",
+      url: "https://www.bizleap.in/authors/indrajit-kshirsagar",
     },
     speakable: {
       "@type": "SpeakableSpecification",
@@ -245,6 +288,7 @@ export default function SeoLandingPage({
           key="og:description"
         />
         <meta property="og:type" content="website" key="og:type" />
+        <meta property="og:locale" content={page.lang === "mr" ? "mr_IN" : "en_IN"} key="og:locale" />
         <meta property="og:url" content={canonicalUrl} key="og:url" />
         <meta
           property="og:image"
@@ -285,7 +329,10 @@ export default function SeoLandingPage({
         />
       </Head>
 
-      <div className="bg-black text-white min-h-screen font-[family-name:var(--font-inter)]">
+      <div
+        lang={page.lang || undefined}
+        className="bg-black text-white min-h-screen font-[family-name:var(--font-inter)]"
+      >
         {/* Hero & Intro Section */}
         <section className="relative pt-32 lg:pt-36 pb-14 sm:pb-16 px-6 sm:px-8 lg:px-12 overflow-hidden">
           <div className="absolute -top-20 right-0 w-[460px] h-[460px] bg-[#FFC000]/[0.05] rounded-full blur-[130px] pointer-events-none" />
@@ -327,11 +374,37 @@ export default function SeoLandingPage({
             {/* H1 */}
             <ScrollReveal delay={0.05}>
               <h1
-                className={`text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.08] max-w-4xl mb-6 font-[family-name:var(--font-playfair)]`}
+                className={`text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.08] max-w-4xl mb-4 font-[family-name:var(--font-playfair)]`}
               >
                 {page.h1}
               </h1>
             </ScrollReveal>
+
+            {/* Author & Freshness Byline (E-E-A-T) */}
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-gray-400 mb-6">
+              <span>Written by</span>
+              <Link
+                href="/authors/kaushal-b"
+                className="text-gray-200 hover:text-[#FFC000] font-medium underline underline-offset-4 decoration-white/20"
+              >
+                Kaushal B
+              </Link>
+              <span>(Co-Founder &amp; CTO)</span>
+              <span aria-hidden="true">·</span>
+              <span>Reviewed by</span>
+              <Link
+                href="/authors/indrajit-kshirsagar"
+                className="text-gray-200 hover:text-[#FFC000] font-medium underline underline-offset-4 decoration-white/20"
+              >
+                Indrajit Kshirsagar
+              </Link>
+              <span>(SEO Head)</span>
+              <span aria-hidden="true">·</span>
+              <span>
+                Updated{" "}
+                <time dateTime={dateModified}>{updatedMonthYear}</time>
+              </span>
+            </div>
 
             {/* Quick Answer (AEO/GEO) */}
             {page.quickAnswer && (
@@ -949,6 +1022,67 @@ export default function SeoLandingPage({
             </div>
           </div>
         </section>
+
+        {/* What Clients Say (only rendered on Maharashtra, Nagpur, Vidarbha when verified Google review entries exist) */}
+        {TESTIMONIAL_SLUGS.has(page.slug) && testimonials.length > 0 && (
+          <section className="py-14 sm:py-16 px-6 sm:px-8 lg:px-12 border-t border-white/[0.06]">
+            <div className="max-w-[1280px] mx-auto">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                  <span className="text-xs font-bold tracking-[0.22em] text-[#FFC000] uppercase mb-3 block">
+                    CLIENT REVIEWS
+                  </span>
+                  <h2
+                    className={`text-3xl sm:text-4xl font-bold text-white tracking-tight font-[family-name:var(--font-playfair)]`}
+                  >
+                    What clients say
+                  </h2>
+                </div>
+                <Link
+                  href="/testimonials"
+                  className="text-sm font-medium text-[#FFC000] hover:underline inline-flex items-center gap-1.5"
+                >
+                  <span>All client testimonials</span>
+                  <FiArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {testimonials.map((t) => (
+                  <div
+                    key={t.id}
+                    className="p-6 rounded-2xl bg-[#0B0D12] border border-white/[0.08] flex flex-col justify-between gap-4"
+                  >
+                    <div>
+                      <p className="text-xs font-bold tracking-wider text-[#FFC000] uppercase mb-2">
+                        {t.rating} / 5 Google Review
+                      </p>
+                      <p className="text-sm sm:text-base text-gray-200 leading-relaxed">
+                        &ldquo;{t.text}&rdquo;
+                      </p>
+                    </div>
+                    <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between gap-3">
+                      <div>
+                        <p className="text-sm font-bold text-white">{t.name}</p>
+                        <p className="text-xs text-gray-400">
+                          {t.business} · {t.city}
+                        </p>
+                      </div>
+                      <a
+                        href={t.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-semibold text-[#FFC000] hover:underline shrink-0 inline-flex items-center gap-1"
+                      >
+                        <span>Google</span>
+                        <FiArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Related Pages Links */}
         <section className="py-14 sm:py-16 px-6 sm:px-8 lg:px-12 border-t border-white/[0.06]">

@@ -30,13 +30,17 @@ const GlobalSchema = () => {
                     "postalCode": "440015",
                     "addressCountry": "IN"
                 },
+                // TODO: confirm exact Google Maps pin coordinates for 2 Wardha Road, Sawarkar Nagar, Nagpur 440015
                 "geo": {
                     "@type": "GeoCoordinates",
-                    "latitude": "21.107778",
-                    "longitude": "79.055833"
+                    "latitude": "21.1180",
+                    "longitude": "79.0640"
                 },
+                "hasMap": "https://www.google.com/maps/search/?api=1&query=Bizleap,+2+Wardha+Road,+Sawarkar+Nagar,+Nagpur+440015",
+                "priceRange": "₹₹",
                 "telephone": "+91 812 812 1004",
                 "email": "bizleapinc@gmail.com",
+                // TODO: confirm opening hours (currently listed Mon-Sat 10:00-19:00)
                 "openingHoursSpecification": [
                     {
                         "@type": "OpeningHoursSpecification",

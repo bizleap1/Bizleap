@@ -386,6 +386,45 @@ export default function ContactPage() {
             </div>
 
           </motion.div>
+
+          {/* Dedicated Nagpur Headquarters Google Maps Embed */}
+          <section
+            aria-label="Nagpur Headquarters Location Map"
+            className="mt-8 rounded-[32px] bg-[#0a0a0a] border border-white/5 overflow-hidden p-4 md:p-6"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 px-2">
+              <div>
+                <p className="text-[11px] font-bold tracking-[0.22em] text-yellow-500 uppercase">
+                  Nagpur Studio Map
+                </p>
+                <h2 className="text-xl md:text-2xl font-bold text-white mt-1">
+                  Bizleap, 2 Wardha Road, Sawarkar Nagar, Nagpur 440015
+                </h2>
+              </div>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Bizleap,+2+Wardha+Road,+Sawarkar+Nagar,+Nagpur+440015"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-semibold text-yellow-500 hover:underline inline-flex items-center gap-1.5"
+              >
+                <span>Open in Google Maps</span>
+                <FiExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+            <div className="w-full h-[320px] md:h-[380px] rounded-[24px] overflow-hidden relative">
+              <iframe
+                title="Bizleap, 2 Wardha Road, Sawarkar Nagar, Nagpur 440015"
+                src="https://www.google.com/maps?q=Bizleap,+2+Wardha+Road,+Sawarkar+Nagar,+Nagpur+440015&output=embed"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-full"
+              />
+            </div>
+          </section>
         </div>
       </main>
     </>

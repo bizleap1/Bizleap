@@ -91,15 +91,14 @@ export default function App({ Component, pageProps }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content="Driven by Design. Backed by Results. Bizleap creates thoughtful design and digital experiences that help businesses grow." key="description" />
 
-        {/* International & Geographic Targeting (USA, UK, UAE) */}
-        <link rel="alternate" href="https://www.bizleap.in/" hrefLang="en-us" />
-        <link rel="alternate" href="https://www.bizleap.in/" hrefLang="en-gb" />
-        <link rel="alternate" href="https://www.bizleap.in/" hrefLang="en-ae" />
+        {/* Regional & Geographic Targeting (India / Nagpur, Maharashtra) */}
+        <link rel="alternate" href="https://www.bizleap.in/" hrefLang="en-IN" />
         <link rel="alternate" href="https://www.bizleap.in/" hrefLang="x-default" />
-        <meta name="geo.region" content="AE-DU, GB-LND, US-NY" />
-        <meta name="geo.placename" content="Dubai, London, New York" />
-        <meta name="geo.position" content="25.2048;55.2708;51.5074;-0.1278;40.7128;-74.0060" />
-        <meta name="ICBM" content="25.2048, 55.2708, 51.5074, -0.1278, 40.7128, -74.0060" />
+        <meta name="geo.region" content="IN-MH" />
+        <meta name="geo.placename" content="Nagpur, Maharashtra" />
+        {/* TODO: confirm exact Google Maps pin coordinates for 2 Wardha Road, Sawarkar Nagar, Nagpur 440015 */}
+        <meta name="geo.position" content="21.1180;79.0640" />
+        <meta name="ICBM" content="21.1180, 79.0640" />
 
         {/* Open Graph (Google / WhatsApp / LinkedIn) */}
         <meta property="og:title" content="Bizleap - The best digital marketing company in Nagpur" key="og:title" />
