@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Playfair_Display, Inter } from "next/font/google";
 
 const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "600", "700"] });
@@ -64,7 +64,9 @@ export default function FAQSection() {
                 className="border-b border-white/20 overflow-hidden"
               >
                 <button
+                  type="button"
                   onClick={() => toggleFAQ(index)}
+                  aria-expanded={isActive}
                   className="w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none"
                 >
                   <span className={`text-lg md:text-xl text-white/90 ${inter.className}`}>
@@ -76,20 +78,20 @@ export default function FAQSection() {
                     </svg>
                   </div>
                 </button>
-                <AnimatePresence>
-                  {isActive && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                    >
-                      <div className="pb-6 text-white/70 leading-relaxed font-light text-base md:text-lg pt-1">
-                        <p className={inter.className}>{faq.answer}</p>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <motion.div
+                  initial={false}
+                  animate={{
+                    height: isActive ? "auto" : 0,
+                    opacity: isActive ? 1 : 0,
+                  }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                  className="overflow-hidden"
+                  aria-hidden={!isActive}
+                >
+                  <div className="pb-6 text-white/70 leading-relaxed font-light text-base md:text-lg pt-1">
+                    <p className={inter.className}>{faq.answer}</p>
+                  </div>
+                </motion.div>
               </div>
             );
           })}

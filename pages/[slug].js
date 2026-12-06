@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Head from "next/head";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   FiArrowRight,
   FiArrowUpRight,
@@ -929,20 +929,20 @@ export default function SeoLandingPage({
                         }`}
                       />
                     </button>
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.25, ease: "easeInOut" }}
-                        >
-                          <div className="px-6 pb-5 text-sm sm:text-base text-gray-400 leading-relaxed border-t border-white/[0.06] pt-4">
-                            {faq.a}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    <motion.div
+                      initial={false}
+                      animate={{
+                        height: isOpen ? "auto" : 0,
+                        opacity: isOpen ? 1 : 0,
+                      }}
+                      transition={{ duration: 0.25, ease: "easeInOut" }}
+                      className="overflow-hidden"
+                      aria-hidden={!isOpen}
+                    >
+                      <div className="px-6 pb-5 text-sm sm:text-base text-gray-400 leading-relaxed border-t border-white/[0.06] pt-4">
+                        {faq.a}
+                      </div>
+                    </motion.div>
                   </div>
                 );
               })}
