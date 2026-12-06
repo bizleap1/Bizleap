@@ -87,9 +87,11 @@ export default function TestimonialsPage({ testimonials }) {
                   <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between gap-3">
                     <div>
                       <p className="text-sm font-bold text-white">{t.name}</p>
-                      <p className="text-xs text-gray-400">
-                        {t.business} · {t.city}
-                      </p>
+                      {[t.business, t.city].filter(Boolean).length > 0 && (
+                        <p className="text-xs text-gray-400">
+                          {[t.business, t.city].filter(Boolean).join(" · ")}
+                        </p>
+                      )}
                     </div>
                     <a
                       href={t.sourceUrl}

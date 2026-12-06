@@ -2,8 +2,8 @@
  * Client Testimonials Registry (Google Reviews)
  *
  * Replace "TODO" placeholders with verified client quotes and direct Google review URLs.
- * Entries containing "TODO" in any field are automatically hidden from both
- * /testimonials and the landing page "What clients say" sections.
+ * Entries containing "TODO" in name, text, or sourceUrl are automatically hidden
+ * from both /testimonials and the landing page "What clients say" sections.
  *
  * NOTE: Do NOT emit Review or AggregateRating JSON-LD schema for self-hosted
  * testimonial blocks on landing pages or /testimonials.
@@ -12,57 +12,57 @@
 export const TESTIMONIALS_DATA = [
   {
     id: "testimonial-1",
-    name: "TODO: Client Full Name 1",
-    business: "TODO: Business Name 1",
-    city: "Nagpur",
-    text: "TODO: Paste verified Google review quote from client 1.",
+    name: "Chaitanya Tarekar",
+    business: "Verified Google Review",
+    city: "",
+    text: "I came for social media marketing and stayed for the mysterious increase in engagement. I still don't know exactly what they did, but apparently the algorithm approves. Great team, smooth communication, and results that made my analytics look unusually optimistic.",
     rating: 5,
-    sourceUrl: "TODO: https://g.page/r/.../review",
+    sourceUrl: "https://www.google.com/maps/contrib/116937540630249564951/reviews?hl=en-GB",
   },
   {
     id: "testimonial-2",
-    name: "TODO: Client Full Name 2",
-    business: "TODO: Business Name 2",
-    city: "Nagpur",
-    text: "TODO: Paste verified Google review quote from client 2.",
+    name: "Prerna Deotale",
+    business: "Verified Google Review",
+    city: "",
+    text: "BizLeap provides efficient, client-focused business solutions with a professional and responsive team",
     rating: 5,
-    sourceUrl: "TODO: https://g.page/r/.../review",
+    sourceUrl: "https://www.google.com/maps/contrib/102386110444613246500/reviews?hl=en-GB",
   },
   {
     id: "testimonial-3",
-    name: "TODO: Client Full Name 3",
-    business: "TODO: Business Name 3",
-    city: "Nagpur",
-    text: "TODO: Paste verified Google review quote from client 3.",
+    name: "Khushi Agrawal",
+    business: "Verified Google Review",
+    city: "",
+    text: "I had a great experience with BizLeap. The team was outstanding, and the management was professional and supportive.",
     rating: 5,
-    sourceUrl: "TODO: https://g.page/r/.../review",
+    sourceUrl: "https://www.google.com/maps/contrib/114363535022124644133/reviews?hl=en-GB",
   },
   {
     id: "testimonial-4",
-    name: "TODO: Client Full Name 4",
-    business: "TODO: Business Name 4",
-    city: "Maharashtra",
-    text: "TODO: Paste verified Google review quote from client 4.",
+    name: "Sumedh Patil",
+    business: "Verified Google Review",
+    city: "",
+    text: "Amazing experience with Bizleap! Professional team, creative strategies, and great results. Highly satisfied with their digital marketing services. Definitely recommend!",
     rating: 5,
-    sourceUrl: "TODO: https://g.page/r/.../review",
+    sourceUrl: "https://www.google.com/maps/contrib/100335461574565345779/reviews?hl=en-GB",
   },
   {
     id: "testimonial-5",
-    name: "TODO: Client Full Name 5",
-    business: "TODO: Business Name 5",
-    city: "Pune",
-    text: "TODO: Paste verified Google review quote from client 5.",
+    name: "Devyanshu Dharod",
+    business: "Google Local Guide",
+    city: "",
+    text: "Best for new Startup marketing ✨",
     rating: 5,
-    sourceUrl: "TODO: https://g.page/r/.../review",
+    sourceUrl: "https://www.google.com/maps/contrib/104897318166299248603/reviews?hl=en-GB",
   },
   {
     id: "testimonial-6",
-    name: "TODO: Client Full Name 6",
-    business: "TODO: Business Name 6",
-    city: "Mumbai",
-    text: "TODO: Paste verified Google review quote from client 6.",
+    name: "Aman Syed",
+    business: "Verified Google Review",
+    city: "",
+    text: "Very nice and budget friendy marketing agency , got too much boost to my Instagram business, very helful and nice staff and service , nice owner very handsom",
     rating: 5,
-    sourceUrl: "TODO: https://g.page/r/.../review",
+    sourceUrl: "https://www.google.com/maps/contrib/105265501886722322431/reviews?hl=en-GB",
   },
   {
     id: "testimonial-7",
@@ -104,8 +104,11 @@ export const TESTIMONIALS_DATA = [
 
 export function isTestimonialPublished(entry) {
   if (!entry) return false;
-  const required = [entry.name, entry.business, entry.city, entry.text, entry.sourceUrl];
+  const required = [entry.name, entry.text, entry.sourceUrl];
   if (required.some((v) => typeof v !== "string" || !v.trim() || /TODO/i.test(v))) {
+    return false;
+  }
+  if (/TODO/i.test(entry.business || "") || /TODO/i.test(entry.city || "")) {
     return false;
   }
   return /^https?:\/\//i.test(entry.sourceUrl.trim());
