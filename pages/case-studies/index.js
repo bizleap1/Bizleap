@@ -1,7 +1,11 @@
 import Head from "next/head";
 import Link from "next/link";
 import { FiArrowRight, FiArrowUpRight, FiLayers, FiCheckCircle } from "react-icons/fi";
-import { getPublishedCaseStudies } from "../../data/caseStudiesData";
+import CaseStudyCta from "../../components/CaseStudyCta";
+import {
+  CASE_STUDIES_HUB,
+  getPublishedCaseStudies,
+} from "../../data/caseStudiesData";
 
 export async function getStaticProps() {
   const caseStudies = getPublishedCaseStudies();
@@ -20,9 +24,8 @@ export default function CaseStudiesIndex({ caseStudies }) {
     "@type": "CollectionPage",
     "@id": `${canonicalUrl}#webpage`,
     url: canonicalUrl,
-    name: "Client Case Studies & Results | Bizleap",
-    description:
-      "Explore verified digital marketing, web engineering, SEO, and performance case studies from BizLeap India Pvt. Ltd. across Maharashtra and India.",
+    name: CASE_STUDIES_HUB.metaTitle,
+    description: CASE_STUDIES_HUB.metaDescription,
     isPartOf: { "@id": "https://www.bizleap.in/#website" },
     about: { "@id": "https://www.bizleap.in/#organization" },
   };
@@ -39,11 +42,11 @@ export default function CaseStudiesIndex({ caseStudies }) {
   return (
     <>
       <Head>
-        <title key="title">Client Case Studies &amp; Results | Bizleap</title>
+        <title key="title">{CASE_STUDIES_HUB.metaTitle}</title>
         <meta
           name="description"
           key="description"
-          content="Verified marketing, SEO, web design, and performance case studies from Bizleap across Maharashtra and India."
+          content={CASE_STUDIES_HUB.metaDescription}
         />
         <link rel="canonical" href={canonicalUrl} />
         <script
@@ -77,11 +80,31 @@ export default function CaseStudiesIndex({ caseStudies }) {
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.08] max-w-4xl mb-5 font-[family-name:var(--font-playfair)]">
-            Client Case Studies &amp; Verified Outcomes
+            {CASE_STUDIES_HUB.h1}
           </h1>
 
-          <p className="text-gray-300 text-base sm:text-lg leading-relaxed max-w-3xl mb-12">
-            Detailed breakdowns of how BizLeap India Pvt. Ltd. helps brands across Maharashtra, Gujarat, Delhi, Karnataka, and West Bengal solve positioning, website performance, search visibility, and paid acquisition challenges.
+          <p className="text-gray-300 text-base sm:text-lg leading-relaxed max-w-3xl mb-8">
+            {CASE_STUDIES_HUB.intro}
+          </p>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+            {CASE_STUDIES_HUB.stats.map((stat) => (
+              <div
+                key={stat.label}
+                className="p-4 sm:p-5 rounded-2xl bg-[#0B0D12] border border-white/[0.08]"
+              >
+                <div className="text-2xl sm:text-3xl font-bold text-[#FFC000] font-[family-name:var(--font-playfair)]">
+                  {stat.value}
+                </div>
+                <div className="text-xs sm:text-sm text-gray-300 mt-1">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-sm sm:text-base text-gray-400 leading-relaxed max-w-3xl mb-12 border-l-2 border-[#FFC000]/60 pl-4">
+            {CASE_STUDIES_HUB.positioningNote}
           </p>
 
           {caseStudies.length > 0 ? (
@@ -153,6 +176,8 @@ export default function CaseStudiesIndex({ caseStudies }) {
               </div>
             </div>
           )}
+
+          <CaseStudyCta className="mt-14" />
         </div>
       </div>
     </>

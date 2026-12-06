@@ -1,6 +1,7 @@
 import Head from "next/head";
 import Link from "next/link";
 import { FiArrowLeft, FiArrowUpRight, FiCheckCircle, FiClock, FiMapPin, FiTag } from "react-icons/fi";
+import CaseStudyCta from "../../components/CaseStudyCta";
 import {
   getPublishedCaseStudies,
   getPublishedCaseStudyBySlug,
@@ -34,13 +35,20 @@ export async function getStaticProps({ params }) {
 export default function CaseStudyDetail({ caseStudy }) {
   const canonicalUrl = `https://www.bizleap.in/case-studies/${caseStudy.slug}`;
 
+  const pageTitle =
+    caseStudy.metaTitle ||
+    `${caseStudy.client} Case Study | ${caseStudy.industry} | Bizleap`;
+  const pageDescription = caseStudy.metaDescription || caseStudy.summary;
+  const pageHeading =
+    caseStudy.h1 || `${caseStudy.client}: ${caseStudy.headline}`;
+
   // Article + Review-free schema (no Review or AggregateRating on case study entries)
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
     "@id": `${canonicalUrl}#article`,
-    headline: `${caseStudy.client}: ${caseStudy.headline}`,
-    description: caseStudy.summary,
+    headline: pageHeading,
+    description: pageDescription,
     datePublished: caseStudy.datePublished || "2026-12-04",
     dateModified: caseStudy.datePublished || "2026-12-04",
     author: {
@@ -69,14 +77,11 @@ export default function CaseStudyDetail({ caseStudy }) {
   return (
     <>
       <Head>
-        <title key="title">
-          {caseStudy.client} Case Study | {caseStudy.industry} | Bizleap
-        </title>
-        <meta
-          name="description"
-          key="description"
-          content={caseStudy.summary}
-        />
+        <title key="title">{pageTitle}</title>
+        <meta name="description" key="description" content={pageDescription} />
+        {Array.isArray(caseStudy.keywords) && caseStudy.keywords.length > 0 && (
+          <meta name="keywords" content={caseStudy.keywords.join(", ")} />
+        )}
         <link rel="canonical" href={canonicalUrl} />
         <script
           type="application/ld+json"
@@ -115,7 +120,7 @@ export default function CaseStudyDetail({ caseStudy }) {
           </div>
 
           <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight leading-[1.1] mb-5 font-[family-name:var(--font-playfair)]">
-            {caseStudy.client}: {caseStudy.headline}
+            {pageHeading}
           </h1>
 
           <p className="text-gray-300 text-base sm:text-lg leading-relaxed mb-10 max-w-3xl">
@@ -171,9 +176,31 @@ export default function CaseStudyDetail({ caseStudy }) {
               </p>
             </section>
 
+            {Array.isArray(caseStudy.whatWeFound) &&
+              caseStudy.whatWeFound.length > 0 && (
+                <section className="p-7 sm:p-8 rounded-2xl bg-[#0B0D12] border border-white/[0.08]">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4 font-[family-name:var(--font-playfair)]">
+                    What We Found
+                  </h2>
+                  <ul className="space-y-3">
+                    {caseStudy.whatWeFound.map((finding, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-3 text-gray-300 text-base leading-relaxed"
+                      >
+                        <span className="text-xs font-bold text-[#FFC000] mt-1">
+                          0{idx + 1}
+                        </span>
+                        <span>{finding}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
             <section className="p-7 sm:p-8 rounded-2xl bg-[#0B0D12] border border-white/[0.08]">
               <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4 font-[family-name:var(--font-playfair)]">
-                What Bizleap Did
+                {caseStudy.strategyHeading || "What Bizleap Did"}
               </h2>
               <ul className="space-y-3">
                 {caseStudy.whatWeDid.map((step, idx) => (
@@ -189,7 +216,7 @@ export default function CaseStudyDetail({ caseStudy }) {
 
             <section className="p-7 sm:p-8 rounded-2xl bg-[#0B0D12] border border-[#FFC000]/30">
               <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4 font-[family-name:var(--font-playfair)]">
-                Verified Results
+                {caseStudy.resultsHeading || "Verified Results"}
               </h2>
               <ul className="space-y-3">
                 {caseStudy.results.map((result, idx) => (
@@ -199,6 +226,17 @@ export default function CaseStudyDetail({ caseStudy }) {
                   </li>
                 ))}
               </ul>
+              {caseStudy.extraNote && (
+                <p className="mt-5 pt-4 border-t border-white/[0.08] text-gray-300 text-sm sm:text-base leading-relaxed">
+                  {caseStudy.extraNote}
+                </p>
+              )}
+              {caseStudy.keyInsight && (
+                <p className="mt-5 pt-4 border-t border-white/[0.08] text-gray-200 text-sm sm:text-base leading-relaxed">
+                  <strong className="text-[#FFC000]">Key insight:</strong>{" "}
+                  {caseStudy.keyInsight}
+                </p>
+              )}
             </section>
           </div>
 
@@ -218,6 +256,8 @@ export default function CaseStudyDetail({ caseStudy }) {
               <FiArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
+
+          <CaseStudyCta className="mt-12" />
         </div>
       </article>
     </>

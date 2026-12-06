@@ -8,7 +8,7 @@
 - [About Bizleap](https://www.bizleap.in/about): Agency story, leadership philosophy, and Nagpur headquarters overview.
 - [All Services](https://www.bizleap.in/services): Summary of core digital marketing, branding, web, SEO, and AI capabilities.
 - [Portfolio & Work](https://www.bizleap.in/work): Case studies and client work across FMCG, automotive, hospitality, education, real estate, and retail.
-- [Client Case Studies](https://www.bizleap.in/case-studies): Structured breakdown of client challenges, execution, and verified campaign outcomes.
+- [Meta Ads Case Studies Hub](https://www.bizleap.in/case-studies): ₹1 Cr+ total ad spend managed, ₹25L+ monthly spend, 10,000+ leads, and 1,000+ qualified leads across education, salons, fashion, food-tech, and healthcare.
 - [Client Testimonials](https://www.bizleap.in/testimonials): Verified client feedback and Google review overview for BizLeap India Pvt. Ltd.
 - [Free SEO Audit Tool](https://www.bizleap.in/free-seo-audit): Free automated website audit checking SEO, technical health, and Core Web Vitals.
 - [Creators Network](https://www.bizleap.in/creators): Influencer and creator collaboration network for regional and national campaigns.
@@ -48,6 +48,15 @@
 - [Kaushal B](https://www.bizleap.in/authors/kaushal-b): Co-Founder & CTO, Growth Specialist & AI marketer leading enterprise automation and growth initiatives ([kaushalbanginwar.in](https://kaushalbanginwar.in)).
 - [Indrajit Kshirsagar](https://www.bizleap.in/authors/indrajit-kshirsagar): AI Specialist & General Manager Technology and Operations overseeing site architecture and technical performance.
 - [Praveer Sunil Tarudkar](https://www.bizleap.in/authors/praveer-tarudkar): Meta Ads Specialist & Web Developer at Bizleap in Nagpur; manages ₹1 lakh+ in monthly ad spend across Meta Ads and Google Ads (highest ROAS achieved on a campaign: 24.05x).
+
+## Published Meta Ads Case Studies
+
+- [ASMA Education Case Study](https://www.bizleap.in/case-studies/asma-education-meta-ads): 12x ROAS on Meta Ads for Advait Share Market Academy in Nagpur (₹16,854 spend, 22 walk-ins, 5 admissions, ~₹2,00,000 revenue).
+- [TONI&GUY Nagpur Case Study](https://www.bizleap.in/case-studies/toni-and-guy-salon-meta-ads): 193 WhatsApp booking conversations in one month on ₹6,097 spend including GST, with Back Facial reels at ₹4.55 per conversation.
+- [Tifstay Case Study](https://www.bizleap.in/case-studies/tifstay-lead-generation): 192 leads in 8 days at ₹21.53 CPL including GST for Nagpur's tiffin and PG marketplace.
+- [Miraya By Garima Case Study](https://www.bizleap.in/case-studies/miraya-fashion-hiring-ads): 35 job applicants in 7 days for ₹725 including GST (₹20.73 per applicant).
+- [SUKO Case Study](https://www.bizleap.in/case-studies/suko-d2c-fashion-meta-ads): 1.42 lakh reach, 1.67 lakh impressions, and 39 high-intent buyer conversations for a premium Indian women's workwear D2C brand.
+- [PublyCare Case Study](https://www.bizleap.in/case-studies/publycare-b2b-pharmacy-ads): 18 B2B pharmacy owner conversations near Sitabuldi, Nagpur on a ₹2,000 budget including GST (~₹111 per conversation).
 
 ## Insights & Blog Articles
 
