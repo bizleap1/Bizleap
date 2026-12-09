@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ChevronLeft, Home } from "lucide-react";
 import { AUTHORS_DATA } from "../../data/authorsData";
-import { BLOGS_DATA } from "../../data/blogsData";
+import { getPublishedBlogs } from "../../data/blogsData";
 
 export async function getStaticPaths() {
   // Only generate paths for approved authors. Aditya Sule is NOT included.
@@ -18,8 +18,10 @@ export async function getStaticProps({ params }) {
   const author = AUTHORS_DATA.find((a) => a.id === params.slug);
   if (!author) return { notFound: true };
 
-  // Only show blogs where the author name exactly matches
-  const authorBlogs = BLOGS_DATA.filter((b) => b.author === author.name);
+  // Only show published blogs authored or reviewed by this author
+  const authorBlogs = getPublishedBlogs().filter(
+    (b) => b.author === author.name || b.reviewedBy === author.name
+  );
 
   return { props: { author, authorBlogs } };
 }

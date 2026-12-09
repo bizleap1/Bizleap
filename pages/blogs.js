@@ -8,16 +8,17 @@ import { Playfair_Display, Inter } from 'next/font/google';
 const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800', '900'] });
 const inter = Inter({ subsets: ['latin'], weight: ['300', '400', '500', '600'] });
 
-import { BLOGS_DATA } from "../data/blogsData";
+import { getPublishedBlogs } from "../data/blogsData";
 
 const CATEGORIES = ["All", "AI & Tech", "Web Design", "SEO & Audits", "Marketing"];
 
 export default function BlogsPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const publishedBlogs = getPublishedBlogs();
 
   const filteredBlogs = selectedCategory === "All"
-    ? BLOGS_DATA
-    : BLOGS_DATA.filter(b => b.category === selectedCategory);
+    ? publishedBlogs
+    : publishedBlogs.filter(b => b.category === selectedCategory);
 
   return (
     <>
@@ -51,11 +52,11 @@ export default function BlogsPage() {
               },
               "mainEntity": {
                 "@type": "ItemList",
-                "itemListElement": BLOGS_DATA.map((blog, idx) => ({
+                "itemListElement": publishedBlogs.map((blog, idx) => ({
                   "@type": "ListItem",
                   "position": idx + 1,
                   "name": blog.title,
-                  "url": `https://www.bizleap.in/blogs?post=${blog.id}`
+                  "url": `https://www.bizleap.in/blogs/${blog.id}`
                 }))
               }
             })
@@ -132,13 +133,9 @@ export default function BlogsPage() {
             {/* Bento Grid for All Posts */}
             {filteredBlogs.length > 0 && (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 max-w-7xl mx-auto">
-                {filteredBlogs.map((blog, idx) => (
-                  <motion.div
+                {filteredBlogs.map((blog) => (
+                  <div
                     key={blog.id}
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-50px" }}
-                    transition={{ delay: (idx % 3) * 0.15, duration: 0.6 }}
                     className="group relative w-full h-full flex flex-col overflow-hidden rounded-3xl bg-neutral-900/40 border border-white/5 transition-all duration-500 hover:border-white/20 hover:shadow-[0_0_40px_rgba(255,255,255,0.03)]"
                   >
                     {/* Image Wrapper */}
@@ -204,7 +201,7 @@ export default function BlogsPage() {
                         </Link>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             )}

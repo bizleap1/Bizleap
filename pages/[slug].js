@@ -14,6 +14,7 @@ import {
 import { SEO_LANDING_PAGES, getLandingPage } from "../data/seoLandingPages";
 import { getPublishedCaseStudies } from "../data/caseStudiesData";
 import { getPublishedTestimonials } from "../data/testimonialsData";
+import { getPublishedGuidesForLandingSlug } from "../data/blogsData";
 
 const MAHARASHTRA_CITY_SLUGS = new Set([
   "best-digital-marketing-agency-in-maharashtra",
@@ -145,12 +146,15 @@ export async function getStaticProps({ params }) {
     ? getPublishedTestimonials()
     : [];
 
+  const relatedGuides = getPublishedGuidesForLandingSlug(params.slug);
+
   return {
     props: {
       page,
       relatedPages,
       publishedCityCaseStudies,
       testimonials,
+      relatedGuides,
     },
   };
 }
@@ -160,6 +164,7 @@ export default function SeoLandingPage({
   relatedPages,
   publishedCityCaseStudies = [],
   testimonials = [],
+  relatedGuides = [],
 }) {
   const [openFaq, setOpenFaq] = useState(0);
 
@@ -1080,6 +1085,59 @@ export default function SeoLandingPage({
                       </a>
                     </div>
                   </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Related Guides */}
+        {relatedGuides.length > 0 && (
+          <section className="py-14 sm:py-16 px-6 sm:px-8 lg:px-12 border-t border-white/[0.06]">
+            <div className="max-w-[1280px] mx-auto">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                  <span className="text-xs font-bold tracking-[0.22em] text-[#FFC000] uppercase mb-2 block">
+                    DECISION GUIDES
+                  </span>
+                  <h2
+                    className={`text-2xl sm:text-3xl font-bold text-white tracking-tight font-[family-name:var(--font-playfair)]`}
+                  >
+                    Related guides
+                  </h2>
+                </div>
+                <Link
+                  href="/blogs"
+                  className="text-sm font-medium text-[#FFC000] hover:underline inline-flex items-center gap-1.5"
+                >
+                  <span>All blogs</span>
+                  <FiArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+                {relatedGuides.map((guide) => (
+                  <Link
+                    key={guide.id}
+                    href={`/blogs/${guide.id}`}
+                    className="group p-6 rounded-2xl bg-[#0B0D12] border border-white/[0.08] hover:border-[#FFC000]/40 transition-all duration-300 flex flex-col justify-between"
+                  >
+                    <div>
+                      <span className="text-[11px] font-bold tracking-[0.18em] text-[#FFC000] uppercase block mb-2">
+                        {guide.category} · {guide.readTime}
+                      </span>
+                      <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-[#FFC000] transition-colors mb-2 leading-snug">
+                        {guide.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-gray-400 leading-relaxed line-clamp-3">
+                        {guide.description}
+                      </p>
+                    </div>
+                    <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs font-semibold text-gray-300 group-hover:text-[#FFC000]">
+                      <span>Read guide</span>
+                      <FiArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </Link>
                 ))}
               </div>
             </div>
