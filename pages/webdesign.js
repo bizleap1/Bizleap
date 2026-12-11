@@ -21,7 +21,7 @@ function ProcessStep({ number, title, description, icon: Icon }) {
   return (
     <div className="group flex flex-col md:flex-row gap-6 items-start p-7 rounded-2xl bg-[#0d0d0f] border border-[#222222] hover:border-[#FFC000]/40 transition-all duration-300">
       <div className="flex-shrink-0">
-        <div className={`w-12 h-12 rounded-xl bg-[#141416] border border-[#2c2c30] group-hover:border-[#FFC000] group-hover:bg-[#FFC000] group-hover:text-black flex items-center justify-center text-[#FFC000] font-bold text-xl transition-all duration-300 font-serif font-[family-name:var(--font-playfair)]`}>
+        <div className={`w-12 h-12 rounded-xl bg-[#141416] border border-[#2c2c30] group-hover:border-[#FFC000] group-hover:bg-[#FFC000] group-hover:text-black flex items-center justify-center text-[#FFC000] font-bold text-xl transition-all duration-300 font-[family-name:var(--font-playfair)]`}>
           {number}
         </div>
       </div>
@@ -375,7 +375,7 @@ export default function WebDesignService() {
               </ScrollReveal>
 
               <ScrollReveal delay={0.1}>
-                <h1 className={`font-serif text-5xl sm:text-6xl lg:text-[70px] xl:text-[76px] font-bold tracking-tight text-white leading-[1.08] mb-6 font-[family-name:var(--font-playfair)]`}>
+                <h1 className={`text-5xl sm:text-6xl lg:text-[70px] xl:text-[76px] font-bold tracking-tight text-white leading-[1.08] mb-6 font-[family-name:var(--font-playfair)]`}>
                   Digital experiences<br />
                   designed to<br />
                   <span className="font-serif italic font-medium text-[#FFC000]">work beautifully.</span>
@@ -434,7 +434,7 @@ export default function WebDesignService() {
                   </p>
                 </ScrollReveal>
                 <ScrollReveal delay={0.1}>
-                  <h2 className={`font-serif text-4xl sm:text-5xl lg:text-[56px] xl:text-[60px] font-bold text-white tracking-tight leading-[1.06] font-[family-name:var(--font-playfair)]`}>
+                  <h2 className={`text-4xl sm:text-5xl lg:text-[56px] xl:text-[60px] font-bold text-white tracking-tight leading-[1.06] font-[family-name:var(--font-playfair)]`}>
                     What makes the work<br />
                     <span className="font-serif italic font-medium text-[#FFC000]">hold up.</span>
                   </h2>
@@ -524,7 +524,7 @@ export default function WebDesignService() {
                 {/* Card 1: Tools we work with */}
                 <ScrollReveal delay={0.15}>
                   <div className="bg-[#0c0c0e] border border-[#1f1f22] rounded-2xl p-6 sm:p-7 shadow-xl">
-                    <h3 className={`font-serif text-2xl font-bold text-white mb-6 font-[family-name:var(--font-playfair)]`}>
+                    <h3 className={`text-2xl font-bold text-white mb-6 font-[family-name:var(--font-playfair)]`}>
                       Tools we work with
                     </h3>
 
@@ -584,7 +584,7 @@ export default function WebDesignService() {
                 {/* Card 2: Delivery standards */}
                 <ScrollReveal delay={0.25}>
                   <div className="bg-[#0c0c0e] border border-[#1f1f22] rounded-2xl p-6 sm:p-7 shadow-xl">
-                    <h3 className={`font-serif text-2xl font-bold text-white mb-6 font-[family-name:var(--font-playfair)]`}>
+                    <h3 className={`text-2xl font-bold text-white mb-6 font-[family-name:var(--font-playfair)]`}>
                       Delivery standards
                     </h3>
 
@@ -622,7 +622,7 @@ export default function WebDesignService() {
                     HOW WE WORK
                   </span>
                 </div>
-                <h2 className={`font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-bold text-white tracking-tight leading-[1.08] mb-4 font-[family-name:var(--font-playfair)]`}>
+                <h2 className={`text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-bold text-white tracking-tight leading-[1.08] mb-4 font-[family-name:var(--font-playfair)]`}>
                   Our design <span className="font-serif italic font-medium text-[#FFC000]">process.</span>
                 </h2>
                 <p className="font-sans text-gray-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
@@ -654,7 +654,7 @@ export default function WebDesignService() {
                     FEATURED WORK
                   </span>
                 </div>
-                <h2 className={`font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-bold text-white tracking-tight leading-[1.08] mb-4 font-[family-name:var(--font-playfair)]`}>
+                <h2 className={`text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-bold text-white tracking-tight leading-[1.08] mb-4 font-[family-name:var(--font-playfair)]`}>
                   Recent web design <span className="font-serif italic font-medium text-[#FFC000]">projects.</span>
                 </h2>
                 <p className="font-sans text-gray-400 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">

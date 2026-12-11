@@ -284,7 +284,7 @@ export default function Work() {
 </div>
 
 {/* DESKTOP FILTER */}
-<div className="w-full flex justify-center mt-12 px-4 hidden sm:flex">
+<div className="w-full hidden sm:flex justify-center mt-12 px-4">
   <div
     className="flex gap-2 p-1.5 bg-[#111]/80 backdrop-blur-2xl border border-white/10 rounded-full shadow-2xl overflow-x-auto"
     style={{ fontFamily: '"Noto Sans", sans-serif' }}
