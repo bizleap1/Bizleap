@@ -12,6 +12,10 @@ module.exports = {
     '/akshat',
     '/test-logos',
     '/tempwork',
+    '/meher',
+    '/tulirestro',
+    '/masato',
+    '/clients/solar-ark',
     '/reports/maharashtra-digital-marketing-report-2026', // TODO: remove once dataset TODO placeholders in data/maharashtraReportData.js are filled
     '/blogs/digital-marketing-cost-in-nagpur', // TODO: remove once pricing TODO placeholders in data/blogsData.js are filled
     '/api/*',

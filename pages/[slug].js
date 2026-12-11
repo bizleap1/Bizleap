@@ -168,7 +168,8 @@ export default function SeoLandingPage({
 }) {
   const [openFaq, setOpenFaq] = useState(0);
 
-  const canonicalUrl = `https://www.bizleap.in/${page.slug}`;
+  const normalizedSlug = String(page.slug || "").replace(/^\/+/, "");
+  const canonicalUrl = `https://www.bizleap.in/${normalizedSlug}`;
   const dateModified = page.dateModified || "2026-12-06";
   const updatedMonthYear = formatUpdatedMonthYear(dateModified);
 

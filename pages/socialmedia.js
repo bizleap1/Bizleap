@@ -33,14 +33,14 @@ export default function SocialMediaMarketingService() {
       title: "Masato",
       desc: "Restaurant content",
       image: "/service/Handcrafted Salmon Sushi on Ceramic Platter-4.png",
-      link: "/masato"
+      link: "/clients/masato"
     },
     {
       num: "02",
       title: "Tuli Restro",
       desc: "Dining campaigns",
       image: "/service/Elegant Gourmet Entrée with Wine-5.png",
-      link: "/tulirestro"
+      link: "/clients/tuli"
     },
     {
       num: "03",
@@ -54,7 +54,7 @@ export default function SocialMediaMarketingService() {
       title: "Meher Infra Solutions",
       desc: "Construction storytelling",
       image: "/service/Concrete construction site beneath blue sky-7.png",
-      link: "/meher"
+      link: "/clients/meher-infra"
     }
   ]
 

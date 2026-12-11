@@ -61,7 +61,7 @@ export default function Work() {
       title: "Masato",
       subtitle: "Food & Beverages",
       image: "/images/Masato.png",
-      link: "/masato",
+      link: "/clients/masato",
       isOriginal: true,
     },
     {
@@ -69,7 +69,7 @@ export default function Work() {
       title: "Meher Infra Solutions",
       subtitle: "Real Estate",
       image: "/images/Meher.png",
-      link: "/meher",
+      link: "/clients/meher-infra",
       isOriginal: true,
     },
     {
@@ -77,7 +77,7 @@ export default function Work() {
       title: "Tuli Restro",
       subtitle: "Food & Beverages",
       image: "/images/Tuii.png",
-      link: "/tulirestro",
+      link: "/clients/tuli",
       isOriginal: true,
     },
   ];
@@ -204,9 +204,9 @@ export default function Work() {
           "@type": "ItemList",
           "itemListElement": [
             { "@type": "ListItem", "position": 1, "name": "Solar Ark - Branding", "url": "https://www.bizleap.in/solarark" },
-            { "@type": "ListItem", "position": 2, "name": "Masato - Branding", "url": "https://www.bizleap.in/masato" },
-            { "@type": "ListItem", "position": 3, "name": "Meher Infra Solutions - Branding", "url": "https://www.bizleap.in/meher" },
-            { "@type": "ListItem", "position": 4, "name": "Tuli Restro - Branding", "url": "https://www.bizleap.in/tulirestro" }
+            { "@type": "ListItem", "position": 2, "name": "Masato - Branding", "url": "https://www.bizleap.in/clients/masato" },
+            { "@type": "ListItem", "position": 3, "name": "Meher Infra Solutions - Branding", "url": "https://www.bizleap.in/clients/meher-infra" },
+            { "@type": "ListItem", "position": 4, "name": "Tuli Restro - Branding", "url": "https://www.bizleap.in/clients/tuli" }
           ]
         }
       })

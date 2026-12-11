@@ -67,7 +67,7 @@ const BRAND_PORTFOLIO = [
     description: "Forward-thinking corporate identity, industrial brand architecture, and investor-ready digital showcase for sustainable infrastructure.",
     img: "/images/Meher.png",
     impact: "High-Value Investor Engagement",
-    link: "/meher",
+    link: "/clients/meher-infra",
   },
   {
     title: "Lord of the Drinks",
@@ -85,7 +85,7 @@ const BRAND_PORTFOLIO = [
     description: "Prestigious identity system, bespoke typography, and launch strategy for an iconic hotel inaugurated by central ministers.",
     img: "/service/Golden paneer and grilled trio-2.png",
     impact: "VVIP Launch & Recognition",
-    link: "/tulirestro",
+    link: "/clients/tuli",
   },
 ]
 

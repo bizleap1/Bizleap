@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  skipProxyUrlNormalize: true,
   images: {
     qualities: [75],
     remotePatterns: [
@@ -57,6 +58,34 @@ const nextConfig = {
         source: '/test-logos',
         destination: '/',
         permanent: true,
+      },
+      // Legacy blog query parameter URLs → clean slug URLs
+      {
+        source: '/blogs',
+        has: [{ type: 'query', key: 'post', value: '(?<post>.*)' }],
+        destination: '/blogs/:post',
+        permanent: true,
+      },
+      // Canonical duplicate client case study consolidation (keep richer pages)
+      {
+        source: '/meher',
+        destination: '/clients/meher-infra',
+        statusCode: 301,
+      },
+      {
+        source: '/tulirestro',
+        destination: '/clients/tuli',
+        statusCode: 301,
+      },
+      {
+        source: '/masato',
+        destination: '/clients/masato',
+        statusCode: 301,
+      },
+      {
+        source: '/clients/solar-ark',
+        destination: '/solarark',
+        statusCode: 301,
       },
     ];
   },
