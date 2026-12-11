@@ -53,6 +53,29 @@ function ServiceCard({ icon: Icon, title, description, delay }) {
   )
 }
 
+const REMOTE_FAQS = [
+  {
+    q: "How does Bizleap ensure remote employees work effectively across different time zones?",
+    a: "During discovery, we establish mandatory overlapping core hours (typically 4 to 6 hours daily with your team in India, the US, UK, UAE, or Singapore), asynchronous stand-up habits in Slack/Linear/Jira, and reliable home-office connectivity before any candidate is shortlisted.",
+  },
+  {
+    q: "What is the typical timeline to hire a dedicated remote specialist through Bizleap?",
+    a: "Alignment on the role scorecard and collaboration window takes 1 to 3 business days, the first curated remote shortlist arrives within 5 to 10 days, and most distributed hires onboard seamlessly within 2 to 4 weeks depending on notice periods.",
+  },
+  {
+    q: "Which roles perform best under a dedicated remote staffing model?",
+    a: "Full-stack and Next.js web engineering, mobile development, QA automation, UI/UX and brand design, technical SEO, performance marketing (Meta and Google Ads), AI workflow automation, and digital operations integrate cleanly into remote-first teams.",
+  },
+  {
+    q: "How do you manage onboarding, IT readiness, and security for remote hires?",
+    a: "Before Day 1, we coordinate tool access checklists, NDA and IP-assignment readiness, security hygiene verification, and clear 30-60-90 day performance milestones alongside scheduled check-ins to prevent early remote isolation.",
+  },
+  {
+    q: "Can startups and SMEs combine remote staffing with permanent or contract-to-hire options?",
+    a: "Yes. Many growing companies start by hiring dedicated distributed specialists remotely and combine our Remote Staffing model with Contract-to-Hire or Permanent Placement as specific departments expand.",
+  },
+];
+
 export default function RemoteStaffingPage() {
   const aiFeatures = [
     {
@@ -134,32 +157,48 @@ export default function RemoteStaffingPage() {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Service",
-              "@id": "https://www.bizleap.in/aiservices#service",
+              "@id": "https://www.bizleap.in/remote-staffing#service",
               "url": "https://www.bizleap.in/remote-staffing",
               "name": "Remote Staffing",
-              "description": "Access a global pool of remote experts for your business.",
+              "description": "Access a vetted pool of dedicated remote engineers, designers, marketers, and digital specialists aligned to your timezone and workflows.",
               "provider": { "@id": "https://www.bizleap.in/#organization" },
-              "serviceType": "AI & Technology Services",
+              "serviceType": "Remote & Virtual Staffing Services",
+              "areaServed": ["Nagpur", "Maharashtra", "India", "Global"],
               "breadcrumb": {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
                   { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.bizleap.in/" },
-                  { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.bizleap.in/services" },
-                  { "@type": "ListItem", "position": 3, "name": "AI Services", "item": "https://www.bizleap.in/aiservices" }
+                  { "@type": "ListItem", "position": 2, "name": "Staffing", "item": "https://www.bizleap.in/staffing" },
+                  { "@type": "ListItem", "position": 3, "name": "Remote Staffing", "item": "https://www.bizleap.in/remote-staffing" }
                 ]
               },
               "hasOfferCatalog": {
                 "@type": "OfferCatalog",
-                "name": "AI Capabilities",
+                "name": "Remote Staffing Capabilities",
                 "itemListElement": [
-                  { "@type": "Offer", "name": "Generative AI Integration" },
-                  { "@type": "Offer", "name": "AI-Powered Automation" },
-                  { "@type": "Offer", "name": "Predictive Analytics" },
-                  { "@type": "Offer", "name": "Custom AI Solutions" },
-                  { "@type": "Offer", "name": "AI-Driven Marketing" },
-                  { "@type": "Offer", "name": "Computer Vision" }
+                  { "@type": "Offer", "name": "Dedicated Remote Engineers & Developers" },
+                  { "@type": "Offer", "name": "Timezone-Aligned Screening" },
+                  { "@type": "Offer", "name": "Async Communication & Tool Readiness Verification" },
+                  { "@type": "Offer", "name": "Distributed Onboarding & Retention Check-ins" }
                 ]
               }
+            })
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              "mainEntity": REMOTE_FAQS.map((item) => ({
+                "@type": "Question",
+                "name": item.q,
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": item.a,
+                },
+              })),
             })
           }}
         />
@@ -279,6 +318,161 @@ export default function RemoteStaffingPage() {
                     </div>
                   </div>
                 </ScrollReveal>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Detailed Remote Guide, Roles, Industries, Timelines & FAQs (SSR-visible content) */}
+        <section className="py-20 px-6 bg-gray-950 border-t border-white/10">
+          <div className="max-w-6xl mx-auto space-y-16">
+            {/* What Is Remote Staffing */}
+            <div className="grid lg:grid-cols-12 gap-10 items-start">
+              <div className="lg:col-span-5">
+                <span className="text-xs font-bold tracking-[0.22em] text-yellow-500 uppercase block mb-3">
+                  BORDERLESS EXECUTION
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white leading-tight">
+                  What Is Remote Staffing &amp; When Should Businesses Build Virtual Teams?
+                </h2>
+              </div>
+              <div className="lg:col-span-7 space-y-5 text-gray-300 text-base sm:text-lg leading-relaxed">
+                <p>
+                  Remote staffing pairs your organization with dedicated specialists who work exclusively inside your workflows—joining your Slack channels, sprint boards, Git repositories, and analytics dashboards without requiring physical relocation to a metro office. Unlike fragmented gig marketplaces where contractors split focus across six clients at once, remote staffing provides committed team members vetted specifically for self-directed execution, written communication clarity, and timezone overlap.
+                </p>
+                <p>
+                  Growing companies across India, the UK, the US, and the UAE turn to remote staffing when local talent supply is scarce, office space overhead slows expansion, or engineering and growth roles require niche expertise faster than traditional relocation permits. You can also combine distributed hiring with <Link href="/permanent-placement" className="text-yellow-400 hover:underline">permanent placement</Link>, <Link href="/contract-staffing" className="text-yellow-400 hover:underline">contract staffing</Link>, or <Link href="/contract-to-hire" className="text-yellow-400 hover:underline">contract-to-hire pipelines</Link> via Bizleap&apos;s <Link href="/staffing" className="text-yellow-400 hover:underline">full staffing practice</Link>.
+                </p>
+              </div>
+            </div>
+
+            {/* Roles We Hire For */}
+            <div>
+              <div className="max-w-3xl mb-10">
+                <span className="text-xs font-bold tracking-[0.22em] text-yellow-500 uppercase block mb-3">
+                  ROLES WE HIRE FOR
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+                  Dedicated Remote Talent Across Tech, Design, Marketing &amp; Operations
+                </h2>
+                <p className="text-gray-400 text-base sm:text-lg">
+                  Every candidate undergoes practical domain evaluation alongside remote-readiness checks covering async documentation, video collaboration, and reliable workstation infrastructure.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className="p-6 rounded-2xl bg-gray-900/50 border border-gray-800">
+                  <h3 className="text-xl font-bold text-yellow-400 mb-3">Engineering &amp; QA</h3>
+                  <ul className="space-y-2 text-sm text-gray-300">
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>React, Next.js &amp; Frontend Developers</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Node.js, Python &amp; API Engineers</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>DevOps, SRE &amp; Cloud Specialists</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Automated QA &amp; Test Engineers</span></li>
+                  </ul>
+                </div>
+
+                <div className="p-6 rounded-2xl bg-gray-900/50 border border-gray-800">
+                  <h3 className="text-xl font-bold text-yellow-400 mb-3">Design &amp; Creative</h3>
+                  <ul className="space-y-2 text-sm text-gray-300">
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Remote UI/UX &amp; Figma Designers</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Social Content &amp; Ad Graphic Designers</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Short-Form Video &amp; Reels Editors</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Presentation &amp; Brand Collateral Leads</span></li>
+                  </ul>
+                </div>
+
+                <div className="p-6 rounded-2xl bg-gray-900/50 border border-gray-800">
+                  <h3 className="text-xl font-bold text-yellow-400 mb-3">Digital Growth &amp; SEO</h3>
+                  <ul className="space-y-2 text-sm text-gray-300">
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Meta &amp; Google Ads Media Buyers</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Technical SEO &amp; Content Strategists</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>CRM &amp; Lifecycle Email Specialists</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Remote SDRs &amp; Lead Qualifiers</span></li>
+                  </ul>
+                </div>
+
+                <div className="p-6 rounded-2xl bg-gray-900/50 border border-gray-800">
+                  <h3 className="text-xl font-bold text-yellow-400 mb-3">AI, Data &amp; Back-Office</h3>
+                  <ul className="space-y-2 text-sm text-gray-300">
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>LLM Integration &amp; Prompt Engineers</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>GA4, BI &amp; Reporting Analysts</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Virtual Executive &amp; Ops Coordinators</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Customer Success &amp; Support Leads</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* Industries & Remote Timelines */}
+            <div className="grid lg:grid-cols-12 gap-10 items-start">
+              <div className="lg:col-span-5 space-y-5">
+                <span className="text-xs font-bold tracking-[0.22em] text-yellow-500 uppercase block">
+                  INDUSTRIES &amp; TIMELINES
+                </span>
+                <h2 className="text-3xl font-bold text-white leading-tight">
+                  Industries Building Distributed Teams Across India &amp; Globally
+                </h2>
+                <p className="text-gray-300 text-base leading-relaxed">
+                  We partner with VC-backed SaaS startups, D2C e-commerce brands, digital agencies, FinTech platforms, healthcare-tech providers, and distributed B2B service firms across Maharashtra, Bengaluru, Delhi NCR, and international hubs. Every shortlist screens for clear English communication, structured async handoffs, NDA/IP readiness, and predictable shift overlap so remote specialists contribute rapidly without micromanagement.
+                </p>
+              </div>
+
+              <div className="lg:col-span-7 overflow-x-auto rounded-2xl border border-gray-800 bg-gray-900/40">
+                <table className="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr className="border-b border-gray-800 bg-black/50 text-yellow-400">
+                      <th className="py-3.5 px-5 font-semibold">Remote Hiring Stage</th>
+                      <th className="py-3.5 px-5 font-semibold">Typical Timeline</th>
+                      <th className="py-3.5 px-5 font-semibold">Key Outcome</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-800/80 text-gray-300">
+                    <tr>
+                      <td className="py-3.5 px-5 font-medium text-white">Workflow &amp; Timezone Brief</td>
+                      <td className="py-3.5 px-5">Days 1–3</td>
+                      <td className="py-3.5 px-5">Lock stack requirements, overlap hours, compensation band, and tools.</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3.5 px-5 font-medium text-white">Remote Vetting &amp; Shortlist</td>
+                      <td className="py-3.5 px-5">Days 4–10</td>
+                      <td className="py-3.5 px-5">Assess technical ability, async communication, and home-office stability.</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3.5 px-5 font-medium text-white">Client Interviews &amp; Offer</td>
+                      <td className="py-3.5 px-5">Weeks 2–3</td>
+                      <td className="py-3.5 px-5">Coordinate video panels, live exercises, references, and final offer acceptance.</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3.5 px-5 font-medium text-white">Security &amp; Onboarding Setup</td>
+                      <td className="py-3.5 px-5">Days 14–28</td>
+                      <td className="py-3.5 px-5">Align NDAs, tool provisioning, sprint expectations, and early retention check-ins.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* FAQ Section */}
+            <div className="pt-8 border-t border-white/10">
+              <div className="max-w-3xl mb-10">
+                <span className="text-xs font-bold tracking-[0.22em] text-yellow-500 uppercase block mb-3">
+                  FREQUENTLY ASKED QUESTIONS
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white">
+                  Remote Staffing FAQs
+                </h2>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-6">
+                {REMOTE_FAQS.map((faq) => (
+                  <div
+                    key={faq.q}
+                    className="p-6 rounded-2xl bg-gray-900/50 border border-gray-800"
+                  >
+                    <h3 className="text-lg font-bold text-yellow-400 mb-2.5">{faq.q}</h3>
+                    <p className="text-gray-300 text-sm sm:text-base leading-relaxed">{faq.a}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

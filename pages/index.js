@@ -15,13 +15,13 @@ export default function Home() {
   return (
     <>
     <Head>
-        <title key="title">Bizleap | Digital Marketing Agency in Nagpur, Maharashtra</title>
+        <title key="title">Bizleap - Best Digital Marketing Agency in Nagpur, Maharashtra</title>
         <meta name="description" content="Bizleap is a digital marketing and web development agency helping brands grow online through SEO, modern websites, creative design, and technology-driven solutions." key="description" />
         <link rel="canonical" href="https://www.bizleap.in/" />
-        <meta property="og:title" content="Bizleap | Digital Marketing Agency in Nagpur, Maharashtra" key="og:title" />
+        <meta property="og:title" content="Bizleap - Best Digital Marketing Agency in Nagpur, Maharashtra" key="og:title" />
         <meta property="og:description" content="Bizleap is a digital marketing and web development agency helping brands grow online through SEO, modern websites, creative design, and technology-driven solutions." key="og:description" />
         <meta property="og:url" content="https://www.bizleap.in/" key="og:url" />
-        <meta name="twitter:title" content="Bizleap | Digital Marketing Agency in Nagpur, Maharashtra" key="twitter:title" />
+        <meta name="twitter:title" content="Bizleap - Best Digital Marketing Agency in Nagpur, Maharashtra" key="twitter:title" />
         <meta name="twitter:description" content="Bizleap is a digital marketing and web development agency helping brands grow online through SEO, modern websites, creative design, and technology-driven solutions." key="twitter:description" />
         <meta
           name="keywords"

@@ -2,24 +2,17 @@
 
 import { useRef, useState, useEffect } from "react"
 import Head from "next/head"
-import { motion } from "framer-motion"
 import Image from "next/image"
 import Link from "next/link"
 import ExploreMoreSolutions from "../components/ExploreMoreSolutions"
 import { FiArrowRight, FiSmartphone, FiLayout, FiUsers, FiZap, FiChevronLeft, FiChevronRight } from "react-icons/fi"
 
-// ------------------- InView Scroll Reveal -------------------
-function ScrollReveal({ children, delay = 0, className = "" }) {
+// ------------------- SSR-Visible Section Wrapper -------------------
+function ScrollReveal({ children, className = "" }) {
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -20px 0px" }}
-      transition={{ delay, duration: 0.5, ease: [0.25, 0.1, 0.25, 1.0] }}
-    >
+    <div className={className}>
       {children}
-    </motion.div>
+    </div>
   )
 }
 

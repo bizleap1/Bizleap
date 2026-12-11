@@ -67,7 +67,8 @@ const rawCategories = [
         technologies: ['Brand Strategy', 'Web Design', 'Development'], website: "https://barcode.example.com"
       },
       { 
-        name: "Tuli", logo: "/clients/tuli-grand.png", slug: "tuli", 
+        name: "Tuli", logo: "/clients/tuli-grand.png", slug: "tuli",
+        metaTitle: "Tuli Restro – Restaurant Marketing Case Study | Bizleap",
         problemStatement: "Tuli aimed to transition its premium dining experience into the digital space without losing its classic elegance.",
         solution: "Developed an elegant, high-end website focusing on rich visuals and seamless menu navigation.",
         results: ["Enhanced brand perception", "Increase in corporate event inquiries", "Mobile-optimized menu browsing"],
@@ -95,7 +96,8 @@ const rawCategories = [
         technologies: ['Brand Strategy', 'Web Design', 'Development'], website: "https://crispycrowns.example.com"
       },
       { 
-        name: "Masato", logo: "/clients/masato.png", slug: "masato", 
+        name: "Masato", logo: "/clients/masato.png", slug: "masato",
+        metaTitle: "Masato – Brand Case Study | Bizleap",
         problemStatement: "Masato required a sophisticated digital presence to reflect their authentic Pan-Asian culinary expertise.",
         solution: "Crafted a minimalist, culturally inspired website design emphasizing their unique dishes.",
         results: ["Elevated brand prestige", "Increase in premium bookings", "Improved mobile experience"],
@@ -324,7 +326,8 @@ const rawCategories = [
     title: "Real Estate",
     clients: [
       { 
-        name: "Meher Infra", logo: "/clients/meher.png", slug: "meher-infra", 
+        name: "Meher Infra", logo: "/clients/meher.png", slug: "meher-infra",
+        metaTitle: "Meher Infra Solutions – Real Estate Case Study | Bizleap",
         problemStatement: "Meher Infra lacked an engaging way to present their ongoing construction projects to potential buyers.",
         solution: "Developed a dynamic real estate portfolio site with 360-degree virtual tours and interactive floor plans.",
         results: ["Higher engagement from buyers", "Increased site visits", "Premium brand positioning"],

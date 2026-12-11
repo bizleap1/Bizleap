@@ -53,6 +53,29 @@ function ServiceCard({ icon: Icon, title, description, delay }) {
   )
 }
 
+const CONTRACT_FAQS = [
+  {
+    q: "When does contract staffing make more sense than full-time permanent hiring?",
+    a: "Contract staffing is ideal when you need specialized capacity for a defined project—such as a website relaunch, ERP migration, seasonal festive ad surge, or employee leave cover—without adding permanent fixed payroll ahead of proven demand.",
+  },
+  {
+    q: "How quickly can Bizleap deploy vetted contract specialists?",
+    a: "After a 24 to 48 hour scope briefing, we typically present pre-vetted, immediately available specialists within 3 to 6 business days, allowing rapid onboarding in 1 to 2 weeks.",
+  },
+  {
+    q: "What contract durations and billing structures are typical?",
+    a: "Engagements commonly run across 3-month, 6-month, or milestone-aligned project windows with transparent monthly retainer or hourly invoicing, making budget forecasting predictable for finance and delivery leads.",
+  },
+  {
+    q: "Can we extend a contract or convert a high-performing contractor into a full-time employee?",
+    a: "Yes. Contracts can be renewed month-to-month or extended for subsequent project phases, and you can convert standout talent onto permanent payroll through clear conversion terms aligned upfront or via our Contract-to-Hire option.",
+  },
+  {
+    q: "How do you maintain quality and IP protection during short-term engagements?",
+    a: "Every specialist undergoes skills verification prior to deployment and signs strict NDA, data-security, and work-for-hire IP ownership clauses before accessing your repositories, ad accounts, or production environments.",
+  },
+];
+
 export default function ContractStaffingPage() {
   const aiFeatures = [
     {
@@ -134,32 +157,48 @@ export default function ContractStaffingPage() {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Service",
-              "@id": "https://www.bizleap.in/aiservices#service",
+              "@id": "https://www.bizleap.in/contract-staffing#service",
               "url": "https://www.bizleap.in/contract-staffing",
               "name": "Contract Staffing",
-              "description": "Flexible, short-term talent for your project-based needs.",
+              "description": "Flexible short-term and project-based contract staffing for software engineering, design, performance marketing, and business operations.",
               "provider": { "@id": "https://www.bizleap.in/#organization" },
-              "serviceType": "AI & Technology Services",
+              "serviceType": "Contract & Project Staffing Services",
+              "areaServed": ["Nagpur", "Maharashtra", "India"],
               "breadcrumb": {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
                   { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.bizleap.in/" },
-                  { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.bizleap.in/services" },
-                  { "@type": "ListItem", "position": 3, "name": "AI Services", "item": "https://www.bizleap.in/aiservices" }
+                  { "@type": "ListItem", "position": 2, "name": "Staffing", "item": "https://www.bizleap.in/staffing" },
+                  { "@type": "ListItem", "position": 3, "name": "Contract Staffing", "item": "https://www.bizleap.in/contract-staffing" }
                 ]
               },
               "hasOfferCatalog": {
                 "@type": "OfferCatalog",
-                "name": "AI Capabilities",
+                "name": "Contract Staffing Capabilities",
                 "itemListElement": [
-                  { "@type": "Offer", "name": "Generative AI Integration" },
-                  { "@type": "Offer", "name": "AI-Powered Automation" },
-                  { "@type": "Offer", "name": "Predictive Analytics" },
-                  { "@type": "Offer", "name": "Custom AI Solutions" },
-                  { "@type": "Offer", "name": "AI-Driven Marketing" },
-                  { "@type": "Offer", "name": "Computer Vision" }
+                  { "@type": "Offer", "name": "Project-Based Engineering & QA Contractors" },
+                  { "@type": "Offer", "name": "Campaign Surge Creative & Media Specialists" },
+                  { "@type": "Offer", "name": "Rapid Shortlisting & Rapid Onboarding" },
+                  { "@type": "Offer", "name": "Flexible Contract Extensions & Conversions" }
                 ]
               }
+            })
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              "mainEntity": CONTRACT_FAQS.map((item) => ({
+                "@type": "Question",
+                "name": item.q,
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": item.a,
+                },
+              })),
             })
           }}
         />
@@ -279,6 +318,161 @@ export default function ContractStaffingPage() {
                     </div>
                   </div>
                 </ScrollReveal>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Detailed Contract Guide, Roles, Industries, Timelines & FAQs (SSR-visible content) */}
+        <section className="py-20 px-6 bg-gray-950 border-t border-white/10">
+          <div className="max-w-6xl mx-auto space-y-16">
+            {/* What Is Contract Staffing */}
+            <div className="grid lg:grid-cols-12 gap-10 items-start">
+              <div className="lg:col-span-5">
+                <span className="text-xs font-bold tracking-[0.22em] text-yellow-500 uppercase block mb-3">
+                  PROJECT &amp; SURGE CAPACITY
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white leading-tight">
+                  What Is Contract Staffing &amp; When Does Flexible Hiring Fit Best?
+                </h2>
+              </div>
+              <div className="lg:col-span-7 space-y-5 text-gray-300 text-base sm:text-lg leading-relaxed">
+                <p>
+                  Contract staffing gives businesses fast, fixed-term access to pre-vetted specialists for defined project windows, product sprints, seasonal spikes, or interim team gaps—without taking on permanent headcount obligations before long-term workload stabilizes. Your core team stays focused on strategic priorities while experienced contractors plug cleanly into immediate deliverables.
+                </p>
+                <p>
+                  Unlike informal freelance sourcing that risks sudden disappearing acts mid-launch, Bizleap manages skill verification, confidentiality agreements, attendance reliability, and replacement continuity throughout every sprint. When temporary initiatives prove ongoing business value, companies frequently bridge contract engagements into our <Link href="/contract-to-hire" className="text-yellow-400 hover:underline">contract-to-hire program</Link>, <Link href="/permanent-placement" className="text-yellow-400 hover:underline">permanent placement</Link>, or <Link href="/remote-staffing" className="text-yellow-400 hover:underline">remote staffing</Link> via Bizleap&apos;s <Link href="/staffing" className="text-yellow-400 hover:underline">staffing practice</Link>.
+                </p>
+              </div>
+            </div>
+
+            {/* Roles We Hire For */}
+            <div>
+              <div className="max-w-3xl mb-10">
+                <span className="text-xs font-bold tracking-[0.22em] text-yellow-500 uppercase block mb-3">
+                  ROLES WE DEPLOY
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+                  Contract Specialists Ready for Immediate Sprint Execution
+                </h2>
+                <p className="text-gray-400 text-base sm:text-lg">
+                  We deploy contract professionals who already know modern tooling, agile workflows, and production quality standards across technical, creative, and commercial tracks.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className="p-6 rounded-2xl bg-gray-900/50 border border-gray-800">
+                  <h3 className="text-xl font-bold text-yellow-400 mb-3">Development &amp; Migration</h3>
+                  <ul className="space-y-2 text-sm text-gray-300">
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Next.js, React &amp; WordPress Builders</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Shopify Store &amp; Checkout Developers</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Manual &amp; Automated QA Testers</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Cloud Migration &amp; API Integrators</span></li>
+                  </ul>
+                </div>
+
+                <div className="p-6 rounded-2xl bg-gray-900/50 border border-gray-800">
+                  <h3 className="text-xl font-bold text-yellow-400 mb-3">Campaign &amp; Creative Surge</h3>
+                  <ul className="space-y-2 text-sm text-gray-300">
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Festive &amp; Launch Motion Editors</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>UI/UX &amp; Landing Page Contractors</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Event Branding &amp; Packaging Designers</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Copywriters &amp; Product Catalogers</span></li>
+                  </ul>
+                </div>
+
+                <div className="p-6 rounded-2xl bg-gray-900/50 border border-gray-800">
+                  <h3 className="text-xl font-bold text-yellow-400 mb-3">Performance &amp; Growth</h3>
+                  <ul className="space-y-2 text-sm text-gray-300">
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Seasonal Meta &amp; Google Ads Specialists</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Technical SEO &amp; Audit Consultants</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>GA4 &amp; Conversion Tracking Specialists</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>CRM Setup &amp; Campaign Coordinators</span></li>
+                  </ul>
+                </div>
+
+                <div className="p-6 rounded-2xl bg-gray-900/50 border border-gray-800">
+                  <h3 className="text-xl font-bold text-yellow-400 mb-3">Delivery &amp; Interim Leads</h3>
+                  <ul className="space-y-2 text-sm text-gray-300">
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Contract Scrum &amp; Project Coordinators</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Data Cleanup &amp; Excel/BI Analysts</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Short-Term Admissions / Sales Support</span></li>
+                    <li className="flex items-start gap-2"><FiCheck className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" /><span>Leave-Replacement Operations Leads</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* Industries & Timelines Table */}
+            <div className="grid lg:grid-cols-12 gap-10 items-start">
+              <div className="lg:col-span-5 space-y-5">
+                <span className="text-xs font-bold tracking-[0.22em] text-yellow-500 uppercase block">
+                  INDUSTRIES &amp; TIMELINES
+                </span>
+                <h2 className="text-3xl font-bold text-white leading-tight">
+                  Industries &amp; Rapid Deployment Benchmarks
+                </h2>
+                <p className="text-gray-300 text-base leading-relaxed">
+                  From D2C retail surges during Diwali and end-of-season sales to IT product launches, healthcare clinic rollouts, manufacturing ERP transitions, and real estate project activations across Nagpur, Pune, Mumbai, and pan-India, contract staffing lets teams scale capacity on tight delivery schedules without compromising execution standards.
+                </p>
+              </div>
+
+              <div className="lg:col-span-7 overflow-x-auto rounded-2xl border border-gray-800 bg-gray-900/40">
+                <table className="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr className="border-b border-gray-800 bg-black/50 text-yellow-400">
+                      <th className="py-3.5 px-5 font-semibold">Deployment Stage</th>
+                      <th className="py-3.5 px-5 font-semibold">Typical Window</th>
+                      <th className="py-3.5 px-5 font-semibold">Deliverable</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-800/80 text-gray-300">
+                    <tr>
+                      <td className="py-3.5 px-5 font-medium text-white">Sprint Scope &amp; Skill Brief</td>
+                      <td className="py-3.5 px-5">24–48 Hours</td>
+                      <td className="py-3.5 px-5">Finalize deliverables, stack requirements, engagement length, and rate band.</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3.5 px-5 font-medium text-white">Pre-Vetted Candidate Shortlist</td>
+                      <td className="py-3.5 px-5">Days 3–6</td>
+                      <td className="py-3.5 px-5">Review portfolios, prior project fit, and immediate availability confirmations.</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3.5 px-5 font-medium text-white">Contracting &amp; Onboarding</td>
+                      <td className="py-3.5 px-5">Weeks 1–2</td>
+                      <td className="py-3.5 px-5">Execute NDAs, IP clauses, environment access, and sprint kickoff.</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3.5 px-5 font-medium text-white">Delivery Tracking &amp; Extensions</td>
+                      <td className="py-3.5 px-5">3–12 Months</td>
+                      <td className="py-3.5 px-5">Monthly check-ins with seamless extension or permanent conversion options.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* FAQ Section */}
+            <div className="pt-8 border-t border-white/10">
+              <div className="max-w-3xl mb-10">
+                <span className="text-xs font-bold tracking-[0.22em] text-yellow-500 uppercase block mb-3">
+                  FREQUENTLY ASKED QUESTIONS
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white">
+                  Contract Staffing FAQs
+                </h2>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-6">
+                {CONTRACT_FAQS.map((faq) => (
+                  <div
+                    key={faq.q}
+                    className="p-6 rounded-2xl bg-gray-900/50 border border-gray-800"
+                  >
+                    <h3 className="text-lg font-bold text-yellow-400 mb-2.5">{faq.q}</h3>
+                    <p className="text-gray-300 text-sm sm:text-base leading-relaxed">{faq.a}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

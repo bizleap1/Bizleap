@@ -2,7 +2,6 @@
 
 import { useRef, useState, useEffect } from "react"
 import Head from "next/head";
-import { motion } from "framer-motion"
 import Image from "next/image"
 import Link from "next/link"
 import { FiCheck, FiArrowRight, FiArrowUpRight, FiCpu, FiBarChart2, FiZap, FiSettings, FiStar, FiSearch, FiLink, FiDatabase, FiSmile, FiActivity, FiCloud, FiLayers, FiBox } from "react-icons/fi"
@@ -26,17 +25,12 @@ function Badge({ children, variant = "secondary", className = "" }) {
   return <span className={`${base} ${colors[variant]} ${className}`}>{children}</span>
 }
 
-// ------------------- InView Scroll Reveal -------------------
-function ScrollReveal({ children, delay = 0 }) {
+// ------------------- SSR-Visible Section Wrapper -------------------
+function ScrollReveal({ children, className = "" }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -20px 0px" }}
-      transition={{ delay, duration: 0.5, ease: "easeOut" }}
-    >
+    <div className={className}>
       {children}
-    </motion.div>
+    </div>
   )
 }
 
