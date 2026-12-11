@@ -17,8 +17,8 @@ export default function Hero() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Split headline into words for staggered reveal
-      const headlineWords = headlineRef.current.innerText.split(" ");
+      // Split tagline into words for staggered reveal
+      const headlineWords = headlineRef.current.innerText.trim().split(/\s+/);
       headlineRef.current.innerHTML = headlineWords
         .map((word) => {
           let extraClass = "";
@@ -107,9 +107,12 @@ export default function Hero() {
             <div className="w-8 h-[1px] bg-white"></div>
             <span className="text-white text-[10px] font-bold tracking-[0.2em] uppercase">Premium Digital Agency</span>
           </div>
-          <h1 ref={headlineRef} className={`headline text-5xl sm:text-7xl md:text-7xl lg:text-[5rem] font-bold leading-[1.25] md:leading-[1.15] text-white tracking-tight ${playfair.className} text-left`}>
-            Bizleap – Where <span className="text-[#E5A900] italic font-medium">Brands</span> <br className="hidden md:block" /> <span className="text-[#E5A900] italic font-medium">Leap</span> Forward
+          <h1 className={`text-xs sm:text-sm md:text-base font-bold tracking-[0.22em] text-[#E5A900] uppercase ${inter.className} text-left`}>
+            Best Digital Marketing Agency
           </h1>
+          <p ref={headlineRef} className={`headline text-5xl sm:text-7xl md:text-7xl lg:text-[5rem] font-bold leading-[1.25] md:leading-[1.15] text-white tracking-tight ${playfair.className} text-left`}>
+            Where <span className="text-[#E5A900] italic font-medium">Brands</span> <br className="hidden md:block" /> <span className="text-[#E5A900] italic font-medium">Leap</span> Forward
+          </p>
           <p ref={subtextRef} className={`subtext max-w-xl text-base md:text-xl text-white/70 md:text-white/80 font-light leading-relaxed md:leading-relaxed ${inter.className} text-left`}>
             We craft digital experiences that captivate, convert, and scale your brand.
           </p>
