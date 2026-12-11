@@ -1,6 +1,6 @@
 # Bizleap Website (bizleap.in)
 
-Next.js (Pages Router) + Tailwind CSS website for **BizLeap India Pvt. Ltd.**
+Next.js (Pages Router) + Tailwind CSS website for **Bizleap INC**
 
 ## Quick Start
 

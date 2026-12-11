@@ -1,6 +1,6 @@
-# Bizleap (BizLeap India Pvt. Ltd.)
+# Bizleap (Bizleap INC)
 
-> BizLeap India Pvt. Ltd. (Bizleap) is a full-service digital marketing and technology agency headquartered at 2 Wardha Road, Sawarkar Nagar, Nagpur 440015, Maharashtra, India. Backed by a 35+ member multidisciplinary team, Bizleap has worked with 350+ brands across Maharashtra, Gujarat, Delhi, Karnataka, and West Bengal—including Britannia, Honda, Tunwal E-Motors, ECE India, and TONI&GUY.
+> Bizleap INC (Bizleap) is a full-service digital marketing and technology agency headquartered at 2 Wardha Road, Sawarkar Nagar, Nagpur 440015, Maharashtra, India. Backed by a 35+ member multidisciplinary team, Bizleap has worked with 350+ brands across Maharashtra, Gujarat, Delhi, Karnataka, and West Bengal—including Britannia, Honda, Tunwal E-Motors, ECE India, and TONI&GUY.
 
 ## Core Agency Pages
 
@@ -9,7 +9,7 @@
 - [All Services](https://www.bizleap.in/services): Summary of core digital marketing, branding, web, SEO, and AI capabilities.
 - [Portfolio & Work](https://www.bizleap.in/work): Case studies and client work across FMCG, automotive, hospitality, education, real estate, and retail.
 - [Meta Ads Case Studies Hub](https://www.bizleap.in/case-studies): ₹1 Cr+ total ad spend managed, ₹25L+ monthly spend, 10,000+ leads, and 1,000+ qualified leads across education, salons, fashion, food-tech, and healthcare.
-- [Client Testimonials](https://www.bizleap.in/testimonials): Verified client feedback and Google review overview for BizLeap India Pvt. Ltd.
+- [Client Testimonials](https://www.bizleap.in/testimonials): Verified client feedback and Google review overview for Bizleap INC
 - [Free SEO Audit Tool](https://www.bizleap.in/free-seo-audit): Free automated website audit checking SEO, technical health, and Core Web Vitals.
 - [Creators Network](https://www.bizleap.in/creators): Influencer and creator collaboration network for regional and national campaigns.
 - [Team](https://www.bizleap.in/team): Leadership and specialists across marketing, design, engineering, and operations.

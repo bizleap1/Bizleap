@@ -441,7 +441,7 @@ export const BLOGS_DATA = [
           </thead>
           <tbody>
             <tr>
-              <td><strong>1. Bizleap (BizLeap India Pvt. Ltd.)</strong></td>
+              <td><strong>1. Bizleap (Bizleap INC)</strong></td>
               <td>Full-funnel growth, Meta Ads, technical SEO, brand identity &amp; Next.js web engineering</td>
               <td>Meta Ads (led by Praveer Tarudkar), Google Ads, technical &amp; local SEO, social media production, UI/UX &amp; Next.js web design, brand identity, AI automation</td>
               <td>2 Wardha Road, Sawarkar Nagar, Nagpur 440015 (serves 5 states)</td>
@@ -506,7 +506,7 @@ export const BLOGS_DATA = [
 
       <h2>What sets each Nagpur agency apart in detail?</h2>
 
-      <h3>1. Bizleap (BizLeap India Pvt. Ltd.)</h3>
+      <h3>1. Bizleap (Bizleap INC)</h3>
       <ul>
         <li><strong>Location:</strong> 2 Wardha Road, Sawarkar Nagar, Nagpur 440015 (serving brands across Maharashtra, Gujarat, Delhi, Karnataka, and West Bengal).</li>
         <li><strong>Founded:</strong> 2020 | <strong>Team size:</strong> 35+ specialists | <strong>Brands served:</strong> 350+ (including Britannia, Honda, TONI&amp;GUY, Tunwal E-Motors, and ECE India).</li>
@@ -687,7 +687,7 @@ export const BLOGS_DATA = [
           </thead>
           <tbody>
             <tr>
-              <td><strong>1. Bizleap (BizLeap India Pvt. Ltd.)</strong></td>
+              <td><strong>1. Bizleap (Bizleap INC)</strong></td>
               <td>Multi-district Vidarbha growth, Meta Ads, technical SEO, brand systems &amp; web engineering</td>
               <td>Meta Ads (led by Praveer Tarudkar), Google Ads, technical &amp; local SEO, reels production, UI/UX &amp; Next.js web design, brand identity, AI automation</td>
               <td>Nagpur HQ (2 Wardha Road, Sawarkar Nagar); serves Amravati, Akola, Chandrapur, Wardha, Gondia &amp; 5 states</td>
@@ -904,7 +904,7 @@ export const BLOGS_DATA = [
           </thead>
           <tbody>
             <tr>
-              <td><strong>1. Bizleap (BizLeap India Pvt. Ltd.)</strong></td>
+              <td><strong>1. Bizleap (Bizleap INC)</strong></td>
               <td>Startups &amp; SMEs wanting unified brand, Next.js web, SEO, AI &amp; Meta Ads without metro overhead</td>
               <td>Meta Ads (led by Praveer Tarudkar), Google Ads, technical SEO &amp; AEO/GEO, UI/UX &amp; Next.js web dev, brand identity, AI automation</td>
               <td>Nagpur HQ (2 Wardha Road); serving Pune, Mumbai, Maharashtra &amp; 5 states</td>

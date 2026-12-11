@@ -17,7 +17,7 @@ export const SEO_LANDING_PAGES = [
     eyebrow: "MAHARASHTRA GROWTH HUB",
     h1: "Best Digital Marketing Agency in Maharashtra for Integrated Brand Growth",
     quickAnswer:
-      "Bizleap (BizLeap India Pvt. Ltd.) is an integrated digital marketing agency in Maharashtra headquartered at 2 Wardha Road, Sawarkar Nagar, Nagpur 440015. Backed by a 35+ team, 350+ brands including Britannia, Honda, Tunwal E-Motors, ECE India, and TONI&GUY, and a 4.9 Google rating from 300+ reviews, we drive measurable growth.",
+      "Bizleap (Bizleap INC) is an integrated digital marketing agency in Maharashtra headquartered at 2 Wardha Road, Sawarkar Nagar, Nagpur 440015. Backed by a 35+ team, 350+ brands including Britannia, Honda, Tunwal E-Motors, ECE India, and TONI&GUY, and a 4.9 Google rating from 300+ reviews, we drive measurable growth.",
     showCaseStudiesLink: true,
     specialistCallout: {
       prefix: "Performance marketing and Meta Ads across Maharashtra are led by ",
@@ -219,7 +219,7 @@ export const SEO_LANDING_PAGES = [
     glanceTable: {
       heading: "Bizleap at a glance",
       intro:
-        "Verified operational facts about BizLeap India Pvt. Ltd. for founders and marketing teams evaluating agencies in Maharashtra:",
+        "Verified operational facts about Bizleap INC for founders and marketing teams evaluating agencies in Maharashtra:",
       rows: [
         {
           metric: "Services Offered",
@@ -1858,7 +1858,7 @@ export const SEO_LANDING_PAGES = [
     eyebrow: "PUNE GROWTH & TECH PARTNER",
     h1: "Digital Marketing Agency in Pune Built for Product, B2B & Consumer Brands",
     quickAnswer:
-      "Bizleap (BizLeap India Pvt. Ltd.) partners with Pune startups, B2B companies, and consumer brands as an integrated marketing and technology studio. Headquartered at 2 Wardha Road, Sawarkar Nagar, Nagpur 440015, our 35+ team serves Pune remotely with planned on-site visits for shoots and strategy—backed by 350+ brands and a 4.9 Google rating across 300+ reviews.",
+      "Bizleap (Bizleap INC) partners with Pune startups, B2B companies, and consumer brands as an integrated marketing and technology studio. Headquartered at 2 Wardha Road, Sawarkar Nagar, Nagpur 440015, our 35+ team serves Pune remotely with planned on-site visits for shoots and strategy—backed by 350+ brands and a 4.9 Google rating across 300+ reviews.",
     specialistCallout: {
       prefix: "Meta Ads campaigns at Bizleap are led by ",
       name: "Praveer Tarudkar",
@@ -1869,13 +1869,13 @@ export const SEO_LANDING_PAGES = [
       { label: "Team & Rating", value: "35+ in-house specialists · 4.9 Google rating (300+ reviews)" },
       { label: "Brands & Footprint", value: "350+ brands across Maharashtra, Gujarat, Delhi, Karnataka & West Bengal" },
       { label: "Service Model for Pune", value: "Remote-first execution from Nagpur HQ with planned in-person Pune visits for shoots & strategy" },
-      { label: "Headquarters", value: "2 Wardha Road, Sawarkar Nagar, Nagpur 440015 (BizLeap India Pvt. Ltd.)" },
+      { label: "Headquarters", value: "2 Wardha Road, Sawarkar Nagar, Nagpur 440015 (Bizleap INC)" },
       { label: "Core Capabilities", value: "Technical SEO, Social Media & Reels, Meta & Google Ads, UI/UX Web Design, Brand Identity, AI Workflows" },
       { label: "Notable Clients", value: "Britannia, Honda, Tunwal E-Motors, ECE India, TONI&GUY" },
     ],
     intro: [
       "Pune's economy runs on informed decision-making. Whether a buyer is shortlisting enterprise SaaS from Hinjewadi or Kharadi, comparing industrial suppliers in Pimpri-Chinchwad and Chakan, evaluating educational institutions across Kothrud, or discovering boutique retail and hospitality in Koregaon Park, Baner, and Viman Nagar, purchasing decisions rarely happen on impulse alone. Evaluating options for the best digital marketing company in Pune means looking for a partner that understands both persuasion and technical execution.",
-      "BizLeap India Pvt. Ltd. works with Pune businesses as a unified marketing and technology team rather than a traditional creative-only shop. We operate transparently from our headquarters at 2 Wardha Road, Sawarkar Nagar, Nagpur 440015—never claiming an artificial Pune storefront—and collaborate with Pune founders through structured weekly remote sprints alongside scheduled in-person visits whenever brand shoots, factory walkthroughs, or leadership workshops call for face-to-face production.",
+      "Bizleap INC works with Pune businesses as a unified marketing and technology team rather than a traditional creative-only shop. We operate transparently from our headquarters at 2 Wardha Road, Sawarkar Nagar, Nagpur 440015—never claiming an artificial Pune storefront—and collaborate with Pune founders through structured weekly remote sprints alongside scheduled in-person visits whenever brand shoots, factory walkthroughs, or leadership workshops call for face-to-face production.",
     ],
     sections: [
       {
@@ -2006,7 +2006,7 @@ export const SEO_LANDING_PAGES = [
     faqs: [
       {
         q: "Does Bizleap have an office address in Pune?",
-        a: "No—we are upfront that BizLeap India Pvt. Ltd. is headquartered at 2 Wardha Road, Sawarkar Nagar, Nagpur 440015. We work with Pune clients through structured remote collaboration alongside in-person Pune visits for brand shoots, workshops, and strategy reviews when needed.",
+        a: "No—we are upfront that Bizleap INC is headquartered at 2 Wardha Road, Sawarkar Nagar, Nagpur 440015. We work with Pune clients through structured remote collaboration alongside in-person Pune visits for brand shoots, workshops, and strategy reviews when needed.",
       },
       {
         q: "Why choose Bizleap over a purely Pune-based digital marketing agency?",
@@ -2057,7 +2057,7 @@ export const SEO_LANDING_PAGES = [
       { label: "Team & Rating", value: "35+ in-house specialists · 4.9 Google rating (300+ reviews)" },
       { label: "Brands & Footprint", value: "350+ brands served across Maharashtra, Gujarat, Delhi, Karnataka & West Bengal" },
       { label: "Engagement Model", value: "Remote execution from Nagpur HQ + planned in-person Mumbai visits for shoots & strategy" },
-      { label: "Headquarters", value: "2 Wardha Road, Sawarkar Nagar, Nagpur 440015 (BizLeap India Pvt. Ltd.)" },
+      { label: "Headquarters", value: "2 Wardha Road, Sawarkar Nagar, Nagpur 440015 (Bizleap INC)" },
       { label: "Meta Ads Leadership", value: "Praveer Tarudkar — Meta Ads Specialist & Web Developer" },
       { label: "Notable Clients", value: "Britannia, Honda, Tunwal E-Motors, ECE India, TONI&GUY" },
     ],
@@ -2194,7 +2194,7 @@ export const SEO_LANDING_PAGES = [
     faqs: [
       {
         q: "Where is Bizleap located—do you operate an office in Mumbai?",
-        a: "BizLeap India Pvt. Ltd. is headquartered at 2 Wardha Road, Sawarkar Nagar, Nagpur 440015. We work with Mumbai startups and brands remotely day to day and visit Mumbai in person for planned brand shoots, production days, and strategy workshops when needed.",
+        a: "Bizleap INC is headquartered at 2 Wardha Road, Sawarkar Nagar, Nagpur 440015. We work with Mumbai startups and brands remotely day to day and visit Mumbai in person for planned brand shoots, production days, and strategy workshops when needed.",
       },
       {
         q: "How can a Nagpur-headquartered agency support fast-moving Mumbai startups?",
@@ -2241,13 +2241,13 @@ export const SEO_LANDING_PAGES = [
       { label: "Team & Rating", value: "35+ in-house specialists · 4.9 Google rating (300+ reviews)" },
       { label: "Brands & Footprint", value: "350+ brands across Maharashtra, Gujarat, Delhi, Karnataka & West Bengal" },
       { label: "Regional Coverage", value: "Pune, Mumbai, Nagpur, Nashik, Chhatrapati Sambhajinagar, Kolhapur & pan-India" },
-      { label: "Headquarters", value: "2 Wardha Road, Sawarkar Nagar, Nagpur 440015 (BizLeap India Pvt. Ltd.)" },
+      { label: "Headquarters", value: "2 Wardha Road, Sawarkar Nagar, Nagpur 440015 (Bizleap INC)" },
       { label: "Phased Capabilities", value: "Brand Identity, High-Converting Websites, Technical SEO, Social Reels, Meta & Google Ads, AI Workflows" },
       { label: "Notable Clients", value: "Britannia, Honda, Tunwal E-Motors, ECE India, TONI&GUY" },
     ],
     intro: [
       "Startups and growing SMEs across Maharashtra rarely struggle because of weak ambition—they struggle because traditional marketing options force an unhealthy compromise. Large metro agencies push steep retainers built around long brand decks before a single landing page ships, while cheap piecemeal freelancers leave founders stitching together broken websites, unverified tracking pixels, and generic social posts.",
-      "BizLeap India Pvt. Ltd. was built from the ground up to serve startups, regional market leaders, and ambitious SMEs as a unified marketing and technology partner. Headquartered at 2 Wardha Road, Sawarkar Nagar, Nagpur 440015, our 35+ member team works remotely across Maharashtra—supporting teams in Pune, Mumbai, Nagpur, Nashik, Chhatrapati Sambhajinagar, and Kolhapur, as well as Gujarat, Delhi, Karnataka, and West Bengal—and travels on site for planned shoots and strategy sessions when needed.",
+      "Bizleap INC was built from the ground up to serve startups, regional market leaders, and ambitious SMEs as a unified marketing and technology partner. Headquartered at 2 Wardha Road, Sawarkar Nagar, Nagpur 440015, our 35+ member team works remotely across Maharashtra—supporting teams in Pune, Mumbai, Nagpur, Nashik, Chhatrapati Sambhajinagar, and Kolhapur, as well as Gujarat, Delhi, Karnataka, and West Bengal—and travels on site for planned shoots and strategy sessions when needed.",
     ],
     sections: [
       {
@@ -2382,7 +2382,7 @@ export const SEO_LANDING_PAGES = [
       },
       {
         q: "Where is Bizleap headquartered, and do you visit client locations in Pune or Mumbai?",
-        a: "BizLeap India Pvt. Ltd. is headquartered in Nagpur (2 Wardha Road, Sawarkar Nagar, Nagpur 440015). Most day-to-day sprints happen remotely across Maharashtra and pan-India, with planned in-person visits to Pune and Mumbai for shoots and strategy sessions whenever needed.",
+        a: "Bizleap INC is headquartered in Nagpur (2 Wardha Road, Sawarkar Nagar, Nagpur 440015). Most day-to-day sprints happen remotely across Maharashtra and pan-India, with planned in-person visits to Pune and Mumbai for shoots and strategy sessions whenever needed.",
       },
       {
         q: "Can startups hire Bizleap for a single focused need before signing an ongoing retainer?",
@@ -2401,7 +2401,7 @@ export const SEO_LANDING_PAGES = [
     lang: "mr",
     metaTitle: "नागपूरमधील सर्वोत्तम डिजिटल मार्केटिंग एजन्सी | Bizleap",
     metaDescription:
-      "नागपूरमधील बिझलीप (BizLeap India Pvt. Ltd.) कडून SEO, सोशल मीडिया, वेबसाइट डिझाइन, ब्रँडिंग आणि मेटा अ‍ॅड्स सेवा. ३५+ टीम, ३५०+ ब्रँड्स आणि ४.९ Google रेटिंग.",
+      "नागपूरमधील बिझलीप (Bizleap INC) कडून SEO, सोशल मीडिया, वेबसाइट डिझाइन, ब्रँडिंग आणि मेटा अ‍ॅड्स सेवा. ३५+ टीम, ३५०+ ब्रँड्स आणि ४.९ Google रेटिंग.",
     keywords: [
       "digital marketing agency nagpur marathi",
       "nagpur digital marketing company in marathi",
@@ -2420,7 +2420,7 @@ export const SEO_LANDING_PAGES = [
     eyebrow: "नागपूर मुख्यालय · वर्धा रोड",
     h1: "नागपूरमधील सर्वोत्तम डिजिटल मार्केटिंग आणि टेक्नॉलॉजी एजन्सी — Bizleap",
     quickAnswer:
-      "बिझलीप (BizLeap India Pvt. Ltd.) ही नागपूरमधील 2 Wardha Road, Sawarkar Nagar, Nagpur 440015 येथे स्थित पूर्ण-सेवा डिजिटल मार्केटिंग व टेक्नॉलॉजी एजन्सी आहे. ३५+ जणांची टीम, ३५०+ ब्रँड्सचा अनुभव (Britannia, Honda, Tunwal E-Motors, ECE India, TONI&GUY) आणि ४.९ Google रेटिंगसह आम्ही SEO, वेबसाइट, सोशल मीडिया व जाहिरात सेवा देतो.",
+      "बिझलीप (Bizleap INC) ही नागपूरमधील 2 Wardha Road, Sawarkar Nagar, Nagpur 440015 येथे स्थित पूर्ण-सेवा डिजिटल मार्केटिंग व टेक्नॉलॉजी एजन्सी आहे. ३५+ जणांची टीम, ३५०+ ब्रँड्सचा अनुभव (Britannia, Honda, Tunwal E-Motors, ECE India, TONI&GUY) आणि ४.९ Google रेटिंगसह आम्ही SEO, वेबसाइट, सोशल मीडिया व जाहिरात सेवा देतो.",
     specialistCallout: {
       prefix: "बिझलीपमधील मेटा अ‍ॅड्स (Meta Ads) मोहिमांचे नेतृत्व ",
       name: "प्रवीर तरुडकर (Praveer Tarudkar)",
@@ -2437,7 +2437,7 @@ export const SEO_LANDING_PAGES = [
     ],
     intro: [
       "नागपूर हे मध्य भारतातील व्यापार, आरोग्य सेवा, शिक्षण, रिअल इस्टेट, ऑटोमोबाईल आणि आयटी उद्योगांचे मोठे केंद्र बनले आहे. धरमपेठ, सीताबर्डी, सदर, वर्धा रोड, हिंगणा MIDC आणि मिहान (MIHAN) परिसरात स्पर्धा वेगाने वाढत असताना व्यवसायांना केवळ सणासुदीच्या पोस्ट्सपेक्षा अधिक ठोस डिजिटल रणनीतीची गरज भासते. वेबसाइटची गुणवत्ता, स्थानिक गुगल शोध (Local SEO), सोशल मीडियावरील प्रभावी कंटेंट आणि अचूक पेड जाहिराती या चारही गोष्टी एकत्र काम करतात तेव्हाच व्यवसायाकडे सातत्यपूर्ण ग्राहक चौकशी (Enquiries) येतात.",
-      "BizLeap India Pvt. Ltd. (बिझलीप) चे मुख्यालय 2 Wardha Road, Sawarkar Nagar, Nagpur 440015 येथे आहे. आमची ३५+ जणांची इन-हाऊस टीम महाराष्ट्र, गुजरात, दिल्ली, कर्नाटक आणि पश्चिम बंगालमधील ३५०+ ब्रँड्ससोबत काम करत असून Britannia, Honda, Tunwal E-Motors, ECE India आणि TONI&GUY यांसारख्या नामांकित ब्रँड्सचा अनुभव नागपूरमधील स्थानिक व प्रादेशिक व्यवसायांच्या वाढीसाठी वापरते.",
+      "Bizleap INC (बिझलीप) चे मुख्यालय 2 Wardha Road, Sawarkar Nagar, Nagpur 440015 येथे आहे. आमची ३५+ जणांची इन-हाऊस टीम महाराष्ट्र, गुजरात, दिल्ली, कर्नाटक आणि पश्चिम बंगालमधील ३५०+ ब्रँड्ससोबत काम करत असून Britannia, Honda, Tunwal E-Motors, ECE India आणि TONI&GUY यांसारख्या नामांकित ब्रँड्सचा अनुभव नागपूरमधील स्थानिक व प्रादेशिक व्यवसायांच्या वाढीसाठी वापरते.",
     ],
     sections: [
       {
@@ -2529,7 +2529,7 @@ export const SEO_LANDING_PAGES = [
     faqs: [
       {
         q: "नागपूरमध्ये Bizleap ची ऑफिस कोठे आहे?",
-        a: "बिझलीप (BizLeap India Pvt. Ltd.) चे मुख्यालय 2 Wardha Road, Sawarkar Nagar, Nagpur 440015 येथे आहे. येथे आमची ३५+ जणांची टीम एकत्र कार्यरत आहे.",
+        a: "बिझलीप (Bizleap INC) चे मुख्यालय 2 Wardha Road, Sawarkar Nagar, Nagpur 440015 येथे आहे. येथे आमची ३५+ जणांची टीम एकत्र कार्यरत आहे.",
       },
       {
         q: "Bizleap कोणकोणत्या क्षेत्रातील व्यवसायांसोबत काम करते?",

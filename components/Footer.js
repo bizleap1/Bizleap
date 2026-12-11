@@ -168,7 +168,7 @@ const Footer = () => {
         {/* Bottom bar */}
         <div className="mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
           <p className="text-xs text-gray-600 tracking-wide text-center md:text-left">
-            © {new Date().getFullYear()} BizLeap India Pvt. Ltd. All rights reserved.
+            © {new Date().getFullYear()} Bizleap INC. All rights reserved.
           </p>
           <div className="flex gap-6 text-xs text-gray-600 uppercase tracking-widest">
             <Link href="#" className="hover:text-gray-300 transition-colors">Privacy</Link>

@@ -11,7 +11,7 @@ const GlobalSchema = () => {
                 "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
                 "@id": `${siteUrl}/#organization`,
                 "name": brandName,
-                "legalName": "BizLeap India Pvt. Ltd.",
+                "legalName": "Bizleap INC",
                 "alternateName": "Bizleap",
                 "url": siteUrl,
                 "image": `${siteUrl}/og-image.png`,
@@ -21,7 +21,7 @@ const GlobalSchema = () => {
                     "width": "140",
                     "height": "50"
                 },
-                "description": "BizLeap India Pvt. Ltd. (Bizleap) is a full-service digital marketing and technology agency headquartered in Nagpur with a 35+ member team serving 350+ brands across Maharashtra, Gujarat, Delhi, Karnataka, and West Bengal.",
+                "description": "Bizleap INC (Bizleap) is a full-service digital marketing and technology agency headquartered in Nagpur with a 35+ member team serving 350+ brands across Maharashtra, Gujarat, Delhi, Karnataka, and West Bengal.",
                 "address": {
                     "@type": "PostalAddress",
                     "streetAddress": "2 Wardha Road, Sawarkar Nagar",

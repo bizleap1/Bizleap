@@ -525,7 +525,7 @@ export default function SeoAuditReport({ report, onReset, fontClassName = "" }) 
         {/* Document Footer */}
         <footer className="px-6 py-5 sm:px-10 bg-neutral-100 border-t border-neutral-200 text-center">
           <p className="text-xs text-neutral-600">
-            BizLeap India Pvt. Ltd. | bizleap.in | Report generated automatically using Google Lighthouse data.
+            Bizleap INC | bizleap.in | Report generated automatically using Google Lighthouse data.
           </p>
         </footer>
       </div>

@@ -31,20 +31,20 @@ export default function TestimonialsPage({ testimonials }) {
         <meta
           name="description"
           key="description"
-          content="Verified Google review feedback and client experiences from businesses working with BizLeap India Pvt. Ltd. across Nagpur, Maharashtra, and India."
+          content="Verified Google review feedback and client experiences from businesses working with Bizleap INC across Nagpur, Maharashtra, and India."
         />
         <link rel="canonical" href={canonicalUrl} />
         <meta property="og:title" content="Client Testimonials &amp; Google Reviews | Bizleap" key="og:title" />
         <meta
           property="og:description"
-          content="Verified Google review feedback and client experiences from businesses working with BizLeap India Pvt. Ltd. across Nagpur, Maharashtra, and India."
+          content="Verified Google review feedback and client experiences from businesses working with Bizleap INC across Nagpur, Maharashtra, and India."
           key="og:description"
         />
         <meta property="og:url" content={canonicalUrl} key="og:url" />
         <meta name="twitter:title" content="Client Testimonials &amp; Google Reviews | Bizleap" key="twitter:title" />
         <meta
           name="twitter:description"
-          content="Verified Google review feedback and client experiences from businesses working with BizLeap India Pvt. Ltd. across Nagpur, Maharashtra, and India."
+          content="Verified Google review feedback and client experiences from businesses working with Bizleap INC across Nagpur, Maharashtra, and India."
           key="twitter:description"
         />
         <script
@@ -78,7 +78,7 @@ export default function TestimonialsPage({ testimonials }) {
           </h1>
 
           <p className="text-gray-300 text-base sm:text-lg leading-relaxed max-w-3xl mb-12">
-            Trusted across 350+ brand partnerships in Maharashtra, Gujarat, Delhi, Karnataka, and West Bengal, BizLeap India Pvt. Ltd. holds a 4.9 Google rating across 300+ reviews.
+            Trusted across 350+ brand partnerships in Maharashtra, Gujarat, Delhi, Karnataka, and West Bengal, Bizleap INC holds a 4.9 Google rating across 300+ reviews.
           </p>
 
           {testimonials.length > 0 ? (
