@@ -91,9 +91,7 @@ export default function App({ Component, pageProps }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content="Driven by Design. Backed by Results. Bizleap creates thoughtful design and digital experiences that help businesses grow." key="description" />
 
-        {/* Regional & Geographic Targeting (India / Nagpur, Maharashtra) */}
-        <link rel="alternate" href="https://www.bizleap.in/" hrefLang="en-IN" />
-        <link rel="alternate" href="https://www.bizleap.in/" hrefLang="x-default" />
+        {/* Geographic Targeting (Nagpur, Maharashtra) */}
         <meta name="geo.region" content="IN-MH" />
         <meta name="geo.placename" content="Nagpur, Maharashtra" />
         {/* TODO: confirm exact Google Maps pin coordinates for 2 Wardha Road, Sawarkar Nagar, Nagpur 440015 */}

@@ -125,6 +125,11 @@ export default function StaffingServicesPage() {
         <meta name="description" content="End-to-end staffing solutions to help you build your dream team." key="description" />
         <meta name="keywords" content="staffing, recruitment, talent acquisition, headhunting" />
         <link rel="canonical" href="https://www.bizleap.in/staffing" />
+        <meta property="og:title" content="Staffing Services | Bizleap" key="og:title" />
+        <meta property="og:description" content="End-to-end staffing solutions to help you build your dream team." key="og:description" />
+        <meta property="og:url" content="https://www.bizleap.in/staffing" key="og:url" />
+        <meta name="twitter:title" content="Staffing Services | Bizleap" key="twitter:title" />
+        <meta name="twitter:description" content="End-to-end staffing solutions to help you build your dream team." key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

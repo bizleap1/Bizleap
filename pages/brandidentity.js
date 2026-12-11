@@ -356,10 +356,15 @@ export default function BrandIdentityService() {
   return (
     <>
       <Head>
-        <title key="title">Brand Identity Design | Bizleap</title>
+        <title key="title">Branding &amp; Logo Design Services | Bizleap</title>
         <meta name="description" content="Bizleap crafts memorable brand identities that connect emotionally with your audience. From logos to complete brand systems, we build foundations for lasting success." key="description" />
         <meta name="keywords" content="brand identity, logo design Nagpur, corporate branding, brand systems" />
         <link rel="canonical" href="https://www.bizleap.in/brandidentity" />
+        <meta property="og:title" content="Branding &amp; Logo Design Services | Bizleap" key="og:title" />
+        <meta property="og:description" content="Bizleap crafts memorable brand identities that connect emotionally with your audience. From logos to complete brand systems, we build foundations for lasting success." key="og:description" />
+        <meta property="og:url" content="https://www.bizleap.in/brandidentity" key="og:url" />
+        <meta name="twitter:title" content="Branding &amp; Logo Design Services | Bizleap" key="twitter:title" />
+        <meta name="twitter:description" content="Bizleap crafts memorable brand identities that connect emotionally with your audience. From logos to complete brand systems, we build foundations for lasting success." key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

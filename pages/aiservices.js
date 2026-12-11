@@ -153,10 +153,15 @@ export default function AIServicesPage() {
   return (
     <>
       <Head>
-        <title key="title">AI Innovation & Services | Bizleap</title>
+        <title key="title">AI Automation &amp; Chatbot Services for Business | Bizleap</title>
         <meta name="description" content="Unlock the potential of Artificial Intelligence with Bizleap. We provide Generative AI, Automation, and Custom AI solutions for modern businesses." key="description" />
         <meta name="keywords" content="artificial intelligence, generative ai, custom llm, ai automation, bizleap ai" />
         <link rel="canonical" href="https://www.bizleap.in/aiservices" />
+        <meta property="og:title" content="AI Automation &amp; Chatbot Services for Business | Bizleap" key="og:title" />
+        <meta property="og:description" content="Unlock the potential of Artificial Intelligence with Bizleap. We provide Generative AI, Automation, and Custom AI solutions for modern businesses." key="og:description" />
+        <meta property="og:url" content="https://www.bizleap.in/aiservices" key="og:url" />
+        <meta name="twitter:title" content="AI Automation &amp; Chatbot Services for Business | Bizleap" key="twitter:title" />
+        <meta name="twitter:description" content="Unlock the potential of Artificial Intelligence with Bizleap. We provide Generative AI, Automation, and Custom AI solutions for modern businesses." key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

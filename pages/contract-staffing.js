@@ -123,6 +123,11 @@ export default function ContractStaffingPage() {
         <meta name="description" content="Flexible, short-term talent for your project-based needs." key="description" />
         <meta name="keywords" content="contract staffing, temporary staffing, short-term talent" />
         <link rel="canonical" href="https://www.bizleap.in/contract-staffing" />
+        <meta property="og:title" content="Contract Staffing | Bizleap" key="og:title" />
+        <meta property="og:description" content="Flexible, short-term talent for your project-based needs." key="og:description" />
+        <meta property="og:url" content="https://www.bizleap.in/contract-staffing" key="og:url" />
+        <meta name="twitter:title" content="Contract Staffing | Bizleap" key="twitter:title" />
+        <meta name="twitter:description" content="Flexible, short-term talent for your project-based needs." key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -358,15 +358,17 @@ export default function SEOAuditsService() {
   return (
     <>
       <Head>
-        <title key="title">SEO & Website Audit Services | Bizleap</title>
+        <title key="title">SEO Services &amp; Website Audits | Bizleap</title>
         <meta name="keywords" content="seo Nagpur, technical seo audit, core web vitals speed audit" />
         <meta name="description" key="description" content="Improve your search visibility with Bizleap's SEO and website audits covering technical SEO, content, keywords, and backlinks." />
         <link rel="canonical" href="https://www.bizleap.in/seowebsite" />
         
-        {/* Open Graph */}
-        <meta property="og:title" content="SEO & Website Audit Services | Bizleap" key="og:title" />
+        {/* Open Graph & Twitter */}
+        <meta property="og:title" content="SEO Services &amp; Website Audits | Bizleap" key="og:title" />
         <meta property="og:description" content="Improve your search visibility with Bizleap's SEO and website audits covering technical SEO, content, keywords, and backlinks." key="og:description" />
         <meta property="og:url" content="https://www.bizleap.in/seowebsite" key="og:url" />
+        <meta name="twitter:title" content="SEO Services &amp; Website Audits | Bizleap" key="twitter:title" />
+        <meta name="twitter:description" content="Improve your search visibility with Bizleap's SEO and website audits covering technical SEO, content, keywords, and backlinks." key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

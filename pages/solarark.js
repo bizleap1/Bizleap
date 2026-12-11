@@ -6,10 +6,15 @@ export default function SolarArk() {
   return (
     <>
       <Head>
-        <title key="title">Solar Ark Project | Bizleap</title>
+        <title key="title">Solar Ark – Solar Brand Marketing Case Study | Bizleap</title>
         <meta name="description" content="Discover Solar Ark, a forward-thinking renewable energy project blending advanced technology with clean-energy principles for a sustainable future." key="description" />
         <meta name="keywords" content="solar ark project, clean energy website, renewable energy branding" />
         <link rel="canonical" href="https://www.bizleap.in/solarark" />
+        <meta property="og:title" content="Solar Ark – Solar Brand Marketing Case Study | Bizleap" key="og:title" />
+        <meta property="og:description" content="Discover Solar Ark, a forward-thinking renewable energy project blending advanced technology with clean-energy principles for a sustainable future." key="og:description" />
+        <meta property="og:url" content="https://www.bizleap.in/solarark" key="og:url" />
+        <meta name="twitter:title" content="Solar Ark – Solar Brand Marketing Case Study | Bizleap" key="twitter:title" />
+        <meta name="twitter:description" content="Discover Solar Ark, a forward-thinking renewable energy project blending advanced technology with clean-energy principles for a sustainable future." key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

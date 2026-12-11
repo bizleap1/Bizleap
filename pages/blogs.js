@@ -23,15 +23,17 @@ export default function BlogsPage() {
   return (
     <>
       <Head>
-        <title key="title">Bizleap Blog – Digital Marketing, AI & Technology Insights</title>
+        <title key="title">Digital Marketing, SEO &amp; AI Insights | Bizleap Blog</title>
         <meta name="keywords" content="bizleap blog, digital marketing insights, web design tips, technical seo blog" />
         <meta name="description" key="description" content="Explore Bizleap's latest insights on digital marketing, web design, technology audits, SEO, and generative AI innovations." />
         <link rel="canonical" href="https://www.bizleap.in/blogs" />
 
-        {/* Open Graph */}
-        <meta property="og:title" content="Bizleap Blog – Digital Marketing, AI & Technology Insights" key="og:title" />
+        {/* Open Graph & Twitter */}
+        <meta property="og:title" content="Digital Marketing, SEO &amp; AI Insights | Bizleap Blog" key="og:title" />
         <meta property="og:description" content="Explore Bizleap's latest insights on digital marketing, web design, technology audits, SEO, and generative AI innovations." key="og:description" />
         <meta property="og:url" content="https://www.bizleap.in/blogs" key="og:url" />
+        <meta name="twitter:title" content="Digital Marketing, SEO &amp; AI Insights | Bizleap Blog" key="twitter:title" />
+        <meta name="twitter:description" content="Explore Bizleap's latest insights on digital marketing, web design, technology audits, SEO, and generative AI innovations." key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

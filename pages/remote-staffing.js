@@ -123,6 +123,11 @@ export default function RemoteStaffingPage() {
         <meta name="description" content="Access a global pool of remote experts for your business." key="description" />
         <meta name="keywords" content="remote staffing, virtual teams, global talent, offshore" />
         <link rel="canonical" href="https://www.bizleap.in/remote-staffing" />
+        <meta property="og:title" content="Remote Staffing | Bizleap" key="og:title" />
+        <meta property="og:description" content="Access a global pool of remote experts for your business." key="og:description" />
+        <meta property="og:url" content="https://www.bizleap.in/remote-staffing" key="og:url" />
+        <meta name="twitter:title" content="Remote Staffing | Bizleap" key="twitter:title" />
+        <meta name="twitter:description" content="Access a global pool of remote experts for your business." key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

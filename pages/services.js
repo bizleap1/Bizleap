@@ -55,7 +55,7 @@ export default function ServicesPage() {
   return (
     <>
       <Head>
-        <title key="title">Our Services | Bizleap</title>
+        <title key="title">Digital Marketing &amp; Technology Services | Bizleap</title>
         <meta
           name="description"
           content="Bizleap offers digital marketing, web development, branding, SEO, and creative services designed to help businesses grow and succeed online."
@@ -63,6 +63,19 @@ export default function ServicesPage() {
         />
         <meta name="keywords" content="bizleap services, seo web design branding Nagpur" />
         <link rel="canonical" href="https://www.bizleap.in/services" />
+        <meta property="og:title" content="Digital Marketing &amp; Technology Services | Bizleap" key="og:title" />
+        <meta
+          property="og:description"
+          content="Bizleap offers digital marketing, web development, branding, SEO, and creative services designed to help businesses grow and succeed online."
+          key="og:description"
+        />
+        <meta property="og:url" content="https://www.bizleap.in/services" key="og:url" />
+        <meta name="twitter:title" content="Digital Marketing &amp; Technology Services | Bizleap" key="twitter:title" />
+        <meta
+          name="twitter:description"
+          content="Bizleap offers digital marketing, web development, branding, SEO, and creative services designed to help businesses grow and succeed online."
+          key="twitter:description"
+        />
       </Head>
 
       <main className={`bg-[#050505] min-h-screen text-white ${inter.className} selection:bg-yellow-500/30 selection:text-white pb-[100px]`}>

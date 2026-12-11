@@ -981,7 +981,7 @@ export default function CreatorsSection() {
 
   return (<>
     <Head>
-      <title key="title">Bizleap Creators – Designers, Developers & Digital Experts</title>
+      <title key="title">Creator &amp; Influencer Network | Bizleap</title>
       <meta name="keywords" content="creators network Nagpur, brand placements, influencer marketing Nagpur" />
       <meta
         name="description"
@@ -990,10 +990,12 @@ export default function CreatorsSection() {
       />
       <link rel="canonical" href="https://www.bizleap.in/creators" />
       
-      {/* Open Graph */}
-      <meta property="og:title" content="Bizleap Creators – Designers, Developers & Digital Experts" key="og:title" />
+      {/* Open Graph & Twitter */}
+      <meta property="og:title" content="Creator &amp; Influencer Network | Bizleap" key="og:title" />
       <meta property="og:description" content="Discover Bizleap's creators network of designers, developers, and digital experts building impactful digital and brand solutions." key="og:description" />
       <meta property="og:url" content="https://www.bizleap.in/creators" key="og:url" />
+      <meta name="twitter:title" content="Creator &amp; Influencer Network | Bizleap" key="twitter:title" />
+      <meta name="twitter:description" content="Discover Bizleap's creators network of designers, developers, and digital experts building impactful digital and brand solutions." key="twitter:description" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

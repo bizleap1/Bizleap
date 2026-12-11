@@ -66,7 +66,7 @@ export default function AuthorProfile({ author, authorBlogs }) {
   return (
     <>
       <Head>
-        <title key="title">{author.name} — {author.role} | Bizleap</title>
+        <title key="title">{`${author.name} — ${author.role} | Bizleap`}</title>
         <meta
           name="description"
           key="description"

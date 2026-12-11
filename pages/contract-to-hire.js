@@ -123,6 +123,11 @@ export default function ContractToHirePage() {
         <meta name="description" content="Evaluate talent on the job before making a permanent commitment." key="description" />
         <meta name="keywords" content="contract to hire, temp-to-perm, evaluation hiring" />
         <link rel="canonical" href="https://www.bizleap.in/contract-to-hire" />
+        <meta property="og:title" content="Contract To Hire | Bizleap" key="og:title" />
+        <meta property="og:description" content="Evaluate talent on the job before making a permanent commitment." key="og:description" />
+        <meta property="og:url" content="https://www.bizleap.in/contract-to-hire" key="og:url" />
+        <meta name="twitter:title" content="Contract To Hire | Bizleap" key="twitter:title" />
+        <meta name="twitter:description" content="Evaluate talent on the job before making a permanent commitment." key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

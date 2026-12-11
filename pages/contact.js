@@ -72,9 +72,14 @@ export default function ContactPage() {
   return (
     <>
       <Head>
-        <title key="title">Contact | Bizleap</title>
+        <title key="title">Contact Bizleap – Digital Marketing Agency, Nagpur</title>
         <meta name="description" content="Get in touch with Bizleap to discuss digital marketing, web development, branding, or creative solutions tailored to your business goals." key="description" />
         <link rel="canonical" href="https://www.bizleap.in/contact" />
+        <meta property="og:title" content="Contact Bizleap – Digital Marketing Agency, Nagpur" key="og:title" />
+        <meta property="og:description" content="Get in touch with Bizleap to discuss digital marketing, web development, branding, or creative solutions tailored to your business goals." key="og:description" />
+        <meta property="og:url" content="https://www.bizleap.in/contact" key="og:url" />
+        <meta name="twitter:title" content="Contact Bizleap – Digital Marketing Agency, Nagpur" key="twitter:title" />
+        <meta name="twitter:description" content="Get in touch with Bizleap to discuss digital marketing, web development, branding, or creative solutions tailored to your business goals." key="twitter:description" />
       </Head>
 
       <main className={`min-h-screen bg-black text-white pt-32 pb-24 selection:bg-yellow-500/30 selection:text-white ${inter.className}`}>

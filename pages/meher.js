@@ -6,10 +6,15 @@ export default function Meher() {
   return (
     <>
       <Head>
-        <title key="title">Meher Infra Solutions Project | Bizleap</title>
+        <title key="title">Meher Infra Solutions – Real Estate Case Study | Bizleap</title>
         <meta name="description" content="Meher Infra Solutions focuses on sustainable infrastructure development with futuristic and efficient design approaches. Explore our branding and design work." key="description" />
         <meta name="keywords" content="meher infra solutions, infrastructure design, industrial branding" />
         <link rel="canonical" href="https://www.bizleap.in/meher" />
+        <meta property="og:title" content="Meher Infra Solutions – Real Estate Case Study | Bizleap" key="og:title" />
+        <meta property="og:description" content="Meher Infra Solutions focuses on sustainable infrastructure development with futuristic and efficient design approaches. Explore our branding and design work." key="og:description" />
+        <meta property="og:url" content="https://www.bizleap.in/meher" key="og:url" />
+        <meta name="twitter:title" content="Meher Infra Solutions – Real Estate Case Study | Bizleap" key="twitter:title" />
+        <meta name="twitter:description" content="Meher Infra Solutions focuses on sustainable infrastructure development with futuristic and efficient design approaches. Explore our branding and design work." key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

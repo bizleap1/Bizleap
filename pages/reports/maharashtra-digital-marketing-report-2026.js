@@ -29,10 +29,15 @@ export default function MaharashtraReport2026({ report, reportReady }) {
   return (
     <>
       <Head>
-        <title key="title">{report.title} | Bizleap</title>
+        <title key="title">{`${report.title} | Bizleap`}</title>
         <meta name="description" key="description" content={report.subtitle} />
         <link rel="canonical" href={canonicalUrl} />
         {!reportReady && <meta name="robots" content="noindex, nofollow" />}
+        <meta property="og:title" content={`${report.title} | Bizleap`} key="og:title" />
+        <meta property="og:description" content={report.subtitle} key="og:description" />
+        <meta property="og:url" content={canonicalUrl} key="og:url" />
+        <meta name="twitter:title" content={`${report.title} | Bizleap`} key="twitter:title" />
+        <meta name="twitter:description" content={report.subtitle} key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(reportSchema) }}

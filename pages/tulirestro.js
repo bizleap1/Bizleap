@@ -6,10 +6,15 @@ export default function TuliRestro() {
   return (
     <>
       <Head>
-        <title key="title">Tuli Restro Project | Bizleap</title>
+        <title key="title">Tuli Restro – Restaurant Marketing Case Study | Bizleap</title>
         <meta name="description" content="Tuli Restro combines fine dining and a vibrant ambiance to redefine culinary luxury. Explore our branding and design work for this fine dining experience." key="description" />
         <meta name="keywords" content="tuli restro, Nagpur fine dining restro design, restro branding" />
         <link rel="canonical" href="https://www.bizleap.in/tulirestro" />
+        <meta property="og:title" content="Tuli Restro – Restaurant Marketing Case Study | Bizleap" key="og:title" />
+        <meta property="og:description" content="Tuli Restro combines fine dining and a vibrant ambiance to redefine culinary luxury. Explore our branding and design work for this fine dining experience." key="og:description" />
+        <meta property="og:url" content="https://www.bizleap.in/tulirestro" key="og:url" />
+        <meta name="twitter:title" content="Tuli Restro – Restaurant Marketing Case Study | Bizleap" key="twitter:title" />
+        <meta name="twitter:description" content="Tuli Restro combines fine dining and a vibrant ambiance to redefine culinary luxury. Explore our branding and design work for this fine dining experience." key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -35,6 +35,11 @@ export default function InfluencerPage() {
         <meta name="description" content="Discover and connect with top social media influencers from Nagpur and beyond across fitness, beauty, business, and food categories." key="description" />
         <meta name="keywords" content="influencer registry, Nagpur influencers, fitness beauty influencer Nagpur" />
         <link rel="canonical" href="https://www.bizleap.in/influencer" />
+        <meta property="og:title" content="Influencer Registry | Bizleap" key="og:title" />
+        <meta property="og:description" content="Discover and connect with top social media influencers from Nagpur and beyond across fitness, beauty, business, and food categories." key="og:description" />
+        <meta property="og:url" content="https://www.bizleap.in/influencer" key="og:url" />
+        <meta name="twitter:title" content="Influencer Registry | Bizleap" key="twitter:title" />
+        <meta name="twitter:description" content="Discover and connect with top social media influencers from Nagpur and beyond across fitness, beauty, business, and food categories." key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

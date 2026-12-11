@@ -303,10 +303,15 @@ export default function WebDesignService() {
   return (
     <>
       <Head>
-        <title key="title">UI/UX &amp; Web Design | Bizleap</title>
+        <title key="title">Website Design &amp; Development Services | Bizleap</title>
         <meta name="description" content="Bizleap crafts intuitive, visually stunning websites and applications. Our user-centered UI/UX design approach ensures every decision drives engagement." key="description" />
         <meta name="keywords" content="web design Nagpur, ui ux design agency, custom website development" />
         <link rel="canonical" href="https://www.bizleap.in/webdesign" />
+        <meta property="og:title" content="Website Design &amp; Development Services | Bizleap" key="og:title" />
+        <meta property="og:description" content="Bizleap crafts intuitive, visually stunning websites and applications. Our user-centered UI/UX design approach ensures every decision drives engagement." key="og:description" />
+        <meta property="og:url" content="https://www.bizleap.in/webdesign" key="og:url" />
+        <meta name="twitter:title" content="Website Design &amp; Development Services | Bizleap" key="twitter:title" />
+        <meta name="twitter:description" content="Bizleap crafts intuitive, visually stunning websites and applications. Our user-centered UI/UX design approach ensures every decision drives engagement." key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

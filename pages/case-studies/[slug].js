@@ -83,6 +83,12 @@ export default function CaseStudyDetail({ caseStudy }) {
           <meta name="keywords" content={caseStudy.keywords.join(", ")} />
         )}
         <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:type" content="article" key="og:type" />
+        <meta property="og:title" content={pageTitle} key="og:title" />
+        <meta property="og:description" content={pageDescription} key="og:description" />
+        <meta property="og:url" content={canonicalUrl} key="og:url" />
+        <meta name="twitter:title" content={pageTitle} key="twitter:title" />
+        <meta name="twitter:description" content={pageDescription} key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}

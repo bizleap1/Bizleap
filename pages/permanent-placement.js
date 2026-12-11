@@ -123,6 +123,11 @@ export default function PermanentPlacementPage() {
         <meta name="description" content="Dedicated professionals committed to your long-term success." key="description" />
         <meta name="keywords" content="permanent placement, full-time hire, direct hire" />
         <link rel="canonical" href="https://www.bizleap.in/permanent-placement" />
+        <meta property="og:title" content="Permanent Placement | Bizleap" key="og:title" />
+        <meta property="og:description" content="Dedicated professionals committed to your long-term success." key="og:description" />
+        <meta property="og:url" content="https://www.bizleap.in/permanent-placement" key="og:url" />
+        <meta name="twitter:title" content="Permanent Placement | Bizleap" key="twitter:title" />
+        <meta name="twitter:description" content="Dedicated professionals committed to your long-term success." key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

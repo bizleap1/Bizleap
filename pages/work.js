@@ -173,10 +173,15 @@ export default function Work() {
   return (
   <>
   <Head>
-  <title key="title">Our Work | Bizleap - Where Brands Leap Forward</title>
+  <title key="title">Our Work – Digital Marketing Case Studies | Bizleap</title>
   <meta name="description" content="Explore Bizleap’s portfolio showcasing successful web development, digital marketing, branding, and creative projects delivered for growing brands." key="description" />
         <meta name="keywords" content="bizleap work, branding portfolio, website portfolio Nagpur" />
   <link rel="canonical" href="https://www.bizleap.in/work" />
+  <meta property="og:title" content="Our Work – Digital Marketing Case Studies | Bizleap" key="og:title" />
+  <meta property="og:description" content="Explore Bizleap’s portfolio showcasing successful web development, digital marketing, branding, and creative projects delivered for growing brands." key="og:description" />
+  <meta property="og:url" content="https://www.bizleap.in/work" key="og:url" />
+  <meta name="twitter:title" content="Our Work – Digital Marketing Case Studies | Bizleap" key="twitter:title" />
+  <meta name="twitter:description" content="Explore Bizleap’s portfolio showcasing successful web development, digital marketing, branding, and creative projects delivered for growing brands." key="twitter:description" />
   <script
     type="application/ld+json"
     dangerouslySetInnerHTML={{

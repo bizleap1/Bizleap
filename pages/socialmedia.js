@@ -289,7 +289,7 @@ export default function SocialMediaMarketingService() {
         <meta name="keywords" content="social media marketing, Instagram management, content creation, social strategy, paid social campaigns" />
         <link rel="canonical" href="https://www.bizleap.in/socialmedia" />
 
-        {/* Open Graph */}
+        {/* Open Graph & Twitter */}
         <meta property="og:title" content="Social Media Marketing Services | Bizleap" key="og:title" />
         <meta
           property="og:description"
@@ -298,6 +298,12 @@ export default function SocialMediaMarketingService() {
         />
         <meta property="og:url" content="https://www.bizleap.in/socialmedia" key="og:url" />
         <meta property="og:type" content="service" key="og:type" />
+        <meta name="twitter:title" content="Social Media Marketing Services | Bizleap" key="twitter:title" />
+        <meta
+          name="twitter:description"
+          content="We plan, create and manage social content that gives your brand a clear voice. Stop the scroll and start a conversation."
+          key="twitter:description"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

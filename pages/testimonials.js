@@ -34,6 +34,19 @@ export default function TestimonialsPage({ testimonials }) {
           content="Verified Google review feedback and client experiences from businesses working with BizLeap India Pvt. Ltd. across Nagpur, Maharashtra, and India."
         />
         <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:title" content="Client Testimonials &amp; Google Reviews | Bizleap" key="og:title" />
+        <meta
+          property="og:description"
+          content="Verified Google review feedback and client experiences from businesses working with BizLeap India Pvt. Ltd. across Nagpur, Maharashtra, and India."
+          key="og:description"
+        />
+        <meta property="og:url" content={canonicalUrl} key="og:url" />
+        <meta name="twitter:title" content="Client Testimonials &amp; Google Reviews | Bizleap" key="twitter:title" />
+        <meta
+          name="twitter:description"
+          content="Verified Google review feedback and client experiences from businesses working with BizLeap India Pvt. Ltd. across Nagpur, Maharashtra, and India."
+          key="twitter:description"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}

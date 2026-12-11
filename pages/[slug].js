@@ -284,6 +284,21 @@ export default function SeoLandingPage({
         />
         <meta name="keywords" content={page.keywords.join(", ")} />
         <link rel="canonical" href={canonicalUrl} />
+        {(page.slug === "digital-marketing-agency-in-nagpur" ||
+          page.slug === "digital-marketing-agency-nagpur-marathi") && (
+          <>
+            <link
+              rel="alternate"
+              hrefLang="en-IN"
+              href="https://www.bizleap.in/digital-marketing-agency-in-nagpur"
+            />
+            <link
+              rel="alternate"
+              hrefLang="mr-IN"
+              href="https://www.bizleap.in/digital-marketing-agency-nagpur-marathi"
+            />
+          </>
+        )}
 
         {/* Open Graph */}
         <meta property="og:title" content={page.metaTitle} key="og:title" />

@@ -276,6 +276,11 @@ export default function Team() {
       <meta name="description" content="Meet the Bizleap team — a passionate group of designers, developers, marketers, and creators driving innovation and digital growth." key="description" />
       <meta name="keywords" content="bizleap team, co-founders bizleap, creators designers Nagpur" />
       <link rel="canonical" href="https://www.bizleap.in/team" />
+      <meta property="og:title" content="Our Team | Bizleap" key="og:title" />
+      <meta property="og:description" content="Meet the Bizleap team — a passionate group of designers, developers, marketers, and creators driving innovation and digital growth." key="og:description" />
+      <meta property="og:url" content="https://www.bizleap.in/team" key="og:url" />
+      <meta name="twitter:title" content="Our Team | Bizleap" key="twitter:title" />
+      <meta name="twitter:description" content="Meet the Bizleap team — a passionate group of designers, developers, marketers, and creators driving innovation and digital growth." key="twitter:description" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

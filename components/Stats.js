@@ -1,5 +1,6 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import CountUp from "react-countup";
 import { useInView } from "react-intersection-observer";
@@ -8,7 +9,14 @@ import { Playfair_Display, Inter } from "next/font/google";
 const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "600", "700"] });
 const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500"] });
 
+const emptySubscribe = () => () => {};
+
 export default function Stats() {
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
   const { ref, inView } = useInView({
     triggerOnce: true,
     threshold: 0.2,
@@ -104,14 +112,16 @@ export default function Stats() {
             >
               <div className="relative mb-6 flex flex-col items-center">
                 <div className={`text-5xl md:text-6xl lg:text-7xl font-medium tracking-tighter tabular-nums text-white ${playfair.className}`}>
-                  {inView ? (
+                  {isClient && inView ? (
                     <CountUp
                       start={0}
                       end={stat.value}
                       duration={2.5}
                       useEasing={true}
                     />
-                  ) : "0"}
+                  ) : (
+                    stat.value
+                  )}
                   <span className="text-[#E5A900] font-light">{stat.suffix}</span>
                 </div>
                 

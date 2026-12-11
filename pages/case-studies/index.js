@@ -49,6 +49,11 @@ export default function CaseStudiesIndex({ caseStudies }) {
           content={CASE_STUDIES_HUB.metaDescription}
         />
         <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:title" content={CASE_STUDIES_HUB.metaTitle} key="og:title" />
+        <meta property="og:description" content={CASE_STUDIES_HUB.metaDescription} key="og:description" />
+        <meta property="og:url" content={canonicalUrl} key="og:url" />
+        <meta name="twitter:title" content={CASE_STUDIES_HUB.metaTitle} key="twitter:title" />
+        <meta name="twitter:description" content={CASE_STUDIES_HUB.metaDescription} key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}

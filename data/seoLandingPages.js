@@ -449,7 +449,7 @@ export const SEO_LANDING_PAGES = [
     slug: "digital-marketing-agency-in-nagpur",
     footerLabel: "Digital Marketing Agency in Nagpur",
     dateModified: "2026-12-06",
-    metaTitle: "Digital Marketing Agency in Nagpur | Bizleap Studio",
+    metaTitle: "Digital Marketing Agency in Nagpur | Bizleap",
     metaDescription:
       "Work with Bizleap, a full-service digital marketing company in Nagpur at 2 Wardha Road, Sawarkar Nagar, powered by a 35+ member team.",
     keywords: [

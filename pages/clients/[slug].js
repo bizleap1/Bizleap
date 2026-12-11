@@ -30,9 +30,26 @@ export default function ClientCaseStudy({ client }) {
   return (
     <>
       <Head>
-        <title>{client.name} Project | Bizleap</title>
-        <meta name="description" content={`Case study and project overview for ${client.name} by Bizleap.`} />
+        <title key="title">{`${client.name} Project | Bizleap`}</title>
+        <meta
+          name="description"
+          key="description"
+          content={`Case study and project overview for ${client.name} by Bizleap.`}
+        />
         <link rel="canonical" href={`https://www.bizleap.in/clients/${client.slug}`} />
+        <meta property="og:title" content={`${client.name} Project | Bizleap`} key="og:title" />
+        <meta
+          property="og:description"
+          content={`Case study and project overview for ${client.name} by Bizleap.`}
+          key="og:description"
+        />
+        <meta property="og:url" content={`https://www.bizleap.in/clients/${client.slug}`} key="og:url" />
+        <meta name="twitter:title" content={`${client.name} Project | Bizleap`} key="twitter:title" />
+        <meta
+          name="twitter:description"
+          content={`Case study and project overview for ${client.name} by Bizleap.`}
+          key="twitter:description"
+        />
       </Head>
       <div className="w-full min-h-screen bg-white text-black">
         {/* Hero Section */}

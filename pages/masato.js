@@ -6,10 +6,15 @@ export default function Masato() {
   return (
     <>
       <Head>
-        <title key="title">Masato Project | Bizleap</title>
+        <title key="title">Masato – Brand Case Study | Bizleap</title>
         <meta name="description" content="Masato delivers authentic culinary experiences wrapped in tradition and taste. Explore our branding and design work for this modern culinary brand." key="description" />
         <meta name="keywords" content="masato project, culinary branding, logo design restro" />
         <link rel="canonical" href="https://www.bizleap.in/masato" />
+        <meta property="og:title" content="Masato – Brand Case Study | Bizleap" key="og:title" />
+        <meta property="og:description" content="Masato delivers authentic culinary experiences wrapped in tradition and taste. Explore our branding and design work for this modern culinary brand." key="og:description" />
+        <meta property="og:url" content="https://www.bizleap.in/masato" key="og:url" />
+        <meta name="twitter:title" content="Masato – Brand Case Study | Bizleap" key="twitter:title" />
+        <meta name="twitter:description" content="Masato delivers authentic culinary experiences wrapped in tradition and taste. Explore our branding and design work for this modern culinary brand." key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

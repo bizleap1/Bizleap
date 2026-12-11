@@ -52,10 +52,15 @@ export default function About() {
   return (
     <div className={`bg-black text-white min-h-screen overflow-x-hidden ${inter.className}`}>
       <Head>
-        <title key="title">About BizLeap | Driven by Design. Backed by Results.</title>
+        <title key="title">About Bizleap – Digital Marketing &amp; Technology Agency</title>
         <meta name="description" content="Discover the story behind BizLeap - a team of dreamers and builders dedicated to high-impact design and digital growth." key="description" />
         <meta name="keywords" content="bizleap about, bizleap team, digital marketing agency about" />
         <link rel="canonical" href="https://www.bizleap.in/about" />
+        <meta property="og:title" content="About Bizleap – Digital Marketing &amp; Technology Agency" key="og:title" />
+        <meta property="og:description" content="Discover the story behind BizLeap - a team of dreamers and builders dedicated to high-impact design and digital growth." key="og:description" />
+        <meta property="og:url" content="https://www.bizleap.in/about" key="og:url" />
+        <meta name="twitter:title" content="About Bizleap – Digital Marketing &amp; Technology Agency" key="twitter:title" />
+        <meta name="twitter:description" content="Discover the story behind BizLeap - a team of dreamers and builders dedicated to high-impact design and digital growth." key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
