@@ -6,10 +6,12 @@ import Link from "next/link"
 import Image from "next/image"
 import { useRouter } from "next/router"
 import { FiDownload, FiChevronDown } from "react-icons/fi"
+import { getWhatsAppContextForPath, trackWhatsAppClick } from "../lib/whatsapp"
 
 export default function Navbar({ topOffset = false }) {
   const router = useRouter()
   const isCreatorsPage = router.pathname === "/creators"
+  const waContext = getWhatsAppContextForPath(router.asPath || router.pathname || "/")
   
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -26,6 +28,7 @@ export default function Navbar({ topOffset = false }) {
     { name: "Creators", href: "/creators" },
     { name: "Team", href: "/team" },
     { name: "About", href: "/about" },
+    { name: "Contact", href: "/contact" },
   ]
 
   const serviceSubmenu = [
@@ -311,13 +314,21 @@ export default function Navbar({ topOffset = false }) {
 
 
 
-            {/* Contact Button */}
-            <Link
-              href="/contact"
-              className="ml-2 px-4 py-2 bg-white text-black rounded hover:bg-gray-100 font-medium transition-transform duration-200"
+            {/* Primary WhatsApp CTA Button */}
+            <a
+              href={waContext.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackWhatsAppClick({
+                  ...waContext,
+                  cta_location: "navbar_desktop",
+                })
+              }
+              className="ml-2 px-4 py-2 bg-white text-black rounded hover:bg-yellow-400 font-medium transition-colors duration-200 whitespace-nowrap"
             >
-              Contact Us →
-            </Link>
+              Chat with Our Team →
+            </a>
           </div>
 
           {/* Mobile Menu Button */}
@@ -562,14 +573,22 @@ export default function Navbar({ topOffset = false }) {
 
 
 
-            {/* Contact Mobile */}
-            <Link
-              href="/contact"
-              className="block px-4 py-2 mt-2 bg-white text-black rounded font-medium hover:bg-gray-100"
-              onClick={() => setMenuOpen(false)}
+            {/* Primary WhatsApp CTA Mobile */}
+            <a
+              href={waContext.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                trackWhatsAppClick({
+                  ...waContext,
+                  cta_location: "navbar_mobile",
+                })
+                setMenuOpen(false)
+              }}
+              className="block px-4 py-2 mt-2 bg-white text-black rounded font-medium hover:bg-yellow-400"
             >
-              Contact Us →
-            </Link>
+              Chat with Our Team →
+            </a>
           </motion.div>
         )}
       </AnimatePresence>

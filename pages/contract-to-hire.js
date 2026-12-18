@@ -134,30 +134,29 @@ export default function ContractToHirePage() {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Service",
-              "@id": "https://www.bizleap.in/aiservices#service",
+              "@id": "https://www.bizleap.in/contract-to-hire#service",
               "url": "https://www.bizleap.in/contract-to-hire",
               "name": "Contract To Hire",
               "description": "Evaluate talent on the job before making a permanent commitment.",
               "provider": { "@id": "https://www.bizleap.in/#organization" },
-              "serviceType": "AI & Technology Services",
+              "serviceType": "Contract-to-Hire Staffing Services",
               "breadcrumb": {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
                   { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.bizleap.in/" },
                   { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.bizleap.in/services" },
-                  { "@type": "ListItem", "position": 3, "name": "AI Services", "item": "https://www.bizleap.in/aiservices" }
+                  { "@type": "ListItem", "position": 3, "name": "Staffing Services", "item": "https://www.bizleap.in/staffing" },
+                  { "@type": "ListItem", "position": 4, "name": "Contract To Hire", "item": "https://www.bizleap.in/contract-to-hire" }
                 ]
               },
               "hasOfferCatalog": {
                 "@type": "OfferCatalog",
-                "name": "AI Capabilities",
+                "name": "Contract-to-Hire Capabilities",
                 "itemListElement": [
-                  { "@type": "Offer", "name": "Generative AI Integration" },
-                  { "@type": "Offer", "name": "AI-Powered Automation" },
-                  { "@type": "Offer", "name": "Predictive Analytics" },
-                  { "@type": "Offer", "name": "Custom AI Solutions" },
-                  { "@type": "Offer", "name": "AI-Driven Marketing" },
-                  { "@type": "Offer", "name": "Computer Vision" }
+                  { "@type": "Offer", "name": "Performance Evaluation" },
+                  { "@type": "Offer", "name": "Cultural Assessment" },
+                  { "@type": "Offer", "name": "Budget Flexibility" },
+                  { "@type": "Offer", "name": "Seamless Transition" }
                 ]
               }
             })

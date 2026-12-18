@@ -6,6 +6,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { FiCheck, FiArrowRight, FiArrowUpRight, FiCpu, FiBarChart2, FiZap, FiSettings, FiStar, FiSearch, FiLink, FiDatabase, FiSmile, FiActivity, FiCloud, FiLayers, FiBox } from "react-icons/fi"
 import { Code2, Megaphone, Search, Palette } from "lucide-react"
+import { buildWhatsAppUrl, trackWhatsAppClick } from "../lib/whatsapp"
 import {
   SiOpenai,
   SiLangchain,
@@ -220,12 +221,21 @@ export default function AIServicesPage() {
                 </ScrollReveal>
                 <ScrollReveal delay={0.3}>
                   <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-8">
-                    <Link
-                      href="/contact"
+                    <a
+                      href={buildWhatsAppUrl("ai_services")}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackWhatsAppClick({
+                          page_path: "/aiservices",
+                          service: "ai_services",
+                          cta_location: "hero",
+                        })
+                      }
                       className="px-8 py-4 bg-yellow-500 text-black font-semibold rounded-lg hover:bg-yellow-400 transition-all duration-300 flex items-center gap-2 text-lg"
                     >
-                      Explore AI Solutions <FiArrowRight />
-                    </Link>
+                      Discuss Your AI Project <FiArrowRight />
+                    </a>
                   </div>
                   <div className="flex flex-wrap items-center gap-3 text-sm text-gray-400 font-medium mb-8">
                     <span>Automation</span> <span className="text-yellow-500/50">•</span>

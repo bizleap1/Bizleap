@@ -17,6 +17,7 @@ import { getPublishedTestimonials } from "../data/testimonialsData";
 import { getPublishedGuidesForLandingSlug } from "../data/blogsData";
 import { BUSINESS_INFO } from "../lib/businessInfo";
 import { trackEvent } from "../lib/analytics";
+import { getWhatsAppContextForPath, trackWhatsAppClick } from "../lib/whatsapp";
 
 const MAHARASHTRA_CITY_SLUGS = new Set([
   "best-digital-marketing-agency-in-maharashtra",
@@ -201,6 +202,7 @@ export default function SeoLandingPage({
     : isNagpurPage
     ? BUSINESS_INFO.locations.nagpur
     : null;
+  const waContext = getWhatsAppContextForPath(`/${normalizedSlug}`);
 
   const puneLocalBusinessSchema = isPunePage
     ? {
@@ -534,13 +536,21 @@ export default function SeoLandingPage({
             {/* Hero CTAs */}
             <ScrollReveal delay={0.15}>
               <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-                <Link
-                  href="/contact"
+                <a
+                  href={waContext.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackWhatsAppClick({
+                      ...waContext,
+                      cta_location: "hero",
+                    })
+                  }
                   className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#FFC000] hover:bg-[#e6ad00] text-black font-semibold text-sm sm:text-base rounded-lg transition-all duration-300 shadow-lg shadow-yellow-500/10"
                 >
-                  <span>Start a project</span>
+                  <span>{waContext.ctaLabel}</span>
                   <FiArrowUpRight className="w-5 h-5 stroke-[2.2]" />
-                </Link>
+                </a>
                 <a
                   href="#process"
                   className="inline-flex items-center gap-2 text-white hover:text-[#FFC000] font-medium text-sm sm:text-base transition-colors group"
@@ -1082,12 +1092,21 @@ export default function SeoLandingPage({
                         <FiArrowRight className="w-4 h-4" />
                       </Link>
                     )}
-                    <Link
-                      href="/contact"
+                    <a
+                      href={waContext.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackWhatsAppClick({
+                          ...waContext,
+                          cta_location: "bottom_cta",
+                        })
+                      }
                       className="inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-white/15 hover:border-[#FFC000] text-white hover:text-[#FFC000] font-medium text-sm sm:text-base rounded-lg transition-colors w-full sm:w-auto lg:w-full"
                     >
-                      <span>Talk to our team</span>
-                    </Link>
+                      <span>Chat on WhatsApp</span>
+                      <FiArrowUpRight className="w-4 h-4" />
+                    </a>
                   </div>
                 </div>
               </div>

@@ -2,6 +2,7 @@ import Head from "next/head";
 import Link from "next/link";
 import { FiArrowLeft, FiArrowUpRight, FiCheckCircle, FiClock, FiMapPin, FiTag } from "react-icons/fi";
 import CaseStudyCta from "../../components/CaseStudyCta";
+import { buildWhatsAppUrl, trackWhatsAppClick } from "../../lib/whatsapp";
 import {
   getPublishedCaseStudies,
   getPublishedCaseStudyBySlug,
@@ -370,16 +371,25 @@ export default function CaseStudyDetail({ caseStudy }) {
               <FiArrowLeft className="w-4 h-4" />
               <span>All case studies</span>
             </Link>
-            <Link
-              href="/contact"
+            <a
+              href={buildWhatsAppUrl("case_studies")}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackWhatsAppClick({
+                  page_path: `/case-studies/${caseStudy.slug}`,
+                  service: "case_studies",
+                  cta_location: "case_study_footer",
+                })
+              }
               className="inline-flex items-center gap-2 px-6 py-3 bg-[#FFC000] hover:bg-[#e6ad00] text-black font-semibold text-sm rounded-lg transition-colors"
             >
               <span>Discuss a similar project</span>
               <FiArrowUpRight className="w-4 h-4" />
-            </Link>
+            </a>
           </div>
 
-          <CaseStudyCta className="mt-12" />
+          <CaseStudyCta className="mt-12" pagePath={`/case-studies/${caseStudy.slug}`} />
         </div>
       </article>
     </>

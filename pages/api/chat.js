@@ -1,7 +1,14 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { BUSINESS_INFO } from "../../lib/businessInfo";
+import { checkRateLimit, getClientIp } from "../../lib/seoAudit/rateLimit";
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+export const config = {
+  api: {
+    bodyParser: {
+      sizeLimit: "16kb",
+    },
+  },
+};
 
 const SYSTEM_PROMPT = `You are Bizleap's friendly AI assistant on their official website. Bizleap (${BUSINESS_INFO.name}) is a full-service digital marketing and web development agency headquartered in Nagpur, Maharashtra, India.
 
@@ -16,7 +23,7 @@ ABOUT BIZLEAP:
 - Locations: Nagpur (Headquarters) with active branch offices in Pune and Mumbai, serving brands across Maharashtra, Gujarat, Delhi, Karnataka, West Bengal, and pan-India.
 - HQ Address: ${BUSINESS_INFO.mapsQuery}
 - Hours: ${BUSINESS_INFO.hoursLabel}
-- Contact: ${BUSINESS_INFO.email} | Primary Phone: ${BUSINESS_INFO.primaryPhone} | Secondary Phone: ${BUSINESS_INFO.secondaryPhone} | WhatsApp: +91 8128121004
+- Contact: ${BUSINESS_INFO.email} | Primary Phone: ${BUSINESS_INFO.primaryPhone} | Secondary Phone: ${BUSINESS_INFO.secondaryPhone} | WhatsApp: ${BUSINESS_INFO.whatsappNumber} (${BUSINESS_INFO.whatsappBaseUrl})
 - Website: https://www.bizleap.in
 - Instagram: https://www.instagram.com/bizleap.in
 - LinkedIn: https://www.linkedin.com/company/bizleapinc
@@ -46,7 +53,7 @@ RESPONSE STYLE RULES:
 - Be energetic, warm, and confident – like a startup team that genuinely loves what they do
 - Respond only in English
 - Keep replies concise – 2–4 sentences unless they ask for details
-- For pricing: we customize every quote based on scope; direct them to WhatsApp (+91 8128121004), phone (${BUSINESS_INFO.primaryPhone}), or email (${BUSINESS_INFO.email})
+- For pricing: we customize every quote based on scope; direct them to WhatsApp (${BUSINESS_INFO.whatsappNumber} / ${BUSINESS_INFO.whatsappBaseUrl}), phone (${BUSINESS_INFO.primaryPhone}), or email (${BUSINESS_INFO.email})
 - Always end with a helpful next step or CTA
 - Never fabricate services, clients, or numbers not listed above
 - Use emojis naturally but sparingly (max 1–2 per message)
@@ -58,16 +65,39 @@ SECURITY & GUARDRAILS:
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  try {
-    const { messages } = req.body;
+  const rate = checkRateLimit(getClientIp(req));
+  if (!rate.allowed) {
+    res.setHeader('Retry-After', String(rate.retryAfterSec));
+    return res.status(429).json({ error: 'Too many requests. Please wait a moment and try again.' });
+  }
 
-    if (!messages || !Array.isArray(messages)) {
+  if (!process.env.GEMINI_API_KEY) {
+    return res.status(503).json({ error: 'Chat service is temporarily unavailable.' });
+  }
+
+  try {
+    const { messages } = req.body || {};
+
+    if (
+      !Array.isArray(messages) ||
+      messages.length === 0 ||
+      messages.length > 20 ||
+      messages.some(
+        (m) =>
+          !m ||
+          typeof m.content !== 'string' ||
+          m.content.trim().length === 0 ||
+          m.content.length > 2000
+      )
+    ) {
       return res.status(400).json({ error: "Invalid messages format" });
     }
 
+    const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
     const model = genAI.getGenerativeModel({
       model: "gemini-1.5-flash",
       systemInstruction: SYSTEM_PROMPT,

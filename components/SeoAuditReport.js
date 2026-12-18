@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FiDownload, FiRefreshCw, FiPhone, FiAlertTriangle, FiAlertCircle, FiArrowRight } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { trackEvent } from "../lib/analytics";
+import { buildWhatsAppUrl, trackWhatsAppClick } from "../lib/whatsapp";
 
 function ScoreGauge({ label, score }) {
   const isCritical = score < 50;
@@ -132,10 +133,7 @@ export default function SeoAuditReport({ report, onReset, fontClassName = "" }) 
   const criticalCount = report.summary?.criticalCount ?? 0;
   const warningCount = report.summary?.warningCount ?? 0;
 
-  const whatsappText = encodeURIComponent(
-    `Hi Bizleap, I just did the free SEO audit for ${report.url}`
-  );
-  const whatsappHref = `https://wa.me/917097095152?text=${whatsappText}`;
+  const whatsappHref = buildWhatsAppUrl("free_seo_audit");
 
   const handleCallClick = (phoneLabel) => {
     trackEvent("cta_call_clicked", {
@@ -506,8 +504,10 @@ export default function SeoAuditReport({ report, onReset, fontClassName = "" }) 
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() =>
-                    trackEvent("cta_whatsapp_clicked", {
-                      location: "seo_audit_report",
+                    trackWhatsAppClick({
+                      page_path: "/free-seo-audit",
+                      service: "free_seo_audit",
+                      cta_location: "seo_audit_report",
                     })
                   }
                   className="flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-black font-semibold text-sm transition-colors"
@@ -519,7 +519,7 @@ export default function SeoAuditReport({ report, onReset, fontClassName = "" }) 
                   href="/contact"
                   className="flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm transition-colors"
                 >
-                  Book a Free Consultation
+                  All Contact Options
                   <FiArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
               </div>
@@ -551,8 +551,10 @@ export default function SeoAuditReport({ report, onReset, fontClassName = "" }) 
             target="_blank"
             rel="noopener noreferrer"
             onClick={() =>
-              trackEvent("cta_whatsapp_clicked", {
-                location: "seo_audit_report_mobile_bar",
+              trackWhatsAppClick({
+                page_path: "/free-seo-audit",
+                service: "free_seo_audit",
+                cta_location: "seo_audit_report_mobile_bar",
               })
             }
             className="flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-[#25D366] text-black font-bold text-sm"

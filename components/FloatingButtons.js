@@ -4,13 +4,13 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import { motion } from "framer-motion";
 import { FaWhatsapp, FaArrowUp } from "react-icons/fa";
-import { BUSINESS_INFO } from "../lib/businessInfo";
-import { trackEvent } from "../lib/analytics";
+import { getWhatsAppContextForPath, trackWhatsAppClick } from "../lib/whatsapp";
 
 export default function FloatingButtons() {
   const router = useRouter();
   const [isVisible, setIsVisible] = useState(false);
   const isAuditPage = router.pathname === "/free-seo-audit";
+  const waContext = getWhatsAppContextForPath(router.asPath || router.pathname || "/");
 
   // show "scroll to top" button after scrolling 300px
   useEffect(() => {
@@ -50,14 +50,14 @@ export default function FloatingButtons() {
       {/* WhatsApp on the Right */}
       <div className={`fixed bottom-6 right-6 flex-col items-center gap-4 z-50 print:hidden ${isAuditPage ? "hidden md:flex" : "flex"}`}>
         <motion.a
-          href={BUSINESS_INFO.whatsappHref}
+          href={waContext.href}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
           onClick={() =>
-            trackEvent("cta_whatsapp_clicked", {
-              location: "floating_button",
-              page: router.pathname,
+            trackWhatsAppClick({
+              ...waContext,
+              cta_location: "floating_button",
             })
           }
           className="bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg transition"

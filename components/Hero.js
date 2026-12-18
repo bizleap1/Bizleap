@@ -3,9 +3,10 @@ import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { motion } from "framer-motion";
 import Link from "next/link";
-
+import { buildWhatsAppUrl, trackWhatsAppClick } from "../lib/whatsapp";
 
 export default function Hero() {
+  const heroWhatsappHref = buildWhatsAppUrl("digital_marketing");
   const heroRef = useRef();
   const headlineRef = useRef();
   const subtextRef = useRef();
@@ -113,13 +114,26 @@ export default function Hero() {
           </p>
 
           <div className="mt-8 md:mt-10 flex flex-col sm:flex-row gap-3 md:gap-4 sm:items-center">
-            <Link href="/contact" className="z-30 w-full sm:w-auto">
-              <button className="hero-button w-full sm:w-auto bg-white text-black px-8 py-4 md:py-3.5 rounded-sm md:rounded-full font-bold md:font-semibold text-[13px] md:text-base uppercase tracking-widest md:tracking-normal hover:bg-yellow-400 transition-all duration-300 flex justify-center items-center gap-2">
-                Get Started <span className="md:hidden font-light text-lg leading-none mt-[-2px]">&#8594;</span>
+            <a
+              href={heroWhatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackWhatsAppClick({
+                  page_path: "/",
+                  service: "digital_marketing",
+                  cta_location: "hero",
+                  branch: "nagpur",
+                })
+              }
+              className="z-30 w-full sm:w-auto"
+            >
+              <button type="button" className="hero-button w-full sm:w-auto bg-white text-black px-8 py-4 md:py-3.5 rounded-sm md:rounded-full font-bold md:font-semibold text-[13px] md:text-base uppercase tracking-widest md:tracking-normal hover:bg-yellow-400 transition-all duration-300 flex justify-center items-center gap-2">
+                Discuss Your Project <span className="md:hidden font-light text-lg leading-none mt-[-2px]">&#8594;</span>
               </button>
-            </Link>
+            </a>
             <Link href="/work" className="z-30 w-full sm:w-auto">
-              <button className="hero-button w-full sm:w-auto border border-white/20 text-white px-8 py-4 md:py-3.5 rounded-sm md:rounded-full font-bold md:font-semibold text-[13px] md:text-base uppercase tracking-widest md:tracking-normal hover:bg-white hover:text-black transition-all duration-300">
+              <button type="button" className="hero-button w-full sm:w-auto border border-white/20 text-white px-8 py-4 md:py-3.5 rounded-sm md:rounded-full font-bold md:font-semibold text-[13px] md:text-base uppercase tracking-widest md:tracking-normal hover:bg-white hover:text-black transition-all duration-300">
                 Explore Our Work
               </button>
             </Link>

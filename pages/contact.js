@@ -3,7 +3,9 @@ import { useState } from "react";
 import Head from "next/head";
 import { BUSINESS_INFO } from "../lib/businessInfo";
 import { trackEvent } from "../lib/analytics";
+import { buildWhatsAppUrl, trackWhatsAppClick, WHATSAPP_NUMBER_DISPLAY } from "../lib/whatsapp";
 import { FiMapPin, FiPhone, FiMail, FiArrowRight, FiBriefcase, FiMessageSquare, FiExternalLink } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
 import { Playfair_Display, Inter } from "next/font/google";
 
@@ -49,41 +51,93 @@ const BRANCHES = [
 export default function ContactPage() {
   const [formType, setFormType] = useState("project"); // 'project' or 'career'
   const [status, setStatus] = useState("idle"); // 'idle', 'submitting', 'submitted'
+  const [errorMessage, setErrorMessage] = useState("");
+  const [projectConsent, setProjectConsent] = useState(false);
+  const [careerConsent, setCareerConsent] = useState(false);
   const [selectedBranch, setSelectedBranch] = useState(BRANCHES[0]);
+  const [requestId, setRequestId] = useState("");
 
   const handleSubmit = async (e, type) => {
     e.preventDefault();
+    if (status === "submitting") return;
+    setErrorMessage("");
+
+    const isCareer = type === "career";
+    const hasConsent = isCareer ? careerConsent : projectConsent;
+    if (!hasConsent) {
+      setErrorMessage("Please agree to be contacted regarding your inquiry.");
+      return;
+    }
+
+    const activeRequestId =
+      requestId ||
+      (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+        ? crypto.randomUUID()
+        : `contact_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`);
+    if (!requestId) setRequestId(activeRequestId);
+
     setStatus("submitting");
 
     const formData = new FormData(e.target);
-    formData.append("_subject", `New ${type === 'project' ? 'Project Inquiry' : 'Career Application'} from BizLeap Website`);
-    formData.append("_captcha", "false");
-    formData.append("_template", "table");
+    const payload = {
+      requestId: activeRequestId,
+      inquiryType: isCareer ? "career_application" : "project_enquiry",
+      firstName: formData.get("firstName") || "",
+      lastName: formData.get("lastName") || "",
+      fullName: formData.get("fullName") || "",
+      email: formData.get("email") || "",
+      phone: formData.get("phone") || "",
+      role: formData.get("role") || "",
+      portfolio: formData.get("portfolio") || "",
+      message: formData.get("message") || "",
+      coverLetter: formData.get("coverLetter") || "",
+      branchSelected: selectedBranch?.id || "nagpur",
+      sourcePage: "/contact",
+      consent: true,
+    };
 
     try {
-      const res = await fetch("https://formsubmit.co/ajax/bizleapinc@gmail.com", {
+      const res = await fetch("/api/leads", {
         method: "POST",
-        body: formData,
         headers: {
-          'Accept': 'application/json'
-        }
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
       });
-      if (!res.ok) {
-        throw new Error(`Submission failed with status ${res.status}`);
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok || !data?.leadSaved) {
+        setStatus("idle");
+        setErrorMessage(
+          data?.error || `Unable to store your submission right now. Please call ${BUSINESS_INFO.primaryPhone} or WhatsApp ${WHATSAPP_NUMBER_DISPLAY}.`
+        );
+        return;
       }
-      trackEvent("contact_form_submitted", {
-        form_type: type,
-        branch_selected: selectedBranch?.id || "nagpur",
-      });
+
+      if (!data.idempotentDuplicate) {
+        trackEvent(
+          isCareer ? "career_application_submitted" : "generate_lead",
+          {
+            inquiry_type: isCareer ? "career_application" : "project_enquiry",
+            source_page: "/contact",
+            branch_selected: selectedBranch?.id || "nagpur",
+          },
+          { eventId: data.referenceId || activeRequestId }
+        );
+      }
+
       setStatus("submitted");
+      setRequestId("");
       setTimeout(() => {
         setStatus("idle");
+        setProjectConsent(false);
+        setCareerConsent(false);
         e.target.reset();
       }, 5000);
-    } catch (error) {
-      console.error(error);
+    } catch {
       setStatus("idle");
-      alert("Something went wrong. Please try again.");
+      setErrorMessage("Network error while sending your details. Please try again or call +91 93071 98119.");
     }
   };
 
@@ -98,9 +152,42 @@ export default function ContactPage() {
         <meta property="og:url" content="https://www.bizleap.in/contact" key="og:url" />
         <meta name="twitter:title" content="Contact Bizleap – Digital Marketing Agency, Nagpur" key="twitter:title" />
         <meta name="twitter:description" content="Get in touch with Bizleap to discuss digital marketing, web development, branding, or creative solutions tailored to your business goals." key="twitter:description" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "ContactPage",
+              "@id": "https://www.bizleap.in/contact#webpage",
+              url: "https://www.bizleap.in/contact",
+              name: "Contact Bizleap – Digital Marketing Agency, Nagpur",
+              description: "Get in touch with Bizleap to discuss digital marketing, web development, branding, or creative solutions tailored to your business goals.",
+              isPartOf: { "@id": "https://www.bizleap.in/#website" },
+              about: { "@id": "https://www.bizleap.in/#organization" },
+              mainEntity: { "@id": "https://www.bizleap.in/#organization" },
+              mentions: [
+                {
+                  "@type": "LocalBusiness",
+                  "@id": PUNE.entityId,
+                  name: PUNE.publicName,
+                  telephone: PUNE.phone,
+                  url: PUNE.websiteUrl,
+                  hasMap: PUNE.gbpUrl,
+                },
+              ],
+              breadcrumb: {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: "Home", item: "https://www.bizleap.in/" },
+                  { "@type": "ListItem", position: 2, name: "Contact", item: "https://www.bizleap.in/contact" },
+                ],
+              },
+            }),
+          }}
+        />
       </Head>
 
-      <main className={`min-h-screen bg-black text-white pt-32 pb-24 selection:bg-yellow-500/30 selection:text-white ${inter.className}`}>
+      <div className={`relative overflow-x-hidden min-h-screen bg-black text-white pt-32 pb-24 selection:bg-yellow-500/30 selection:text-white ${inter.className}`}>
         
         {/* Subtle Background Glow */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-yellow-500/15 blur-[150px] rounded-full pointer-events-none z-0" />
@@ -112,44 +199,98 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center mb-20"
+            className="text-center mb-14"
           >
             <h1 className={`text-5xl md:text-7xl tracking-tight mb-6 ${playfair.className}`}>
               Get in <span className="italic text-yellow-500">Touch.</span>
             </h1>
             <p className="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-              Have a project in mind, or looking to join our team? We'd love to hear from you. Our team is ready to help your brand leap forward.
+              Start an instant conversation with Bizleap on WhatsApp, call our Nagpur or Pune teams directly, or submit a career application below.
             </p>
           </motion.div>
 
-          {/* Email & Phone Cards Grid */}
+          {/* Primary WhatsApp Business Enquiry Banner */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.05 }}
+            className="mb-6 p-7 sm:p-9 rounded-[32px] bg-gradient-to-br from-[#0B1410] via-[#0A0D0B] to-[#0A0A0A] border border-green-500/30"
+          >
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-green-400 mb-3">
+                  <FaWhatsapp className="w-4 h-4" />
+                  <span>Primary Enquiry Channel · WhatsApp Business</span>
+                </div>
+                <h2 className={`text-2xl sm:text-3xl font-bold text-white mb-2 ${playfair.className}`}>
+                  Chat directly with Bizleap on WhatsApp
+                </h2>
+                <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
+                  No mandatory website form required. Pick a topic below to open WhatsApp ({WHATSAPP_NUMBER_DISPLAY}) with a ready message—you review and send it whenever you&apos;re ready.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+                <a
+                  href={buildWhatsAppUrl("digital_marketing")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackWhatsAppClick({
+                      page_path: "/contact",
+                      service: "digital_marketing",
+                      cta_location: "contact_primary_hero",
+                      branch: selectedBranch?.id === "pune" ? "pune" : "nagpur",
+                    })
+                  }
+                  className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-black font-bold text-sm sm:text-base transition-colors"
+                >
+                  <FaWhatsapp className="w-5 h-5 shrink-0" />
+                  <span>Chat with Our Team</span>
+                </a>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    { label: "SEO Services", service: "seo" },
+                    { label: "Meta Ads", service: "meta_ads" },
+                    { label: "Web Design", service: "web_development" },
+                    { label: "Pune Office", service: "pune", branch: "pune" },
+                  ].map((chip) => (
+                    <a
+                      key={chip.service}
+                      href={buildWhatsAppUrl(chip.service)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackWhatsAppClick({
+                          page_path: "/contact",
+                          service: chip.service,
+                          cta_location: "contact_quick_topic",
+                          ...(chip.branch ? { branch: chip.branch } : {}),
+                        })
+                      }
+                      className="px-3 py-1.5 rounded-full bg-white/5 border border-white/15 hover:border-green-400/60 text-xs text-gray-200 hover:text-green-300 transition-colors"
+                    >
+                      {chip.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Phone & Secondary Email Cards Grid */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
             className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"
           >
-            {/* Email Card */}
-            <div className="p-8 rounded-[32px] bg-[#0a0a0a] border border-white/5 hover:border-yellow-500/30 hover:bg-[#0f0f0f] transition-all duration-300 group flex flex-col h-full">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-yellow-500 group-hover:border-yellow-500 transition-colors shrink-0">
-                  <FiMail className="text-xl text-white group-hover:text-black transition-colors" />
-                </div>
-                <h3 className="text-xl font-medium">Email Us</h3>
-              </div>
-              <p className="text-gray-400 text-sm mb-6 flex-1 pl-16">Drop us a line and we'll get back to you as soon as possible.</p>
-              <div className="pl-16">
-                <a href={`mailto:${BUSINESS_INFO.email}`} className="text-white hover:text-yellow-500 transition-colors font-medium">{BUSINESS_INFO.email}</a>
-              </div>
-            </div>
-
             {/* Phone Card */}
             <div className="p-8 rounded-[32px] bg-[#0a0a0a] border border-white/5 hover:border-yellow-500/30 hover:bg-[#0f0f0f] transition-all duration-300 group flex flex-col h-full">
               <div className="flex items-center gap-4 mb-4">
                 <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-yellow-500 group-hover:border-yellow-500 transition-colors shrink-0">
                   <FiPhone className="text-xl text-white group-hover:text-black transition-colors" />
                 </div>
-                <h3 className="text-xl font-medium">Call Us</h3>
+                <h3 className="text-xl font-medium">Call Us Directly</h3>
               </div>
               <p className="text-gray-400 text-sm mb-6 flex-1 pl-16">{BUSINESS_INFO.hoursLabel}</p>
               <div className="flex flex-col gap-1.5 pl-16">
@@ -167,6 +308,20 @@ export default function ContactPage() {
                 >
                   {PUNE.phone} <span className="text-xs text-gray-400 font-normal">· Pune Branch</span>
                 </a>
+              </div>
+            </div>
+
+            {/* Email Card (Secondary) */}
+            <div className="p-8 rounded-[32px] bg-[#0a0a0a] border border-white/5 hover:border-yellow-500/30 hover:bg-[#0f0f0f] transition-all duration-300 group flex flex-col h-full">
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-yellow-500 group-hover:border-yellow-500 transition-colors shrink-0">
+                  <FiMail className="text-xl text-white group-hover:text-black transition-colors" />
+                </div>
+                <h3 className="text-xl font-medium">Email Us (Secondary)</h3>
+              </div>
+              <p className="text-gray-400 text-sm mb-6 flex-1 pl-16">Prefer email or sharing detailed RFP documents? Write to us anytime.</p>
+              <div className="pl-16">
+                <a href={`mailto:${BUSINESS_INFO.email}`} className="text-white hover:text-yellow-500 transition-colors font-medium">{BUSINESS_INFO.email}</a>
               </div>
             </div>
           </motion.div>
@@ -284,29 +439,50 @@ export default function ContactPage() {
           >
             
             {/* Form Section */}
-            <div className="p-8 md:p-12 rounded-[32px] bg-[#0a0a0a] border border-white/5 relative overflow-hidden flex flex-col">
+            <div
+              data-clarity-mask="true"
+              className="p-8 md:p-12 rounded-[32px] bg-[#0a0a0a] border border-white/5 relative overflow-hidden flex flex-col"
+            >
               
               {/* Decorative Glow */}
               <div className="absolute top-0 right-0 w-64 h-64 bg-yellow-500/5 rounded-full blur-[60px] pointer-events-none" />
 
-              <div className="flex items-center gap-4 mb-10 border-b border-white/5 pb-6">
-                <button 
-                  onClick={() => setFormType("project")}
-                  className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
-                    formType === "project" ? "bg-yellow-500 text-black" : "bg-white/5 text-gray-400 hover:text-white hover:bg-white/10"
-                  }`}
-                >
-                  <FiMessageSquare className="text-sm" /> Project
-                </button>
-                <button 
-                  onClick={() => setFormType("career")}
-                  className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
-                    formType === "career" ? "bg-yellow-500 text-black" : "bg-white/5 text-gray-400 hover:text-white hover:bg-white/10"
-                  }`}
-                >
-                  <FiBriefcase className="text-sm" /> Career
-                </button>
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-6 border-b border-white/5 pb-6">
+                <div className="flex items-center gap-3">
+                  <button 
+                    type="button"
+                    onClick={() => { setFormType("project"); setErrorMessage(""); }}
+                    className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
+                      formType === "project" ? "bg-yellow-500 text-black" : "bg-white/5 text-gray-400 hover:text-white hover:bg-white/10"
+                    }`}
+                  >
+                    <FiMessageSquare className="text-sm" /> Project (Optional)
+                  </button>
+                  <button 
+                    type="button"
+                    onClick={() => { setFormType("career"); setErrorMessage(""); }}
+                    className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
+                      formType === "career" ? "bg-yellow-500 text-black" : "bg-white/5 text-gray-400 hover:text-white hover:bg-white/10"
+                    }`}
+                  >
+                    <FiBriefcase className="text-sm" /> Career
+                  </button>
+                </div>
+                <span className="text-[11px] text-gray-400">
+                  {formType === "career"
+                    ? "Separate hiring intake"
+                    : "Optional written form · No form needed for WhatsApp"}
+                </span>
               </div>
+
+              {errorMessage && (
+                <div
+                  role="alert"
+                  className="mb-6 p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-xs sm:text-sm text-red-300"
+                >
+                  {errorMessage}
+                </div>
+              )}
 
               <div className="relative w-full flex-1">
                 <AnimatePresence mode="wait">
@@ -324,30 +500,44 @@ export default function ContactPage() {
                     >
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
-                          <label className="block text-xs text-gray-400 font-medium mb-2">First Name</label>
-                          <input type="text" name="firstName" required className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-500 focus:bg-black transition-colors" placeholder="Your first name" />
+                          <label htmlFor="project-first-name" className="block text-xs text-gray-400 font-medium mb-2">First Name</label>
+                          <input id="project-first-name" type="text" name="firstName" autoComplete="given-name" required className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-500 focus:bg-black transition-colors" placeholder="Your first name" />
                         </div>
                         <div>
-                          <label className="block text-xs text-gray-400 font-medium mb-2">Last Name</label>
-                          <input type="text" name="lastName" required className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-500 focus:bg-black transition-colors" placeholder="Your last name" />
+                          <label htmlFor="project-last-name" className="block text-xs text-gray-400 font-medium mb-2">Last Name</label>
+                          <input id="project-last-name" type="text" name="lastName" autoComplete="family-name" required className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-500 focus:bg-black transition-colors" placeholder="Your last name" />
                         </div>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
-                          <label className="block text-xs text-gray-400 font-medium mb-2">Email Address</label>
-                          <input type="email" name="email" required className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-500 focus:bg-black transition-colors" placeholder="Your email address" />
+                          <label htmlFor="project-email" className="block text-xs text-gray-400 font-medium mb-2">Email Address</label>
+                          <input id="project-email" type="email" name="email" autoComplete="email" required className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-500 focus:bg-black transition-colors" placeholder="Your email address" />
                         </div>
                         <div>
-                          <label className="block text-xs text-gray-400 font-medium mb-2">Contact No.</label>
-                          <input type="tel" name="phone" required className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-500 focus:bg-black transition-colors" placeholder="Your contact number" />
+                          <label htmlFor="project-phone" className="block text-xs text-gray-400 font-medium mb-2">Contact No.</label>
+                          <input id="project-phone" type="tel" name="phone" autoComplete="tel" required className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-500 focus:bg-black transition-colors" placeholder="Your contact number" />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-xs text-gray-400 font-medium mb-2">Message</label>
-                        <textarea required name="message" rows="4" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-500 focus:bg-black transition-colors resize-none" placeholder="Tell us about your project..."></textarea>
+                        <label htmlFor="project-message" className="block text-xs text-gray-400 font-medium mb-2">Message</label>
+                        <textarea id="project-message" required name="message" rows="4" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-500 focus:bg-black transition-colors resize-none" placeholder="Tell us about your project..."></textarea>
                       </div>
+
+                      <label htmlFor="project-consent" className="flex items-start gap-2.5 text-xs text-gray-400 cursor-pointer">
+                        <input
+                          id="project-consent"
+                          type="checkbox"
+                          checked={projectConsent}
+                          onChange={(e) => {
+                            setProjectConsent(e.target.checked);
+                            if (errorMessage) setErrorMessage("");
+                          }}
+                          className="mt-0.5 accent-yellow-500 shrink-0"
+                        />
+                        <span>I agree to be contacted by Bizleap INC regarding this business project inquiry.</span>
+                      </label>
 
                       <div className="pt-4 mt-auto">
                         <button type="submit" disabled={status !== 'idle'} className="w-full py-4 bg-yellow-500 hover:bg-yellow-400 text-black font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed">
@@ -372,35 +562,49 @@ export default function ContactPage() {
                     >
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
-                          <label className="block text-xs text-gray-400 font-medium mb-2">Full Name</label>
-                          <input type="text" name="fullName" required className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-500 focus:bg-black transition-colors" placeholder="Your full name" />
+                          <label htmlFor="career-full-name" className="block text-xs text-gray-400 font-medium mb-2">Full Name</label>
+                          <input id="career-full-name" type="text" name="fullName" autoComplete="name" required className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-500 focus:bg-black transition-colors" placeholder="Your full name" />
                         </div>
                         <div>
-                          <label className="block text-xs text-gray-400 font-medium mb-2">Email Address</label>
-                          <input type="email" name="email" required className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-500 focus:bg-black transition-colors" placeholder="Your email address" />
+                          <label htmlFor="career-email" className="block text-xs text-gray-400 font-medium mb-2">Email Address</label>
+                          <input id="career-email" type="email" name="email" autoComplete="email" required className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-500 focus:bg-black transition-colors" placeholder="Your email address" />
                         </div>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
-                          <label className="block text-xs text-gray-400 font-medium mb-2">Contact No.</label>
-                          <input type="tel" name="phone" required className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-500 focus:bg-black transition-colors" placeholder="Your contact number" />
+                          <label htmlFor="career-phone" className="block text-xs text-gray-400 font-medium mb-2">Contact No.</label>
+                          <input id="career-phone" type="tel" name="phone" autoComplete="tel" required className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-500 focus:bg-black transition-colors" placeholder="Your contact number" />
                         </div>
                         <div>
-                          <label className="block text-xs text-gray-400 font-medium mb-2">Applying For</label>
-                          <input type="text" name="role" required className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-500 focus:bg-black transition-colors" placeholder="e.g. Frontend Developer" />
+                          <label htmlFor="career-role" className="block text-xs text-gray-400 font-medium mb-2">Applying For</label>
+                          <input id="career-role" type="text" name="role" required className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-500 focus:bg-black transition-colors" placeholder="e.g. Frontend Developer" />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-xs text-gray-400 font-medium mb-2">Portfolio URL</label>
-                        <input type="url" name="portfolio" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-500 focus:bg-black transition-colors" placeholder="https://" />
+                        <label htmlFor="career-portfolio" className="block text-xs text-gray-400 font-medium mb-2">Portfolio URL</label>
+                        <input id="career-portfolio" type="url" name="portfolio" autoComplete="url" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-500 focus:bg-black transition-colors" placeholder="https://" />
                       </div>
 
                       <div>
-                        <label className="block text-xs text-gray-400 font-medium mb-2">Cover Letter</label>
-                        <textarea required name="coverLetter" rows="4" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-500 focus:bg-black transition-colors resize-none" placeholder="Briefly tell us why you're a great fit..."></textarea>
+                        <label htmlFor="career-cover-letter" className="block text-xs text-gray-400 font-medium mb-2">Cover Letter</label>
+                        <textarea id="career-cover-letter" required name="coverLetter" rows="4" className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-500 focus:bg-black transition-colors resize-none" placeholder="Briefly tell us why you're a great fit..."></textarea>
                       </div>
+
+                      <label htmlFor="career-consent" className="flex items-start gap-2.5 text-xs text-gray-400 cursor-pointer">
+                        <input
+                          id="career-consent"
+                          type="checkbox"
+                          checked={careerConsent}
+                          onChange={(e) => {
+                            setCareerConsent(e.target.checked);
+                            if (errorMessage) setErrorMessage("");
+                          }}
+                          className="mt-0.5 accent-yellow-500 shrink-0"
+                        />
+                        <span>I agree to have Bizleap INC review my job application and contact details for recruitment purposes.</span>
+                      </label>
 
                       <div className="pt-4 mt-auto">
                         <button type="submit" disabled={status !== 'idle'} className="w-full py-4 bg-yellow-500 hover:bg-yellow-400 text-black font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed">
@@ -490,7 +694,7 @@ export default function ContactPage() {
             </div>
           </section>
         </div>
-      </main>
+      </div>
     </>
   );
 }

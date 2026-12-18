@@ -5,7 +5,10 @@ import AnnouncementBar from "../components/AnnouncementBar";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import FloatingButtons from "../components/FloatingButtons";
+import ConsentBanner from "../components/ConsentBanner";
 import GlobalSchema from "../components/GlobalSchema";
+import { applyConsentToGoogleTags, getConsentState } from "../lib/consent";
+import { trackPageView } from "../lib/analytics";
 import { useEffect, useSyncExternalStore } from "react";
 import Lenis from "lenis";
 import { useRouter } from "next/router";
@@ -76,8 +79,17 @@ export default function App({ Component, pageProps }) {
   };
 
   useEffect(() => {
+    applyConsentToGoogleTags(getConsentState());
+    trackPageView(window.location.pathname || "/");
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
+      const handleReducedRouteChange = (url) => {
+        trackPageView(url);
+      };
+      router.events.on("routeChangeComplete", handleReducedRouteChange);
+      return () => {
+        router.events.off("routeChangeComplete", handleReducedRouteChange);
+      };
     }
 
     const lenis = new Lenis({
@@ -94,7 +106,8 @@ export default function App({ Component, pageProps }) {
 
     rafId = requestAnimationFrame(raf);
 
-    const handleRouteChange = () => {
+    const handleRouteChange = (url) => {
+      trackPageView(url);
       lenis.scrollTo(0, { immediate: true });
     };
 
@@ -168,6 +181,7 @@ export default function App({ Component, pageProps }) {
       </main>
       <Footer />
       <FloatingButtons />
+      <ConsentBanner />
     </div>
   );
 }

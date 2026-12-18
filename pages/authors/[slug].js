@@ -6,6 +6,7 @@ import { ArrowRight, ArrowUpRight, CheckCircle, ChevronLeft, Globe, Home, MapPin
 import { AUTHORS_DATA } from "../../data/authorsData";
 import { getPublishedBlogs } from "../../data/blogsData";
 import { getPublishedCaseStudies } from "../../data/caseStudiesData";
+import { buildWhatsAppUrl, trackWhatsAppClick } from "../../lib/whatsapp";
 
 function formatProfileLabel(profileUrl) {
   if (/linkedin\.com/i.test(profileUrl)) return "LinkedIn";
@@ -481,8 +482,35 @@ export default function AuthorProfile({ author, authorBlogs = [], authorCaseStud
             )}
           </section>
 
-          {/* Back to Blogs & Team */}
+          {/* Back to Blogs, Team & Direct WhatsApp */}
           <div className="mt-16 flex flex-wrap justify-center gap-4">
+            <a
+              href={buildWhatsAppUrl(
+                author.id === "indrajit-kshirsagar"
+                  ? "seo"
+                  : author.id === "praveer-tarudkar"
+                  ? "meta_ads"
+                  : "digital_marketing"
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackWhatsAppClick({
+                  page_path: `/authors/${author.id}`,
+                  service:
+                    author.id === "indrajit-kshirsagar"
+                      ? "seo"
+                      : author.id === "praveer-tarudkar"
+                      ? "meta_ads"
+                      : "digital_marketing",
+                  cta_location: "author_profile",
+                  branch: "nagpur",
+                })
+              }
+              className="flex items-center gap-2 px-6 py-3 rounded-full bg-yellow-400 hover:bg-yellow-300 text-black font-bold uppercase tracking-widest text-sm transition-colors"
+            >
+              Chat with Our Team <ArrowRight className="w-4 h-4" />
+            </a>
             <Link
               href="/team"
               className="flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 text-neutral-300 hover:border-yellow-400 hover:text-yellow-400 hover:bg-yellow-400/5 transition-all font-bold uppercase tracking-widest text-sm"

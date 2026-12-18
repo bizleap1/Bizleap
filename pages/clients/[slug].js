@@ -52,6 +52,29 @@ export default function ClientCaseStudy({ client }) {
           content={`Case study and project overview for ${client.name} by Bizleap.`}
           key="twitter:description"
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "CreativeWork",
+              "@id": `https://www.bizleap.in/clients/${client.slug}#creativework`,
+              url: `https://www.bizleap.in/clients/${client.slug}`,
+              name: pageTitle,
+              description: client.tagline || client.overview || `Case study and project overview for ${client.name} by Bizleap.`,
+              ...(client.image ? { image: client.image.startsWith("http") ? client.image : `https://www.bizleap.in${client.image}` } : {}),
+              creator: { "@id": "https://www.bizleap.in/#organization" },
+              breadcrumb: {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: "Home", item: "https://www.bizleap.in/" },
+                  { "@type": "ListItem", position: 2, name: "Work", item: "https://www.bizleap.in/work" },
+                  { "@type": "ListItem", position: 3, name: client.name, item: `https://www.bizleap.in/clients/${client.slug}` },
+                ],
+              },
+            }),
+          }}
+        />
       </Head>
       <div className="w-full min-h-screen bg-white text-black">
         {/* Hero Section */}

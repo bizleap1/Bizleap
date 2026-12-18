@@ -81,11 +81,7 @@ export default function About() {
                 ]
               },
               "mainEntity": {
-                "@type": "Organization",
-                "name": "Bizleap",
-                "foundingDate": "2020",
-                "numberOfEmployees": { "@type": "QuantitativeValue", "value": 30 },
-                "description": "Bizleap is a full-service digital agency with 200+ projects completed across branding, SEO, social media, and web design."
+                "@id": "https://www.bizleap.in/#organization"
               }
             })
           }}

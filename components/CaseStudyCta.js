@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { FiArrowRight, FiMail, FiPhone } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 import { CASE_STUDY_CTA } from "../data/caseStudiesData";
+import { buildWhatsAppUrl, trackWhatsAppClick } from "../lib/whatsapp";
 
 /**
  * Shared Call-to-Action banner for the Case Studies hub and detail pages.
  */
-export default function CaseStudyCta({ className = "mt-14" }) {
+export default function CaseStudyCta({ className = "mt-14", pagePath = "/case-studies" }) {
+  const whatsappHref = buildWhatsAppUrl("case_studies");
   return (
     <section
       className={`${className} p-7 sm:p-10 rounded-3xl bg-gradient-to-br from-[#0F1218] to-[#090B10] border border-[#FFC000]/25`}
@@ -21,7 +24,24 @@ export default function CaseStudyCta({ className = "mt-14" }) {
           {CASE_STUDY_CTA.description}
         </p>
 
-        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3.5 sm:gap-5">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3.5 sm:gap-4">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              trackWhatsAppClick({
+                page_path: pagePath,
+                service: "case_studies",
+                cta_location: "case_study_cta_band",
+              })
+            }
+            className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-black font-bold text-sm transition-colors"
+          >
+            <FaWhatsapp className="w-4 h-4 shrink-0" />
+            <span>Discuss Your Ad Strategy on WhatsApp</span>
+          </a>
+
           <a
             href={CASE_STUDY_CTA.phoneHref}
             className="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-[#FFC000] text-black font-semibold text-sm hover:bg-[#ffce3a] transition-colors"
@@ -42,7 +62,7 @@ export default function CaseStudyCta({ className = "mt-14" }) {
             href="/contact"
             className="inline-flex items-center gap-2 text-sm font-semibold text-gray-300 hover:text-[#FFC000] transition-colors px-2 py-2"
           >
-            <span>Book an audit online</span>
+            <span>All contact options</span>
             <FiArrowRight className="w-4 h-4" />
           </Link>
         </div>

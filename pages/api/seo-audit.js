@@ -3,7 +3,7 @@ import { checkRateLimit, getClientIp } from "../../lib/seoAudit/rateLimit";
 import { runOnPageAudit } from "../../lib/seoAudit/onPageAnalyzer";
 import { runPageSpeedAudit } from "../../lib/seoAudit/lighthouseMapper";
 import { recordLeadInExcel } from "../../lib/seoAudit/excelStore";
-import { saveLeadToSupabase } from "../../lib/seoAudit/supabase";
+import { processLeadIntake } from "../../lib/leads/leadStore";
 
 export const config = {
   api: {
@@ -30,94 +30,6 @@ function sanitizeIndianPhone(rawPhone) {
   return cleaned;
 }
 
-async function saveLeadToWebhook({ name, email, phone, website, seoScore = null, perfScore = null }) {
-  const webhookUrl = process.env.LEADS_WEBHOOK_URL;
-  const webhookSecret = process.env.LEADS_WEBHOOK_SECRET;
-
-  if (!webhookUrl) {
-    console.warn("[SEO Audit] LEADS_WEBHOOK_URL is not set; skipping lead webhook.");
-    return false;
-  }
-
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 10000);
-
-  try {
-    const payload = {
-      secret: webhookSecret || "",
-      name,
-      email,
-      phone: `+91${phone}`,
-      website,
-      seoScore,
-      perfScore,
-      submittedAt: new Date().toISOString(),
-    };
-
-    const res = await fetch(webhookUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
-      redirect: "follow",
-      signal: controller.signal,
-    });
-
-    if (!res.ok) {
-      const body = await res.text().catch(() => "");
-      console.error(`[SEO Audit] Lead webhook failed (${res.status}):`, body.slice(0, 300));
-      return false;
-    }
-
-    return true;
-  } catch (err) {
-    console.error("[SEO Audit] Error saving lead to webhook:", err?.message || err);
-    return false;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-async function sendEmailNotification({ name, email, phone, website, seoScore = null, perfScore = null, status = "Completed" }) {
-  try {
-    const payload = {
-      _subject: typeof seoScore === "number"
-        ? `📊 SEO Audit Results: ${name} (${website}) - SEO: ${seoScore}/100, Perf: ${perfScore}/100`
-        : `🎯 New Free SEO Audit Lead: ${name} (${website})`,
-      _captcha: "false",
-      _template: "table",
-      _replyto: email,
-      "Lead Source": "Free SEO Audit Tool (bizleap.in/free-seo-audit)",
-      "Full Name": name,
-      "Email Address": email,
-      "Phone Number": `+91 ${phone}`,
-      "Website Audited": website,
-      "Audit Status": status,
-      "Mobile SEO Score": typeof seoScore === "number" ? `${seoScore}/100` : "Pending / Manual Review",
-      "Mobile Performance Score": typeof perfScore === "number" ? `${perfScore}/100` : "Pending / Manual Review",
-      "Submitted At (IST)": new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
-    };
-
-    const res = await fetch("https://formsubmit.co/ajax/bizleapinc@gmail.com", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json",
-        "Origin": "https://www.bizleap.in",
-        "Referer": "https://www.bizleap.in/free-seo-audit",
-      },
-      body: JSON.stringify(payload),
-    });
-
-    const data = await res.json().catch(() => ({}));
-    return data;
-  } catch (err) {
-    console.error("[SEO Audit] Error sending email notification:", err?.message || err);
-    return null;
-  }
-}
-
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -125,7 +37,7 @@ export default async function handler(req, res) {
   }
 
   // 1. Validate inputs server-side
-  const { url: rawUrl, name: rawName, email: rawEmail, phone: rawPhone } = req.body || {};
+  const { url: rawUrl, name: rawName, email: rawEmail, phone: rawPhone, consent, requestId } = req.body || {};
 
   const name = typeof rawName === "string" ? rawName.trim() : "";
   const email = typeof rawEmail === "string" ? rawEmail.trim().toLowerCase() : "";
@@ -187,7 +99,7 @@ export default async function handler(req, res) {
     console.error("[SEO Audit] PageSpeed audit fallback:", err?.message || err);
   }
 
-  // If both failed (e.g. target website is completely unreachable), return graceful manual-audit message
+  // If both failed (e.g. target website is completely unreachable), attempt authoritative persistence cleanly
   if (!psiData && !onPageData) {
     recordLeadInExcel({
       name,
@@ -199,41 +111,29 @@ export default async function handler(req, res) {
       status: "Manual Audit Required",
     });
 
-    saveLeadToSupabase({
+    const manualIntake = await processLeadIntake({
+      requestId,
+      inquiryType: "seo_audit_enquiry",
       name,
       email,
       phone,
       website: finalUrl,
       seoScore: null,
       perfScore: null,
+      consent: consent !== false,
+      sourcePage: "/free-seo-audit",
       status: "Manual Audit Required",
-    }).catch(() => {});
-
-    await sendEmailNotification({
-      name,
-      email,
-      phone,
-      website: finalUrl,
-      seoScore: null,
-      perfScore: null,
-      status: "Manual Audit Required (Site unreachable)",
-    });
-
-    await saveLeadToWebhook({
-      name,
-      email,
-      phone,
-      website: finalUrl,
-      seoScore: null,
-      perfScore: null,
     });
 
     return res.status(502).json({
       code: "AUDIT_FAILED",
-      leadSaved: true,
+      leadSaved: manualIntake.leadSaved,
+      notificationSent: manualIntake.notificationSent,
+      idempotentDuplicate: manualIntake.idempotentDuplicate || false,
       url: finalUrl,
-      error:
-        "We couldn't connect to this website. Our team has received your request and will send you a manual audit shortly.",
+      error: manualIntake.leadSaved
+        ? "We couldn't connect to this website. Our team has received your request and will send you a manual audit shortly."
+        : "We couldn't connect to this website and automated lead storage is unavailable. Please call +91 93071 98119 or WhatsApp +91 93071 98119 directly.",
     });
   }
 
@@ -274,7 +174,7 @@ export default async function handler(req, res) {
     else warningCount += 1;
   }
 
-  // Record lead in backend Excel sheet
+  // Record local spreadsheet backup copy + await centralized durable storage with single deduplicated notification
   recordLeadInExcel({
     name,
     email,
@@ -285,43 +185,27 @@ export default async function handler(req, res) {
     status: "Completed",
   });
 
-  // Save to Supabase database (if configured)
-  saveLeadToSupabase({
+  const intakeResult = await processLeadIntake({
+    requestId,
+    inquiryType: "seo_audit_enquiry",
     name,
     email,
     phone,
     website: finalUrl,
     seoScore: headlineScores.seo,
     perfScore: headlineScores.performance,
+    consent: consent !== false,
+    sourcePage: "/free-seo-audit",
     status: "Completed",
-  }).catch(() => {});
-
-  // Send email alert to bizleapinc@gmail.com
-  await sendEmailNotification({
-    name,
-    email,
-    phone,
-    website: finalUrl,
-    seoScore: headlineScores.seo,
-    perfScore: headlineScores.performance,
-    status: "Completed",
-  });
-
-  // Save lead with audit scores BEFORE returning response (single clean webhook POST)
-  const leadSaved = await saveLeadToWebhook({
-    name,
-    email,
-    phone,
-    website: finalUrl,
-    seoScore: headlineScores.seo,
-    perfScore: headlineScores.performance,
   });
 
   return res.status(200).json({
     url: finalUrl,
     preparedFor: name,
     generatedAt: new Date().toISOString(),
-    leadSaved,
+    leadSaved: intakeResult.leadSaved,
+    notificationSent: intakeResult.notificationSent,
+    idempotentDuplicate: intakeResult.idempotentDuplicate || false,
     scores: headlineScores,
     scoresByDevice: psiData.scores,
     summary: {

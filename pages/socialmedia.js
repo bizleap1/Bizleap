@@ -8,6 +8,7 @@ import Link from "next/link"
 import { FiArrowRight, FiArrowUpRight, FiPlay, FiLayers, FiX, FiEye } from "react-icons/fi"
 import { FaInstagram, FaFacebookF, FaLinkedinIn, FaYoutube } from "react-icons/fa6"
 import { Code2, Palette, Search, Settings } from "lucide-react"
+import { buildWhatsAppUrl, trackWhatsAppClick } from "../lib/whatsapp"
 
 // ------------------- Scroll Reveal Component (SSR-visible) -------------------
 function ScrollReveal({ children, className = "" }) {
@@ -379,13 +380,22 @@ export default function SocialMediaMarketingService() {
 
               <ScrollReveal delay={0.3}>
                 <div className="flex flex-wrap items-center gap-5 sm:gap-6 font-sans">
-                  <Link
-                    href="/contact"
+                  <a
+                    href={buildWhatsAppUrl("social_media")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackWhatsAppClick({
+                        page_path: "/socialmedia",
+                        service: "social_media",
+                        cta_location: "hero",
+                      })
+                    }
                     className="inline-flex items-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 bg-[#FFC000] hover:bg-[#ffcd2b] text-black font-semibold text-sm sm:text-base rounded-md transition-all duration-300 shadow-lg shadow-yellow-500/10 hover:shadow-yellow-500/25 hover:-translate-y-0.5"
                   >
                     Plan my social strategy
                     <FiArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
-                  </Link>
+                  </a>
 
                   <Link
                     href="/work"
@@ -627,13 +637,22 @@ export default function SocialMediaMarketingService() {
                 <span className="font-sans text-xs sm:text-sm text-gray-400 tracking-wider text-center sm:text-left">
                   One team. Every social touchpoint.
                 </span>
-                <Link
-                  href="/contact"
+                <a
+                  href={buildWhatsAppUrl("social_media")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackWhatsAppClick({
+                      page_path: "/socialmedia",
+                      service: "social_media",
+                      cta_location: "mid_band",
+                    })
+                  }
                   className="inline-flex items-center gap-2 px-7 sm:px-8 py-3.5 bg-[#FFC000] hover:bg-[#ffcd2b] text-black font-semibold text-sm sm:text-base rounded-md transition-all duration-300 shadow-lg shadow-yellow-500/10 hover:shadow-yellow-500/25 hover:-translate-y-0.5 cursor-pointer w-full sm:w-auto justify-center"
                 >
                   Plan my social strategy
                   <FiArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
-                </Link>
+                </a>
               </div>
             </ScrollReveal>
 
@@ -831,13 +850,22 @@ export default function SocialMediaMarketingService() {
                   <p className="font-sans text-gray-400 text-sm sm:text-base">
                     Eight formats. One consistent brand voice.
                   </p>
-                  <Link
-                    href="/contact"
+                  <a
+                    href={buildWhatsAppUrl("social_media")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackWhatsAppClick({
+                        page_path: "/socialmedia",
+                        service: "social_media",
+                        cta_location: "bottom_band",
+                      })
+                    }
                     className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full border border-white/20 hover:border-[#FFC000] text-white hover:text-[#FFC000] text-xs sm:text-sm font-medium transition-all duration-300 hover:shadow-lg hover:shadow-yellow-500/10 cursor-pointer"
                   >
                     Plan your content
                     <FiArrowUpRight className="w-4 h-4 stroke-[2.5]" />
-                  </Link>
+                  </a>
                 </div>
               </ScrollReveal>
             </div>

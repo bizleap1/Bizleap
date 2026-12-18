@@ -4,7 +4,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FaInstagram, FaLinkedin, FaXTwitter, FaYoutube } from 'react-icons/fa6';
+import { setConsentModalOpen } from '../lib/consent';
 import { SEO_LANDING_PAGES } from '../data/seoLandingPages';
+import { getWhatsAppContextForPath, trackWhatsAppClick, WHATSAPP_NUMBER_DISPLAY } from '../lib/whatsapp';
 
 const companyLinks = [
   { name: "Home", href: "/" },
@@ -30,6 +32,7 @@ const services = [
 const Footer = () => {
   const router = useRouter();
   const isContactPage = router.pathname === '/contact';
+  const waContext = getWhatsAppContextForPath(router.asPath || router.pathname || '/');
 
   return (
     <footer className="relative bg-[#050505] text-gray-400 overflow-hidden print:hidden">
@@ -52,8 +55,22 @@ const Footer = () => {
             </p>
           </div>
           <div className="flex flex-col sm:flex-row w-full sm:w-auto gap-4">
-            <Link href="/contact" className="px-8 py-4 bg-yellow-500 hover:bg-yellow-400 text-black font-bold rounded-full text-sm tracking-wide transition-all duration-300 text-center w-full sm:w-auto">
-              Start a Project →
+            <a
+              href={waContext.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackWhatsAppClick({
+                  ...waContext,
+                  cta_location: 'footer_cta',
+                })
+              }
+              className="px-8 py-4 bg-yellow-500 hover:bg-yellow-400 text-black font-bold rounded-full text-sm tracking-wide transition-all duration-300 text-center w-full sm:w-auto"
+            >
+              Discuss Your Project →
+            </a>
+            <Link href="/contact" className="px-8 py-4 border border-white/20 hover:border-yellow-500 text-white hover:text-yellow-400 font-semibold rounded-full text-sm tracking-wide transition-all duration-300 text-center w-full sm:w-auto">
+              Contact Options
             </Link>
           </div>
         </div>
@@ -96,8 +113,22 @@ const Footer = () => {
                 </a>
               ))}
             </div>
-            <div className="pt-2">
-               <a href="mailto:bizleapinc@gmail.com" className="text-sm font-medium text-gray-400 hover:text-[#E5A900] transition-colors">
+            <div className="pt-2 flex flex-col gap-2">
+               <a
+                 href={waContext.href}
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 onClick={() =>
+                   trackWhatsAppClick({
+                     ...waContext,
+                     cta_location: 'footer_brand_column',
+                   })
+                 }
+                 className="text-sm font-medium text-yellow-400 hover:text-yellow-300 transition-colors w-fit"
+               >
+                  WhatsApp: {WHATSAPP_NUMBER_DISPLAY}
+               </a>
+               <a href="mailto:bizleapinc@gmail.com" className="text-sm font-medium text-gray-400 hover:text-[#E5A900] transition-colors w-fit">
                   bizleapinc@gmail.com
                </a>
             </div>
@@ -173,7 +204,13 @@ const Footer = () => {
           <div className="flex gap-6 text-xs text-gray-600 uppercase tracking-widest">
             <Link href="#" className="hover:text-gray-300 transition-colors">Privacy</Link>
             <Link href="#" className="hover:text-gray-300 transition-colors">Terms</Link>
-            <Link href="#" className="hover:text-gray-300 transition-colors">Cookies</Link>
+            <button
+              type="button"
+              onClick={() => setConsentModalOpen(true)}
+              className="hover:text-gray-300 transition-colors uppercase tracking-widest focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC000] rounded"
+            >
+              Cookies
+            </button>
           </div>
           <p className="text-xs text-gray-600">
             Crafted with ♥ by <span className="text-yellow-500 font-semibold">BizLeap</span>

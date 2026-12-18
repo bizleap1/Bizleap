@@ -10,6 +10,7 @@ const inter = Inter({ subsets: ['latin'], weight: ['300', '400', '500', '600'] }
 
 import { getPublishedBlogs } from "../data/blogsData";
 import { getAuthorSlug } from "../data/authorsData";
+import { buildWhatsAppUrl, trackWhatsAppClick } from "../lib/whatsapp";
 
 const CATEGORIES = ["All", "AI & Tech", "Web Design", "SEO & Audits", "Marketing"];
 
@@ -214,6 +215,34 @@ export default function BlogsPage() {
                 ))}
               </div>
             )}
+
+            {/* Direct WhatsApp Consultation CTA */}
+            <div className="mt-16 p-8 rounded-2xl bg-[#0B0D12] border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">
+              <div>
+                <h2 className={`text-2xl font-bold text-white mb-1 ${playfair.className}`}>
+                  Have questions about applying these strategies?
+                </h2>
+                <p className="text-sm text-neutral-400">
+                  Chat directly with Bizleap&apos;s team on WhatsApp with a single tap.
+                </p>
+              </div>
+              <a
+                href={buildWhatsAppUrl("content")}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackWhatsAppClick({
+                    page_path: "/blogs",
+                    service: "content",
+                    cta_location: "blogs_index_bottom",
+                  })
+                }
+                className="px-6 py-3.5 rounded-full bg-yellow-400 hover:bg-yellow-300 text-black font-bold text-sm inline-flex items-center gap-2 shrink-0 transition-colors"
+              >
+                <span>Chat with Our Team</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
           </motion.div>
         </AnimatePresence>
       </main>

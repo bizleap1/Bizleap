@@ -47,7 +47,7 @@ export default function FAQSection() {
                   type="button"
                   onClick={() => toggleFAQ(index)}
                   aria-expanded={isActive}
-                  className="w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none"
+                  className="w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5A900] focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-sm"
                 >
                   <span className={`text-lg md:text-xl text-white/90 ${inter.className}`}>
                     {faq.question}

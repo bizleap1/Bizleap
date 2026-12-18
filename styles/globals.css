@@ -95,8 +95,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .announcement-arrow-pulse {
-    animation: none;
+  .announcement-arrow-pulse,
+  .animate-scroll-left,
+  .animate-scroll-right {
+    animation: none !important;
   }
 }
 

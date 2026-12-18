@@ -6,6 +6,7 @@ import Head from "next/head";
 import { motion } from "framer-motion";
 import { Playfair_Display, Inter } from "next/font/google";
 import { SERVICES_DATA } from "../components/Services";
+import { buildWhatsAppUrl, trackWhatsAppClick } from "../lib/whatsapp";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -75,6 +76,39 @@ export default function ServicesPage() {
           name="twitter:description"
           content="Explore Bizleap's full-stack services in Nagpur and Maharashtra: technical SEO, Meta & Google Ads, custom websites, brand identity design, and AI automation."
           key="twitter:description"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "CollectionPage",
+              "@id": "https://www.bizleap.in/services#webpage",
+              url: "https://www.bizleap.in/services",
+              name: "Digital Marketing & Technology Services | Bizleap",
+              description: "Explore Bizleap's full-stack services in Nagpur and Maharashtra: technical SEO, Meta & Google Ads, custom websites, brand identity design, and AI automation.",
+              isPartOf: { "@id": "https://www.bizleap.in/#website" },
+              about: { "@id": "https://www.bizleap.in/#organization" },
+              breadcrumb: {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: "Home", item: "https://www.bizleap.in/" },
+                  { "@type": "ListItem", position: 2, name: "Services", item: "https://www.bizleap.in/services" },
+                ],
+              },
+              mainEntity: {
+                "@type": "ItemList",
+                name: "Bizleap Core Service Categories",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: "SEO & Website Audits", url: "https://www.bizleap.in/seowebsite" },
+                  { "@type": "ListItem", position: 2, name: "Social Media Marketing", url: "https://www.bizleap.in/socialmedia" },
+                  { "@type": "ListItem", position: 3, name: "UI/UX & Web Design", url: "https://www.bizleap.in/webdesign" },
+                  { "@type": "ListItem", position: 4, name: "Brand Identity Design", url: "https://www.bizleap.in/brandidentity" },
+                  { "@type": "ListItem", position: 5, name: "AI Services & Automation", url: "https://www.bizleap.in/aiservices" },
+                ],
+              },
+            }),
+          }}
         />
       </Head>
 
@@ -291,6 +325,21 @@ export default function ServicesPage() {
               </p>
             </div>
             <div className="flex flex-wrap gap-2.5">
+              <a
+                href={buildWhatsAppUrl("digital_marketing")}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackWhatsAppClick({
+                    page_path: "/services",
+                    service: "digital_marketing",
+                    cta_location: "services_bottom_cta",
+                  })
+                }
+                className="px-4 py-2 rounded-full bg-[#FFC000] hover:bg-[#ffcf33] text-black text-xs sm:text-sm font-semibold transition-colors"
+              >
+                Discuss Your Project on WhatsApp
+              </a>
               {[
                 { label: "Nagpur Agency Hub", href: "/digital-marketing-agency-in-nagpur" },
                 { label: "Maharashtra Hub", href: "/best-digital-marketing-agency-in-maharashtra" },

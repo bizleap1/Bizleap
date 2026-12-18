@@ -5,6 +5,7 @@ import Head from "next/head"
 import Image from "next/image"
 import Link from "next/link"
 import ExploreMoreSolutions from "../components/ExploreMoreSolutions"
+import { buildWhatsAppUrl, trackWhatsAppClick } from "../lib/whatsapp"
 import { FiArrowRight, FiSmartphone, FiLayout, FiUsers, FiZap, FiChevronLeft, FiChevronRight } from "react-icons/fi"
 
 // ------------------- SSR-Visible Section Wrapper -------------------
@@ -390,13 +391,22 @@ export default function WebDesignService() {
 
               <ScrollReveal delay={0.3}>
                 <div className="flex flex-wrap items-center gap-4 sm:gap-5 mb-10 sm:mb-12 font-sans">
-                  <Link
-                    href="/contact"
+                  <a
+                    href={buildWhatsAppUrl("web_development")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackWhatsAppClick({
+                        page_path: "/webdesign",
+                        service: "web_development",
+                        cta_location: "hero",
+                      })
+                    }
                     className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#FFC000] hover:bg-[#ffcd2b] text-black font-semibold text-sm sm:text-base rounded-md transition-all duration-300 shadow-lg shadow-yellow-500/10 hover:shadow-yellow-500/25 hover:-translate-y-0.5"
                   >
-                    <span>Start your project</span>
+                    <span>Discuss Your Project</span>
                     <FiArrowRight className="w-4 h-4 stroke-[2.5]" />
-                  </Link>
+                  </a>
 
                   <Link
                     href="#portfolio"

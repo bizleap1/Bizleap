@@ -1,31 +1,9 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-
-function formatMessage(text) {
-  let formatted = text;
-  
-  // Parse markdown links: [text](url)
-  formatted = formatted.replace(
-    /\[([^\]]+)\]\s*\((https?:\/\/[^\s\)]+)\)/g,
-    '<a href="$2" target="_blank" rel="noopener noreferrer" class="bizleap-link" style="text-decoration: underline; color: inherit; font-weight: 600; transition: opacity 0.2s;">$1</a>'
-  );
-  
-  // Parse raw URLs avoiding ones inside already parsed <a> tags
-  formatted = formatted.replace(
-    /(<a\b[^>]*>.*?<\/a>)|(https?:\/\/[^\s<)\]]+)/gi,
-    (match, aTag, rawUrl) => {
-      if (aTag) return aTag;
-      return `<a href="${rawUrl}" target="_blank" rel="noopener noreferrer" class="bizleap-link" style="text-decoration: underline; color: inherit; font-weight: 600; transition: opacity 0.2s;">${rawUrl}</a>`;
-    }
-  );
-
-  // Parse bold and newlines
-  formatted = formatted.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
-  formatted = formatted.replace(/\n/g, "<br/>");
-  
-  return formatted;
-}
+import { useState, useRef, useEffect, Fragment } from "react";
+import { parseSafeMessageLines } from "../lib/chatbot/safeMessage";
+import { trackEvent } from "../lib/analytics";
+import { buildWhatsAppUrl, trackWhatsAppClick, WHATSAPP_NUMBER_DISPLAY } from "../lib/whatsapp";
 
 const QUICK_CHIPS = [
   { label: "🎨 What are your services?", msg: "What services does Bizleap offer?" },
@@ -48,18 +26,48 @@ function TypingDots() {
 
 function Message({ role, text }) {
   const isUser = role === "user";
+  const lines = parseSafeMessageLines(text);
   return (
     <div style={{ ...styles.msgRow, justifyContent: isUser ? "flex-end" : "flex-start" }}>
       {!isUser && <div style={styles.botAvatar}>B</div>}
       <div
+        data-clarity-mask="true"
         style={{
           ...styles.bubble,
           ...(isUser ? styles.userBubble : styles.botBubble),
         }}
-        dangerouslySetInnerHTML={{
-          __html: formatMessage(text),
-        }}
-      />
+      >
+        {lines.map((segments, lineIdx) => (
+          <Fragment key={lineIdx}>
+            {lineIdx > 0 && <br />}
+            {segments.map((seg, segIdx) => {
+              if (seg.type === "bold") {
+                return <strong key={segIdx}>{seg.content}</strong>;
+              }
+              if (seg.type === "link") {
+                return (
+                  <a
+                    key={segIdx}
+                    href={seg.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bizleap-link"
+                    style={{
+                      textDecoration: "underline",
+                      color: "inherit",
+                      fontWeight: 600,
+                      transition: "opacity 0.2s",
+                    }}
+                  >
+                    {seg.label}
+                  </a>
+                );
+              }
+              return <Fragment key={segIdx}>{seg.content}</Fragment>;
+            })}
+          </Fragment>
+        ))}
+      </div>
       {isUser && <div style={styles.userAvatar}>Y</div>}
     </div>
   );
@@ -235,7 +243,7 @@ export default function BizleapChatbot() {
     } catch {
       setMessages((prev) => [
         ...prev,
-        { role: "assistant", text: "⚠️ Connection issue. Please WhatsApp us at: **+91 8128121004**" },
+        { role: "assistant", text: `⚠️ Connection issue. Please WhatsApp us at: **${WHATSAPP_NUMBER_DISPLAY}** (${buildWhatsAppUrl("digital_marketing")})` },
       ]);
     } finally {
       setIsLoading(false);
@@ -260,6 +268,7 @@ export default function BizleapChatbot() {
             setShowTooltip(false);
             setIsOpen(true);
             setShowChips(true);
+            trackEvent("chatbot_opened", { source: "tooltip" });
             if (!hasFiredConfetti && window.confetti) {
               window.confetti({
                 particleCount: 150,
@@ -295,6 +304,7 @@ export default function BizleapChatbot() {
           onClick={() => {
             setIsOpen(true);
             setShowChips(true);
+            trackEvent("chatbot_opened", { source: "fab" });
             if (!hasFiredConfetti && window.confetti) {
               window.confetti({
                 particleCount: 100,
@@ -318,6 +328,7 @@ export default function BizleapChatbot() {
       {/* Chat Panel */}
       <div
         ref={chatPanelRef}
+        data-clarity-mask="true"
         style={{
           ...styles.panel,
           opacity: isOpen ? 1 : 0,
@@ -491,7 +502,22 @@ export default function BizleapChatbot() {
         )}
 
         {/* Footer */}
-        <div style={styles.footer}>
+        <div style={{ ...styles.footer, display: "flex", justifyContent: "space-between", alignItems: "center", paddingInline: "16px" }}>
+          <a
+            href={buildWhatsAppUrl("digital_marketing")}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              trackWhatsAppClick({
+                page_path: typeof window !== "undefined" ? window.location.pathname : "/",
+                service: "digital_marketing",
+                cta_location: "chatbot_footer",
+              })
+            }
+            style={{ ...styles.footerLink, color: "#4ade80", fontWeight: 600 }}
+          >
+            WhatsApp {WHATSAPP_NUMBER_DISPLAY}
+          </a>
           <a href="https://www.bizleap.in" target="_blank" rel="noreferrer" style={styles.footerLink}>
             Powered by Bizleap AI
           </a>

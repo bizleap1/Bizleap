@@ -17,6 +17,7 @@ import {
 import { FaWhatsapp } from "react-icons/fa";
 import SeoAuditReport from "../components/SeoAuditReport";
 import { trackEvent } from "../lib/analytics";
+import { buildWhatsAppUrl, trackWhatsAppClick } from "../lib/whatsapp";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -119,6 +120,7 @@ export default function FreeSeoAuditPage() {
   const [errorState, setErrorState] = useState(null); // { code, message, url }
 
   const reportTrackedRef = useRef(false);
+  const requestIdRef = useRef("");
 
   // Rotate loading messages while auditing
   useEffect(() => {
@@ -143,7 +145,6 @@ export default function FreeSeoAuditPage() {
     if (step === 4 && report && !reportTrackedRef.current) {
       reportTrackedRef.current = true;
       trackEvent("seo_audit_report_viewed", {
-        website: report.url,
         seo_score: report.scores?.seo ?? undefined,
         perf_score: report.scores?.performance ?? undefined,
         critical_issues: report.summary?.criticalCount ?? 0,
@@ -194,51 +195,28 @@ export default function FreeSeoAuditPage() {
     setFormErrors({});
     setErrorState(null);
     reportTrackedRef.current = false;
-
-    trackEvent("seo_audit_lead_submitted", {
-      website: normalizedUrl,
-    });
+    if (!requestIdRef.current) {
+      requestIdRef.current =
+        typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+          ? crypto.randomUUID()
+          : `audit_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+    }
 
     setLoadingMsgIndex(0);
     setProgressPct(12);
     setStep(3);
-
-    // Send immediate lead capture alert directly to bizleapinc@gmail.com
-    try {
-      const emailPayload = {
-        _subject: `🎯 New Free SEO Audit Inquiry: ${trimmedName} (${normalizedUrl})`,
-        _captcha: "false",
-        _template: "table",
-        _replyto: trimmedEmail,
-        "Lead Source": "Free SEO Audit Tool (Instant Capture)",
-        "Full Name": trimmedName,
-        "Phone Number": `+91 ${cleanedPhone}`,
-        "Email Address": trimmedEmail,
-        "Website Audited": normalizedUrl,
-        "Submitted At (IST)": new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
-      };
-
-      fetch("https://formsubmit.co/ajax/bizleapinc@gmail.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json",
-        },
-        body: JSON.stringify(emailPayload),
-      }).catch((err) => console.warn("[Client Lead Capture] Non-blocking submit error:", err));
-    } catch (e) {
-      console.warn("[Client Lead Capture] Failed to dispatch client email:", e);
-    }
 
     try {
       const res = await fetch("/api/seo-audit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          requestId: requestIdRef.current,
           url: normalizedUrl,
           name: trimmedName,
           email: trimmedEmail,
           phone: cleanedPhone,
+          consent: true,
         }),
       });
 
@@ -251,6 +229,18 @@ export default function FreeSeoAuditPage() {
           return;
         }
 
+        if (data?.leadSaved === true && !data?.idempotentDuplicate) {
+          trackEvent(
+            "generate_lead",
+            {
+              inquiry_type: "seo_audit_enquiry",
+              source_page: "/free-seo-audit",
+              lead_status: "manual_review",
+            },
+            { eventId: requestIdRef.current }
+          );
+        }
+
         setErrorState({
           code: data.code || (res.status === 429 ? "RATE_LIMIT" : "AUDIT_FAILED"),
           message:
@@ -261,6 +251,20 @@ export default function FreeSeoAuditPage() {
         setStep("error");
         return;
       }
+
+      if (data?.leadSaved === true && !data?.idempotentDuplicate) {
+        trackEvent(
+          "generate_lead",
+          {
+            inquiry_type: "seo_audit_enquiry",
+            source_page: "/free-seo-audit",
+            lead_status: "completed",
+          },
+          { eventId: requestIdRef.current }
+        );
+      }
+
+      requestIdRef.current = "";
 
       setProgressPct(100);
       setReport(data);
@@ -288,6 +292,7 @@ export default function FreeSeoAuditPage() {
     setReport(null);
     setErrorState(null);
     reportTrackedRef.current = false;
+    requestIdRef.current = "";
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -295,14 +300,11 @@ export default function FreeSeoAuditPage() {
 
   const activeProgressStep = step === 4 || step === "error" ? 3 : step;
 
-  const errorWhatsappHref = `https://wa.me/917097095152?text=${encodeURIComponent(
-    `Hi Bizleap, I requested a free SEO audit for ${errorState?.url || normalizedUrl || "my website"}`
-  )}`;
+  const auditWhatsappHref = buildWhatsAppUrl("free_seo_audit");
 
   const handleErrorCallClick = (phoneLabel) => {
     trackEvent("cta_call_clicked", {
       phone: phoneLabel,
-      audited_url: errorState?.url || normalizedUrl,
       source: "seo_audit_error",
     });
   };
@@ -356,9 +358,7 @@ export default function FreeSeoAuditPage() {
                 priceCurrency: "INR",
               },
               provider: {
-                "@type": "Organization",
-                name: "Bizleap",
-                url: "https://www.bizleap.in",
+                "@id": "https://www.bizleap.in/#organization",
               },
             }),
           }}
@@ -372,7 +372,7 @@ export default function FreeSeoAuditPage() {
           {/* Progress Indicator (shown during Steps 1–3) */}
           {step !== 4 && (
             <nav aria-label="Audit progress" className="max-w-xl mx-auto mb-10 print:hidden">
-              <ol className="flex items-center justify-between gap-2">
+              <ol className="flex items-center justify-between gap-1 sm:gap-2">
                 {[
                   { num: 1, label: "Website URL" },
                   { num: 2, label: "Your Details" },
@@ -381,11 +381,11 @@ export default function FreeSeoAuditPage() {
                   const isCompleted = activeProgressStep > item.num;
                   const isCurrent = activeProgressStep === item.num;
                   return (
-                    <li key={item.num} className="flex items-center flex-1 last:flex-none">
-                      <div className="flex items-center gap-2.5">
+                    <li key={item.num} className="flex items-center flex-1 last:flex-none min-w-0">
+                      <div className="flex flex-col sm:flex-row items-center gap-1 sm:gap-2.5 text-center sm:text-left">
                         <span
                           aria-current={isCurrent ? "step" : undefined}
-                          className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold border transition-colors shrink-0 ${
+                          className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs font-bold border transition-colors shrink-0 ${
                             isCompleted
                               ? "bg-[#FFD600] border-[#FFD600] text-black"
                               : isCurrent
@@ -396,7 +396,7 @@ export default function FreeSeoAuditPage() {
                           {isCompleted ? <FiCheck className="w-4 h-4" /> : item.num}
                         </span>
                         <span
-                          className={`text-xs sm:text-sm font-medium whitespace-nowrap ${
+                          className={`text-[11px] sm:text-sm font-medium sm:whitespace-nowrap leading-tight ${
                             isCurrent || isCompleted ? "text-white" : "text-neutral-500"
                           }`}
                         >
@@ -406,7 +406,7 @@ export default function FreeSeoAuditPage() {
                       {idx < 2 && (
                         <div
                           aria-hidden="true"
-                          className={`h-px flex-1 mx-3 transition-colors ${
+                          className={`h-px flex-1 mx-1.5 sm:mx-3 transition-colors ${
                             activeProgressStep > item.num ? "bg-[#FFD600]" : "bg-white/15"
                           }`}
                         />
@@ -497,6 +497,27 @@ export default function FreeSeoAuditPage() {
                     <span>On-Page &amp; Technical Gaps</span>
                   </div>
                 </div>
+                <div className="mt-5 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <p className="text-xs text-neutral-400 text-center sm:text-left">
+                    Prefer an instant consultation without filling a form?
+                  </p>
+                  <a
+                    href={auditWhatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackWhatsAppClick({
+                        page_path: "/free-seo-audit",
+                        service: "free_seo_audit",
+                        cta_location: "audit_step1",
+                      })
+                    }
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-black font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
+                  >
+                    <FaWhatsapp className="w-4 h-4 shrink-0" />
+                    Talk to an SEO Expert on WhatsApp
+                  </a>
+                </div>
               </form>
             </section>
           )}
@@ -528,6 +549,7 @@ export default function FreeSeoAuditPage() {
               <form
                 onSubmit={handleStep2Submit}
                 noValidate
+                data-clarity-mask="true"
                 className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 sm:p-8 space-y-5 shadow-xl"
               >
                 {formErrors.server && (
@@ -663,6 +685,24 @@ export default function FreeSeoAuditPage() {
                   <FiLock className="w-3.5 h-3.5" />
                   Your details are kept confidential and used only for your SEO audit.
                 </p>
+                <div className="pt-3 border-t border-white/10 text-center">
+                  <a
+                    href={auditWhatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackWhatsAppClick({
+                        page_path: "/free-seo-audit",
+                        service: "free_seo_audit",
+                        cta_location: "audit_step2_skip",
+                      })
+                    }
+                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#25D366] hover:text-[#3ee67c] transition-colors"
+                  >
+                    <FaWhatsapp className="w-4 h-4 shrink-0" />
+                    Or skip the form and chat directly on WhatsApp →
+                  </a>
+                </div>
               </form>
             </section>
           )}
@@ -771,9 +811,16 @@ export default function FreeSeoAuditPage() {
 
                   <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <a
-                      href={errorWhatsappHref}
+                      href={auditWhatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() =>
+                        trackWhatsAppClick({
+                          page_path: "/free-seo-audit",
+                          service: "free_seo_audit",
+                          cta_location: "audit_error_whatsapp",
+                        })
+                      }
                       className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-black font-semibold text-sm transition-colors"
                     >
                       <FaWhatsapp className="w-4 h-4 shrink-0" />
@@ -783,7 +830,7 @@ export default function FreeSeoAuditPage() {
                       href="/contact"
                       className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition-colors"
                     >
-                      Book a Free Consultation
+                      All Contact Options
                     </Link>
                   </div>
 

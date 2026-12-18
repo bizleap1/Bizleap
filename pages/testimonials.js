@@ -2,6 +2,7 @@ import Head from "next/head";
 import Link from "next/link";
 import { FiArrowRight, FiArrowUpRight, FiStar } from "react-icons/fi";
 import { getPublishedTestimonials } from "../data/testimonialsData";
+import { buildWhatsAppUrl, trackWhatsAppClick } from "../lib/whatsapp";
 
 export async function getStaticProps() {
   const testimonials = getPublishedTestimonials();
@@ -138,13 +139,22 @@ export default function TestimonialsPage({ testimonials }) {
                   <span>View our work</span>
                   <FiArrowUpRight className="w-4 h-4" />
                 </Link>
-                <Link
-                  href="/contact"
+                <a
+                  href={buildWhatsAppUrl("digital_marketing")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackWhatsAppClick({
+                      page_path: "/testimonials",
+                      service: "digital_marketing",
+                      cta_location: "testimonials",
+                    })
+                  }
                   className="inline-flex items-center gap-2 px-6 py-3.5 border border-white/15 hover:border-[#FFC000] text-white hover:text-[#FFC000] font-medium text-sm sm:text-base rounded-lg transition-colors"
                 >
-                  <span>Speak with our team</span>
+                  <span>Chat with Our Team</span>
                   <FiArrowRight className="w-4 h-4" />
-                </Link>
+                </a>
               </div>
             </div>
           )}

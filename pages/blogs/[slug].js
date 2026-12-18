@@ -8,6 +8,11 @@ import {
   isBlogPublished,
 } from "../../data/blogsData";
 import { AUTHORS_DATA, getAuthorSlug } from "../../data/authorsData";
+import {
+  buildWhatsAppUrl,
+  getWhatsAppServiceForBlog,
+  trackWhatsAppClick,
+} from "../../lib/whatsapp";
 
 function formatReadableDate(isoValue, fallback = "") {
   if (!isoValue) return fallback;
@@ -351,7 +356,7 @@ export default function BlogPost({
             </aside>
 
             {/* Article Body */}
-            <article className="flex-1 order-1 lg:order-2">
+            <article className="flex-1 min-w-0 order-1 lg:order-2">
               <div className="bg-[#111]/80 backdrop-blur-3xl border border-white/10 rounded-[2rem] md:rounded-[3rem] p-8 md:p-14 lg:p-16 shadow-[0_30px_100px_-15px_rgba(0,0,0,0.8)]">
                 {!isPublished && (
                   <div className="mb-8 p-4 sm:p-5 rounded-xl bg-amber-500/10 border border-[#FFC000]/40 text-sm text-amber-100 space-y-2">
@@ -500,12 +505,21 @@ export default function BlogPost({
                     <p className="text-neutral-400 font-medium mb-8 max-w-md mx-auto text-base">
                       Let's discuss how design, marketing, and AI can accelerate your business growth.
                     </p>
-                    <Link
-                      href="/contact"
+                    <a
+                      href={buildWhatsAppUrl(getWhatsAppServiceForBlog(blog))}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackWhatsAppClick({
+                          page_path: `/blogs/${blog.id}`,
+                          service: getWhatsAppServiceForBlog(blog),
+                          cta_location: "blog_bottom_cta",
+                        })
+                      }
                       className="px-8 py-4 bg-yellow-400 text-black hover:bg-yellow-300 font-black uppercase tracking-widest text-sm rounded-full transition-all duration-300 inline-flex items-center gap-3"
                     >
-                      Let's Leap Forward <ArrowRight className="w-4 h-4" />
-                    </Link>
+                      Discuss Your Project <ArrowRight className="w-4 h-4" />
+                    </a>
                   </div>
                 </div>
 

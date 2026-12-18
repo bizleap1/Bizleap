@@ -136,30 +136,28 @@ export default function StaffingServicesPage() {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Service",
-              "@id": "https://www.bizleap.in/aiservices#service",
+              "@id": "https://www.bizleap.in/staffing#service",
               "url": "https://www.bizleap.in/staffing",
               "name": "Staffing Services",
               "description": "End-to-end staffing solutions to help you build your dream team.",
               "provider": { "@id": "https://www.bizleap.in/#organization" },
-              "serviceType": "AI & Technology Services",
+              "serviceType": "Staffing & Recruitment Services",
               "breadcrumb": {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
                   { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.bizleap.in/" },
                   { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.bizleap.in/services" },
-                  { "@type": "ListItem", "position": 3, "name": "AI Services", "item": "https://www.bizleap.in/aiservices" }
+                  { "@type": "ListItem", "position": 3, "name": "Staffing Services", "item": "https://www.bizleap.in/staffing" }
                 ]
               },
               "hasOfferCatalog": {
                 "@type": "OfferCatalog",
-                "name": "AI Capabilities",
+                "name": "Staffing Capabilities",
                 "itemListElement": [
-                  { "@type": "Offer", "name": "Generative AI Integration" },
-                  { "@type": "Offer", "name": "AI-Powered Automation" },
-                  { "@type": "Offer", "name": "Predictive Analytics" },
-                  { "@type": "Offer", "name": "Custom AI Solutions" },
-                  { "@type": "Offer", "name": "AI-Driven Marketing" },
-                  { "@type": "Offer", "name": "Computer Vision" }
+                  { "@type": "Offer", "name": "Contract Staffing", "url": "https://www.bizleap.in/contract-staffing" },
+                  { "@type": "Offer", "name": "Permanent Placement", "url": "https://www.bizleap.in/permanent-placement" },
+                  { "@type": "Offer", "name": "Contract To Hire", "url": "https://www.bizleap.in/contract-to-hire" },
+                  { "@type": "Offer", "name": "Remote Staffing", "url": "https://www.bizleap.in/remote-staffing" }
                 ]
               }
             })

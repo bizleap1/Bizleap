@@ -5,6 +5,7 @@ import { motion } from "framer-motion"
 import Image from "next/image"
 import Link from "next/link"
 import ExploreMoreSolutions from "../components/ExploreMoreSolutions"
+import { buildWhatsAppUrl, trackWhatsAppClick } from "../lib/whatsapp"
 import { FiArrowRight, FiArrowUpRight, FiSearch, FiBarChart2, FiTrendingUp, FiGlobe, FiTool, FiTarget, FiZap, FiShield } from "react-icons/fi"
 
 // ------------------- InView Scroll Reveal (SSR-visible) -------------------
@@ -443,13 +444,30 @@ export default function SEOAuditsService() {
               </ScrollReveal>
 
               <ScrollReveal delay={0.3}>
-                <div className="font-sans flex flex-wrap items-center gap-6 sm:gap-8 mb-8 sm:mb-10">
-                  <Link
-                    href="/free-seo-audit"
+                <div className="font-sans flex flex-wrap items-center gap-4 sm:gap-6 mb-8 sm:mb-10">
+                  <a
+                    href={buildWhatsAppUrl("seo")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackWhatsAppClick({
+                        page_path: "/seowebsite",
+                        service: "seo",
+                        cta_location: "hero",
+                      })
+                    }
                     className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#FFC000] hover:bg-[#ffcd2b] text-black font-semibold text-sm sm:text-base rounded-md transition-all duration-300 shadow-lg shadow-yellow-500/10 hover:shadow-yellow-500/25 hover:-translate-y-0.5 active:translate-y-0"
                   >
-                    <span>Get a free website audit</span>
+                    <span>Talk to an SEO Expert</span>
                     <FiArrowUpRight className="w-5 h-5 stroke-[2.5]" />
+                  </a>
+
+                  <Link
+                    href="/free-seo-audit"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-white/20 hover:border-[#FFC000] text-white hover:text-[#FFC000] font-medium text-sm sm:text-base transition-colors"
+                  >
+                    <span>Get a free website audit</span>
+                    <FiArrowRight className="w-4 h-4" />
                   </Link>
 
                 <a
@@ -1088,9 +1106,24 @@ export default function SEOAuditsService() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5 font-sans">
+            <a
+              href={buildWhatsAppUrl("seo")}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackWhatsAppClick({
+                  page_path: "/seowebsite",
+                  service: "seo",
+                  cta_location: "bottom_cta",
+                })
+              }
+              className="px-4 py-2.5 rounded-lg bg-[#FFC000] text-black text-xs sm:text-sm font-semibold hover:bg-[#ffcf33] transition-colors"
+            >
+              Talk to an SEO Expert
+            </a>
             <Link
               href="/free-seo-audit"
-              className="px-4 py-2.5 rounded-lg bg-[#FFC000] text-black text-xs sm:text-sm font-semibold hover:bg-[#ffcf33] transition-colors"
+              className="px-4 py-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-gray-200 hover:border-[#FFC000]/50 hover:text-[#FFC000] transition-colors"
             >
               Run Free SEO Audit
             </Link>

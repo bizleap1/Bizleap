@@ -127,46 +127,6 @@ const GlobalSchema = () => {
                 "name": brandName,
                 "description": "Bizleap is a digital marketing agency in Nagpur, Maharashtra helping businesses grow with SEO, web development, branding, Meta Ads, and AI solutions.",
                 "publisher": { "@id": `${siteUrl}/#organization` }
-            },
-            {
-                "@type": "Service",
-                "name": "UI/UX & Web Design",
-                "serviceType": "Design",
-                "provider": { "@id": `${siteUrl}/#organization` },
-                "description": "End-to-end digital design from wireframes to polished interfaces. We create intuitive, visually appealing experiences for websites and apps.",
-                "url": `${siteUrl}/webdesign`
-            },
-            {
-                "@type": "Service",
-                "name": "Brand Identity Design",
-                "serviceType": "Branding",
-                "provider": { "@id": `${siteUrl}/#organization` },
-                "description": "Comprehensive branding packages including logos, style guides, and asset kits. We craft cohesive visual identities that communicate your brand’s essence.",
-                "url": `${siteUrl}/brandidentity`
-            },
-            {
-                "@type": "Service",
-                "name": "Social Media Marketing",
-                "serviceType": "Marketing",
-                "provider": { "@id": `${siteUrl}/#organization` },
-                "description": "Full-service social media management—from organic content creation to paid campaigns. We build engaging narratives and measurable strategies.",
-                "url": `${siteUrl}/socialmedia`
-            },
-            {
-                "@type": "Service",
-                "name": "SEO & Website Audits",
-                "serviceType": "SEO",
-                "provider": { "@id": `${siteUrl}/#organization` },
-                "description": "Data-driven SEO audits and optimizations to improve rankings. We analyze technical health, content gaps, and backlink profiles.",
-                "url": `${siteUrl}/seowebsite`
-            },
-            {
-                "@type": "Service",
-                "name": "AI Services",
-                "serviceType": "Technology",
-                "provider": { "@id": `${siteUrl}/#organization` },
-                "description": "Integrating cutting-edge AI into business workflows—from intelligent chatbots to generative content engines.",
-                "url": `${siteUrl}/aiservices`
             }
         ]
     };

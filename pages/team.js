@@ -54,16 +54,17 @@ const founders = [
     name: "Akshat Soni",
     role: "Co-Founder & CEO",
     image: "/team/akshat soni.jpg",
-    linkedin: "https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwiBjpHAq6iQAxX8yzgGHa19OF8QFnoECBwQAQ&url=https%3A%2F%2Fin.linkedin.com%2Fin%2Ftheakshatsoni&usg=AOvVaw1jyn5w2G8sfM5A77RFb3eE&cshid=1760604807211931&opi=89978449",
-    instagram: "https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwiBw-_Yq6iQAxUYzDgGHWNRAdEQFnoECCAQAQ&url=https%3A%2F%2Fwww.instagram.com%2Fakshatsoni.in%2F&usg=AOvVaw3PESBA4FruVlwXfbvqKsxD&opi=89978449",
-    page: "/akshat"
+    linkedin: "https://www.linkedin.com/in/theakshatsoni/",
+    instagram: "https://www.instagram.com/akshatsoni.in/",
+    page: "/authors/akshat-soni"
   },
   {
     name: "Kaushal B",
     role: "Co-Founder & CTO",
     image: "/team/kaushal banginwar.png",
-    linkedin: "https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwiL7MTnq6iQAxUJ1TgGHaIeOs8QFnoECBoQAQ&url=https%3A%2F%2Fin.linkedin.com%2Fin%2Fkaushalbanginwar&usg=AOvVaw2kTuQvtbZNzZ1X_6KSLhjW&opi=89978449",
-    instagram: "https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwiL7MTnq6iQAxUJ1TgGHaIeOs8QFnoECB0QAQ&url=https%3A%2F%2Fwww.instagram.com%2Fkaushalbanginwar.in%2F&usg=AOvVaw3gv5GYW0bxmVyub0ofGM9t&opi=89978449",
+    linkedin: "https://www.linkedin.com/in/kaushalbanginwar",
+    instagram: "https://www.instagram.com/kaushalbanginwar.in/",
+    page: "/authors/kaushal-b"
 
   },
 ];
@@ -87,6 +88,7 @@ const team = [
     style: { objectPosition: "center 5%", transform: "scale(1.1)" },
     size: "h-44 w-44",
     linkedin: "https://www.linkedin.com/in/indrajit-kshirsagar-869430257/",
+    profileUrl: "/authors/indrajit-kshirsagar",
   },
 
   {
@@ -301,13 +303,44 @@ export default function Team() {
                 { "@type": "ListItem", "position": 2, "name": "Team", "item": "https://www.bizleap.in/team" }
               ]
             },
+            "about": { "@id": "https://www.bizleap.in/#organization" },
             "mainEntity": {
+              "@id": "https://www.bizleap.in/#organization",
               "@type": "Organization",
-              "name": "Bizleap",
-              "url": "https://www.bizleap.in",
               "member": [
-                { "@type": "Person", "name": "Akshat Soni", "jobTitle": "Co-Founder & CEO", "url": "https://www.bizleap.in/authors/akshat-soni" },
-                { "@type": "Person", "name": "Kaushal B", "jobTitle": "Co-Founder & CTO", "url": "https://www.bizleap.in/authors/kaushal-b", "sameAs": ["https://kaushalbanginwar.in", "https://www.linkedin.com/in/kaushalbanginwar"] },
+                {
+                  "@type": "Person",
+                  "@id": "https://www.bizleap.in/authors/akshat-soni#person",
+                  "name": "Akshat Soni",
+                  "jobTitle": "Co-Founder & CEO",
+                  "url": "https://www.bizleap.in/authors/akshat-soni",
+                  "sameAs": [
+                    "https://www.linkedin.com/in/theakshatsoni/",
+                    "https://www.instagram.com/akshatsoni.in/"
+                  ]
+                },
+                {
+                  "@type": "Person",
+                  "@id": "https://www.bizleap.in/authors/kaushal-b#person",
+                  "name": "Kaushal B",
+                  "jobTitle": "Co-Founder & CTO",
+                  "url": "https://www.bizleap.in/authors/kaushal-b",
+                  "sameAs": [
+                    "https://kaushalbanginwar.in",
+                    "https://www.linkedin.com/in/kaushalbanginwar",
+                    "https://www.instagram.com/kaushalbanginwar.in/"
+                  ]
+                },
+                {
+                  "@type": "Person",
+                  "@id": "https://www.bizleap.in/authors/indrajit-kshirsagar#person",
+                  "name": "Indrajit Kshirsagar",
+                  "jobTitle": "AI Specialist & General Manager Technology and Operations",
+                  "url": "https://www.bizleap.in/authors/indrajit-kshirsagar",
+                  "sameAs": [
+                    "https://www.linkedin.com/in/indrajit-kshirsagar-869430257/"
+                  ]
+                },
                 {
                   "@type": "Person",
                   "@id": "https://praveertarudkar.in/#person",

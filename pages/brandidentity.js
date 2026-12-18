@@ -7,6 +7,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { FiCheck, FiArrowRight, FiArrowUpRight, FiArrowDown, FiFileText, FiGrid, FiGlobe, FiStar, FiChevronLeft, FiChevronRight } from "react-icons/fi"
 import { Monitor, Megaphone, Search, Settings, Code2 } from "lucide-react"
+import { buildWhatsAppUrl, trackWhatsAppClick } from "../lib/whatsapp"
 
 // ------------------- Badge Component -------------------
 function Badge({ children, variant = "secondary", className = "" }) {
@@ -431,13 +432,22 @@ export default function BrandIdentityService() {
 
             <ScrollReveal delay={0.3}>
               <div className="flex flex-wrap items-center gap-5 sm:gap-6">
-                <Link
-                  href="/contact"
+                <a
+                  href={buildWhatsAppUrl("branding")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackWhatsAppClick({
+                      page_path: "/brandidentity",
+                      service: "branding",
+                      cta_location: "hero",
+                    })
+                  }
                   className="inline-flex items-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 bg-yellow-400 hover:bg-yellow-300 text-black font-semibold text-sm sm:text-base rounded-md transition-all duration-300 shadow-lg shadow-yellow-400/10 hover:shadow-yellow-400/25 hover:-translate-y-0.5"
                 >
-                  Start a brand project
+                  Discuss Your Brand Project
                   <FiArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
-                </Link>
+                </a>
 
                 <a
                   href="#portfolio"
