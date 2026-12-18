@@ -119,10 +119,12 @@ const team = [
   {
     name: "Praveer Tarudkar",
     role: "Ads Expert & Software Developer",
-    image: "/team/praveer.png",
+    image: "/team/praveer-tarudkar-nagpur.jpg",
     style: { objectPosition: "center 20%", transform: "scale(1.2)" },
     size: "h-48 w-48",
     linkedin: "https://www.linkedin.com/in/praveer-tarudkar-5806a936b/",
+    profileUrl: "/authors/praveer-tarudkar",
+    website: "https://praveertarudkar.in",
   },
 
   {
@@ -305,7 +307,21 @@ export default function Team() {
               "url": "https://www.bizleap.in",
               "member": [
                 { "@type": "Person", "name": "Akshat Soni", "jobTitle": "Co-Founder & CEO", "url": "https://www.bizleap.in/authors/akshat-soni" },
-                { "@type": "Person", "name": "Kaushal B", "jobTitle": "Co-Founder & CTO", "url": "https://www.bizleap.in/authors/kaushal-b", "sameAs": ["https://kaushalbanginwar.in", "https://www.linkedin.com/in/kaushalbanginwar"] }
+                { "@type": "Person", "name": "Kaushal B", "jobTitle": "Co-Founder & CTO", "url": "https://www.bizleap.in/authors/kaushal-b", "sameAs": ["https://kaushalbanginwar.in", "https://www.linkedin.com/in/kaushalbanginwar"] },
+                {
+                  "@type": "Person",
+                  "@id": "https://praveertarudkar.in/#person",
+                  "name": "Praveer Sunil Tarudkar",
+                  "alternateName": "Praveer Tarudkar",
+                  "jobTitle": "Ads Expert & Software Developer",
+                  "url": "https://www.bizleap.in/authors/praveer-tarudkar",
+                  "sameAs": [
+                    "https://praveertarudkar.in",
+                    "https://www.linkedin.com/in/praveer-tarudkar-5806a936b",
+                    "https://github.com/praveertarudkar",
+                    "https://www.instagram.com/praveer_tarudkar"
+                  ]
+                }
               ]
             }
           })
@@ -359,7 +375,7 @@ export default function Team() {
                 if (person.page) {
                   window.location.href = person.page;
                 } else if (person.name.includes("Kaushal")) {
-                  window.location.href = "/kaushal";
+                  window.location.href = "/authors/kaushal-b";
                 }
               }}
               style={{ cursor: person.page ? "pointer" : "default" }}
@@ -490,17 +506,40 @@ export default function Team() {
                 <h3 className={`text-2xl font-bold mb-1 text-white ${playfair.className}`}>{person.name}</h3>
                 <p className={`text-[#E5A900] text-xs tracking-[0.1em] uppercase font-semibold mb-4 ${inter.className}`}>{person.role}</p>
 
-                {person.linkedin && (
-                  <motion.a
-                    href={person.linkedin}
-                    target="_blank"
-                    className={`inline-flex items-center gap-2 text-[10px] uppercase tracking-widest text-white/50 hover:text-white transition-colors duration-300 font-semibold ${inter.className}`}
-                    whileHover={{ scale: 1.05 }}
-                  >
-                    <Linkedin className="w-3 h-3" />
-                    Connect
-                  </motion.a>
-                )}
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  {person.profileUrl && (
+                    <Link
+                      href={person.profileUrl}
+                      className={`inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-[#E5A900] hover:text-white transition-colors duration-300 font-semibold ${inter.className}`}
+                    >
+                      Profile
+                    </Link>
+                  )}
+                  {person.website && (
+                    <a
+                      href={person.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${person.name} Personal Website`}
+                      className={`inline-flex items-center gap-1 text-[10px] uppercase tracking-widest text-white/60 hover:text-white transition-colors duration-300 font-semibold ${inter.className}`}
+                    >
+                      <Globe className="w-3 h-3" />
+                      Portfolio
+                    </a>
+                  )}
+                  {person.linkedin && (
+                    <motion.a
+                      href={person.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center gap-2 text-[10px] uppercase tracking-widest text-white/50 hover:text-white transition-colors duration-300 font-semibold ${inter.className}`}
+                      whileHover={{ scale: 1.05 }}
+                    >
+                      <Linkedin className="w-3 h-3" />
+                      Connect
+                    </motion.a>
+                  )}
+                </div>
               </div>
             </motion.div>
           ))}

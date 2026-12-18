@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 import Head from "next/head";
+import { BUSINESS_INFO } from "../lib/businessInfo";
+import { trackEvent } from "../lib/analytics";
 import { FiMapPin, FiPhone, FiMail, FiArrowRight, FiBriefcase, FiMessageSquare, FiExternalLink } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 import { Playfair_Display, Inter } from "next/font/google";
@@ -8,22 +10,31 @@ import { Playfair_Display, Inter } from "next/font/google";
 const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "600"] });
 
+const NAGPUR = BUSINESS_INFO.locations.nagpur;
+const PUNE = BUSINESS_INFO.locations.pune;
+
 const BRANCHES = [
   {
     id: "nagpur",
-    city: "Nagpur",
-    subtitle: "Headquarters",
-    address: "2, Wardha Rd, Near Sai Mandir, Sawarkar Nagar, Gajanan Nagar, Nagpur, Maharashtra 440015",
-    mapEmbedUrl: "https://www.google.com/maps?q=2,+Wardha+Rd,+Near+Sai+Mandir,+Sawarkar+Nagar,+Gajanan+Nagar,+Nagpur,+Maharashtra+440015&output=embed",
-    directionsUrl: "https://www.google.com/maps/search/?api=1&query=2,+Wardha+Rd,+Near+Sai+Mandir,+Sawarkar+Nagar,+Gajanan+Nagar,+Nagpur,+Maharashtra+440015",
+    city: NAGPUR.city,
+    subtitle: NAGPUR.subtitle,
+    address: NAGPUR.fullAddress,
+    phone: NAGPUR.phone,
+    phoneHref: NAGPUR.phoneHref,
+    gbpUrl: NAGPUR.gbpUrl,
+    mapEmbedUrl: `https://www.google.com/maps?q=${encodeURIComponent(BUSINESS_INFO.mapsQuery)}&output=embed`,
+    directionsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BUSINESS_INFO.mapsQuery)}`,
   },
   {
     id: "pune",
-    city: "Pune",
-    subtitle: "Branch Office",
-    address: "Swastik Society, Model Colony, Shivajinagar, Pune, Maharashtra 411016",
-    mapEmbedUrl: "https://www.google.com/maps?q=Swastik+Society,+Model+Colony,+Shivajinagar,+Pune,+Maharashtra+411016&output=embed",
-    directionsUrl: "https://www.google.com/maps/search/?api=1&query=Swastik+Society,+Model+Colony,+Shivajinagar,+Pune,+Maharashtra+411016",
+    city: PUNE.city,
+    subtitle: PUNE.subtitle,
+    address: PUNE.fullAddress,
+    phone: PUNE.phone,
+    phoneHref: PUNE.phoneHref,
+    gbpUrl: PUNE.gbpUrl,
+    mapEmbedUrl: `https://www.google.com/maps?q=${encodeURIComponent(PUNE.fullAddress)}&output=embed`,
+    directionsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PUNE.fullAddress)}`,
   },
   {
     id: "mumbai",
@@ -50,12 +61,19 @@ export default function ContactPage() {
     formData.append("_template", "table");
 
     try {
-      await fetch("https://formsubmit.co/ajax/bizleapinc@gmail.com", {
+      const res = await fetch("https://formsubmit.co/ajax/bizleapinc@gmail.com", {
         method: "POST",
         body: formData,
         headers: {
           'Accept': 'application/json'
         }
+      });
+      if (!res.ok) {
+        throw new Error(`Submission failed with status ${res.status}`);
+      }
+      trackEvent("contact_form_submitted", {
+        form_type: type,
+        branch_selected: selectedBranch?.id || "nagpur",
       });
       setStatus("submitted");
       setTimeout(() => {
@@ -121,7 +139,7 @@ export default function ContactPage() {
               </div>
               <p className="text-gray-400 text-sm mb-6 flex-1 pl-16">Drop us a line and we'll get back to you as soon as possible.</p>
               <div className="pl-16">
-                <a href="mailto:bizleapinc@gmail.com" className="text-white hover:text-yellow-500 transition-colors font-medium">bizleapinc@gmail.com</a>
+                <a href={`mailto:${BUSINESS_INFO.email}`} className="text-white hover:text-yellow-500 transition-colors font-medium">{BUSINESS_INFO.email}</a>
               </div>
             </div>
 
@@ -133,10 +151,22 @@ export default function ContactPage() {
                 </div>
                 <h3 className="text-xl font-medium">Call Us</h3>
               </div>
-              <p className="text-gray-400 text-sm mb-6 flex-1 pl-16">Open 24 hours, 7 days a week.</p>
-              <div className="flex flex-col gap-1 pl-16">
-                <a href="tel:+917097095152" className="text-white font-medium hover:text-yellow-500 transition-colors w-fit">+91 70970 95152</a>
-                <a href="tel:+919307198119" className="text-white font-medium hover:text-yellow-500 transition-colors w-fit">+91 93071 98119</a>
+              <p className="text-gray-400 text-sm mb-6 flex-1 pl-16">{BUSINESS_INFO.hoursLabel}</p>
+              <div className="flex flex-col gap-1.5 pl-16">
+                <a
+                  href={NAGPUR.phoneHref}
+                  onClick={() => trackEvent("cta_call_clicked", { location: "contact_page", branch: "nagpur" })}
+                  className="text-white font-medium hover:text-yellow-500 transition-colors w-fit"
+                >
+                  {NAGPUR.phone} <span className="text-xs text-gray-400 font-normal">· Nagpur HQ</span>
+                </a>
+                <a
+                  href={PUNE.phoneHref}
+                  onClick={() => trackEvent("cta_call_clicked", { location: "contact_page", branch: "pune" })}
+                  className="text-white font-medium hover:text-yellow-500 transition-colors w-fit"
+                >
+                  {PUNE.phone} <span className="text-xs text-gray-400 font-normal">· Pune Branch</span>
+                </a>
               </div>
             </div>
           </motion.div>
@@ -196,18 +226,47 @@ export default function ContactPage() {
                         <p className="text-gray-300 text-sm leading-relaxed">
                           {branch.address}
                         </p>
+                        {branch.phone && (
+                          <a
+                            href={branch.phoneHref}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              trackEvent("cta_call_clicked", { location: "contact_branch_card", branch: branch.id });
+                            }}
+                            className="inline-block mt-3 text-sm font-medium text-yellow-500 hover:underline"
+                          >
+                            {branch.phone}
+                          </a>
+                        )}
                       </div>
 
-                      <div className="mt-5">
+                      <div className="mt-5 flex flex-wrap items-center gap-4">
                         <a
                           href={branch.directionsUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1.5 text-xs text-gray-500 hover:text-yellow-500 transition-colors"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            trackEvent("gbp_directions_clicked", { branch: branch.id });
+                          }}
+                          className="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-yellow-500 transition-colors"
                         >
                           Get Directions <FiExternalLink className="text-xs" />
                         </a>
+                        {branch.gbpUrl && (
+                          <a
+                            href={branch.gbpUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              trackEvent("gbp_profile_clicked", { branch: branch.id });
+                            }}
+                            className="inline-flex items-center gap-1.5 text-xs text-yellow-500/90 hover:text-yellow-400 transition-colors"
+                          >
+                            Google Business Profile <FiExternalLink className="text-xs" />
+                          </a>
+                        )}
                       </div>
                     </div>
                   );
@@ -403,11 +462,11 @@ export default function ContactPage() {
                   Nagpur Studio Map
                 </p>
                 <h2 className="text-xl md:text-2xl font-bold text-white mt-1">
-                  Bizleap, 2 Wardha Road, Sawarkar Nagar, Nagpur 440015
+                  {BUSINESS_INFO.name}, {BUSINESS_INFO.mapsQuery}
                 </h2>
               </div>
               <a
-                href="https://www.google.com/maps/search/?api=1&query=Bizleap,+2+Wardha+Road,+Sawarkar+Nagar,+Nagpur+440015"
+                href={BRANCHES[0].directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-xs font-semibold text-yellow-500 hover:underline inline-flex items-center gap-1.5"
@@ -418,8 +477,8 @@ export default function ContactPage() {
             </div>
             <div className="w-full h-[320px] md:h-[380px] rounded-[24px] overflow-hidden relative">
               <iframe
-                title="Bizleap, 2 Wardha Road, Sawarkar Nagar, Nagpur 440015"
-                src="https://www.google.com/maps?q=Bizleap,+2+Wardha+Road,+Sawarkar+Nagar,+Nagpur+440015&output=embed"
+                title={`${BUSINESS_INFO.name}, ${BUSINESS_INFO.mapsQuery}`}
+                src={BRANCHES[0].mapEmbedUrl}
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}

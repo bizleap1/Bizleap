@@ -3,30 +3,17 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 
 
 // ------------------- ScrollView -------------------
-function ScrollView({ children, delay = 0, viewMargin = "0px 0px -200px 0px" }) {
-  const ref = React.useRef(null);
-  const inView = useInView(ref, { margin: viewMargin, once: true });
-
-  const variants = {
-    hidden: { opacity: 0, y: 20, filter: "blur(12px)" },
-    visible: {
-      opacity: 1,
-      y: 0,
-      filter: "blur(0px)",
-      transition: { delay, duration: 0.5, ease: "easeInOut" },
-    },
-  };
-
+function ScrollView({ children, delay = 0 }) {
   return (
     <motion.div
-      ref={ref}
-      initial="hidden"
-      animate={inView ? "visible" : "hidden"}
-      variants={variants}
+      initial={{ opacity: 1, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px" }}
+      transition={{ delay, duration: 0.45, ease: "easeOut" }}
     >
       {children}
     </motion.div>

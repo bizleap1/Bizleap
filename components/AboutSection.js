@@ -64,10 +64,10 @@ export default function AboutSection() {
             
             {/* Header Area */}
             <motion.div 
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 1, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true, margin: "0px" }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
               className="space-y-6"
             >
               <div className="flex items-center gap-3">
@@ -103,8 +103,8 @@ export default function AboutSection() {
                 <motion.div 
                   key={index}
                   variants={{
-                    hidden: { opacity: 0, y: 30 },
-                    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
+                    hidden: { opacity: 1, y: 12 },
+                    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } }
                   }}
                   className="group relative border-t border-white/10 last:border-b py-6 cursor-pointer overflow-hidden flex gap-6 md:gap-8 items-start"
                 >
@@ -130,10 +130,10 @@ export default function AboutSection() {
 
           {/* Right Column: Editorial Image Collage */}
           <motion.div 
-            initial={{ opacity: 0, x: 50, filter: "blur(10px)" }}
-            whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 1, x: 16 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "0px" }}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7 relative w-full mt-16 lg:mt-0 py-10"
           >
             <div className="grid grid-cols-12 gap-4 md:gap-6 items-center relative z-20">

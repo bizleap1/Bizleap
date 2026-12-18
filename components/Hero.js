@@ -13,7 +13,7 @@ export default function Hero() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Split tagline into words for staggered reveal
+      // Split tagline into words for subtle entrance without hiding hero text at first paint
       const headlineWords = headlineRef.current.innerText.trim().split(/\s+/);
       headlineRef.current.innerHTML = headlineWords
         .map((word) => {
@@ -21,43 +21,42 @@ export default function Hero() {
           if (word.includes("Brands") || word.includes("Leap")) {
             extraClass = " text-[#E5A900] italic font-medium";
           }
-          return `<span class="word-wrapper inline-block overflow-hidden pb-1"><span class="word inline-block translate-y-full${extraClass}">${word}</span></span>`;
+          return `<span class="word-wrapper inline-block overflow-hidden pb-1"><span class="word inline-block${extraClass}">${word}</span></span>`;
         })
         .join(" ");
 
-      // Headline animation
-      gsap.to(".word", {
-        y: 0,
-        duration: 1.2,
-        stagger: 0.08,
-        ease: "power4.out",
-        delay: 0.2,
-      });
-
-      // Subtext animation
+      // Subtle motion preserving immediate SSR/LCP visibility (no opacity: 0 delay)
       gsap.fromTo(
-        subtextRef.current,
-        { opacity: 0, y: 30 },
+        ".word",
+        { y: 12 },
         {
-          opacity: 1,
           y: 0,
-          duration: 1.2,
-          delay: 0.8,
-          ease: "expo.out",
+          duration: 0.7,
+          stagger: 0.05,
+          ease: "power3.out",
         }
       );
 
-      // Buttons animation
+      gsap.fromTo(
+        subtextRef.current,
+        { y: 10 },
+        {
+          y: 0,
+          duration: 0.6,
+          delay: 0.1,
+          ease: "power2.out",
+        }
+      );
+
       gsap.fromTo(
         ".hero-button",
-        { opacity: 0, y: 20 },
+        { y: 8 },
         {
-          opacity: 1,
           y: 0,
-          duration: 1,
-          delay: 1.2,
-          stagger: 0.15,
-          ease: "power3.out",
+          duration: 0.5,
+          delay: 0.15,
+          stagger: 0.08,
+          ease: "power2.out",
         }
       );
 

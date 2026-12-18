@@ -505,6 +505,11 @@ export default function SeoAuditReport({ report, onReset, fontClassName = "" }) 
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("cta_whatsapp_clicked", {
+                      location: "seo_audit_report",
+                    })
+                  }
                   className="flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-black font-semibold text-sm transition-colors"
                 >
                   <FaWhatsapp className="w-5 h-5 shrink-0" />
@@ -545,6 +550,11 @@ export default function SeoAuditReport({ report, onReset, fontClassName = "" }) 
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackEvent("cta_whatsapp_clicked", {
+                location: "seo_audit_report_mobile_bar",
+              })
+            }
             className="flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-[#25D366] text-black font-bold text-sm"
           >
             <FaWhatsapp className="w-4 h-4 shrink-0" />

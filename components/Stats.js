@@ -42,7 +42,7 @@ export default function Stats() {
   ];
 
   const containerVariants = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 1 },
     visible: {
       opacity: 1,
       transition: {
@@ -52,11 +52,11 @@ export default function Stats() {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 1, y: 12 },
     visible: { 
       opacity: 1, 
       y: 0, 
-      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } 
+      transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } 
     }
   };
 
@@ -91,9 +91,9 @@ export default function Stats() {
 
         {/* Divider */}
         <motion.div 
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={inView ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }}
-          transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
+          initial={{ scaleX: 1, opacity: 1 }}
+          animate={inView ? { scaleX: 1, opacity: 1 } : { scaleX: 1, opacity: 1 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="w-full mx-auto h-[1px] bg-white/10 my-12 origin-center"
         />
 

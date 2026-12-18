@@ -31,3 +31,6 @@ demo-app.zip
 
 # Lead storage (Excel)
 data/*.xlsx
+
+# Local-only SEO research documentation (never commit or deploy)
+research/

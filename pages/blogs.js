@@ -9,6 +9,7 @@ const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400', '500', '
 const inter = Inter({ subsets: ['latin'], weight: ['300', '400', '500', '600'] });
 
 import { getPublishedBlogs } from "../data/blogsData";
+import { getAuthorSlug } from "../data/authorsData";
 
 const CATEGORIES = ["All", "AI & Tech", "Web Design", "SEO & Audits", "Marketing"];
 
@@ -185,13 +186,19 @@ export default function BlogsPage() {
 
                       {/* Author & Arrow Button Row */}
                       <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between">
-                        <Link
-                          href={`/authors/${blog.author.toLowerCase().replace(/ /g, '-')}`}
-                          className="text-sm font-medium text-neutral-400 hover:text-white transition-colors duration-300"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          By {blog.author}
-                        </Link>
+                        {getAuthorSlug(blog.author) ? (
+                          <Link
+                            href={`/authors/${getAuthorSlug(blog.author)}`}
+                            className="text-sm font-medium text-neutral-400 hover:text-white transition-colors duration-300"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            By {blog.author}
+                          </Link>
+                        ) : (
+                          <span className="text-sm font-medium text-neutral-500">
+                            By {blog.author}
+                          </span>
+                        )}
                         
                         <Link href={`/blogs/${blog.id}`}>
                           <div className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white group-hover:bg-white group-hover:text-black group-hover:border-white transition-all duration-300 cursor-pointer">

@@ -15,6 +15,8 @@ import { SEO_LANDING_PAGES, getLandingPage } from "../data/seoLandingPages";
 import { getPublishedCaseStudies } from "../data/caseStudiesData";
 import { getPublishedTestimonials } from "../data/testimonialsData";
 import { getPublishedGuidesForLandingSlug } from "../data/blogsData";
+import { BUSINESS_INFO } from "../lib/businessInfo";
+import { trackEvent } from "../lib/analytics";
 
 const MAHARASHTRA_CITY_SLUGS = new Set([
   "best-digital-marketing-agency-in-maharashtra",
@@ -43,18 +45,8 @@ function formatUpdatedMonthYear(isoDate) {
   });
 }
 
-function ScrollReveal({ children, delay = 0, className = "" }) {
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -20px 0px" }}
-      transition={{ delay, duration: 0.45, ease: [0.25, 0.1, 0.25, 1.0] }}
-    >
-      {children}
-    </motion.div>
-  );
+function ScrollReveal({ children, className = "" }) {
+  return <div className={className}>{children}</div>;
 }
 
 const STATS = [
@@ -113,11 +105,32 @@ export async function getStaticProps({ params }) {
   const currentIndex = SEO_LANDING_PAGES.findIndex(
     (item) => item.slug === params.slug
   );
+  const configuredRelated = Array.isArray(page.relatedSlugs)
+    ? page.relatedSlugs
+        .map((relSlug) => SEO_LANDING_PAGES.find((item) => item.slug === relSlug))
+        .filter((candidate) => candidate && candidate.slug !== page.slug)
+    : [];
+
   const relatedPages = [];
-  for (let offset = 1; offset <= 4; offset += 1) {
+  const seenSlugs = new Set([page.slug]);
+
+  for (const candidate of configuredRelated) {
+    if (!seenSlugs.has(candidate.slug) && relatedPages.length < 4) {
+      seenSlugs.add(candidate.slug);
+      relatedPages.push({
+        slug: candidate.slug,
+        footerLabel: candidate.footerLabel,
+        eyebrow: candidate.eyebrow,
+        metaDescription: candidate.metaDescription,
+      });
+    }
+  }
+
+  for (let offset = 1; relatedPages.length < 4 && offset <= SEO_LANDING_PAGES.length; offset += 1) {
     const idx = (currentIndex + offset) % SEO_LANDING_PAGES.length;
     const candidate = SEO_LANDING_PAGES[idx];
-    if (candidate && candidate.slug !== page.slug) {
+    if (candidate && !seenSlugs.has(candidate.slug)) {
+      seenSlugs.add(candidate.slug);
       relatedPages.push({
         slug: candidate.slug,
         footerLabel: candidate.footerLabel,
@@ -180,6 +193,50 @@ export default function SeoLandingPage({
       !(typeof item === "string" && item.includes("[CLIENT")) &&
       !(typeof item?.client === "string" && item.client.includes("[CLIENT"))
   );
+
+  const isPunePage = normalizedSlug === "digital-marketing-agency-in-pune";
+  const isNagpurPage = normalizedSlug === "digital-marketing-agency-in-nagpur";
+  const branchLocation = isPunePage
+    ? BUSINESS_INFO.locations.pune
+    : isNagpurPage
+    ? BUSINESS_INFO.locations.nagpur
+    : null;
+
+  const puneLocalBusinessSchema = isPunePage
+    ? {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "@id": BUSINESS_INFO.locations.pune.entityId,
+        name: BUSINESS_INFO.locations.pune.publicName,
+        url: canonicalUrl,
+        telephone: BUSINESS_INFO.locations.pune.phone,
+        email: BUSINESS_INFO.email,
+        priceRange: "₹₹",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: BUSINESS_INFO.locations.pune.streetAddress,
+          addressLocality: BUSINESS_INFO.locations.pune.city,
+          addressRegion: BUSINESS_INFO.locations.pune.state,
+          postalCode: BUSINESS_INFO.locations.pune.postalCode,
+          addressCountry: BUSINESS_INFO.locations.pune.country,
+        },
+        hasMap: BUSINESS_INFO.locations.pune.gbpUrl,
+        sameAs: [BUSINESS_INFO.locations.pune.gbpUrl],
+        openingHoursSpecification:
+          BUSINESS_INFO.locations.pune.openingHoursSpecification,
+        areaServed: {
+          "@type": "City",
+          name: "Pune",
+          containedInPlace: {
+            "@type": "State",
+            name: "Maharashtra",
+          },
+        },
+        parentOrganization: {
+          "@id": "https://www.bizleap.in/#organization",
+        },
+      }
+    : null;
 
   const serviceSchema = {
     "@context": "https://schema.org",
@@ -348,6 +405,14 @@ export default function SeoLandingPage({
             __html: JSON.stringify(webPageSpeakableSchema),
           }}
         />
+        {puneLocalBusinessSchema && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(puneLocalBusinessSchema),
+            }}
+          />
+        )}
       </Head>
 
       <div
@@ -483,6 +548,37 @@ export default function SeoLandingPage({
                   <span>See how we work</span>
                   <FiArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </a>
+                {branchLocation && (
+                  <>
+                    <a
+                      href={branchLocation.phoneHref}
+                      onClick={() =>
+                        trackEvent("cta_call_clicked", {
+                          location: `landing_${normalizedSlug}`,
+                          branch: branchLocation.id,
+                        })
+                      }
+                      className="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-white/[0.04] border border-white/[0.12] hover:border-[#FFC000] text-gray-200 hover:text-[#FFC000] text-sm font-medium transition-colors"
+                    >
+                      <span>Call {branchLocation.phone}</span>
+                    </a>
+                    <a
+                      href={branchLocation.gbpUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackEvent("gbp_profile_clicked", {
+                          location: `landing_${normalizedSlug}`,
+                          branch: branchLocation.id,
+                        })
+                      }
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#FFC000] hover:underline"
+                    >
+                      <FiMapPin className="w-4 h-4" />
+                      <span>Verified Google Business Profile</span>
+                    </a>
+                  </>
+                )}
               </div>
             </ScrollReveal>
           </div>
@@ -598,6 +694,21 @@ export default function SeoLandingPage({
                             </p>
                           </div>
                         </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {Array.isArray(section.links) && section.links.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 pt-1">
+                      {section.links.map((itemLink) => (
+                        <Link
+                          key={itemLink.href}
+                          href={itemLink.href}
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#FFC000] hover:underline"
+                        >
+                          <span>{itemLink.label}</span>
+                          <FiArrowUpRight className="w-3.5 h-3.5" />
+                        </Link>
                       ))}
                     </div>
                   )}

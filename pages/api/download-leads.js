@@ -1,4 +1,27 @@
 import { getExcelFileBuffer, getAllLeadRows } from "../../lib/seoAudit/excelStore";
+import { createHash, timingSafeEqual } from "node:crypto";
+
+function canExport(req) {
+  const expected = process.env.LEADS_EXPORT_TOKEN;
+  const authorization = req.headers.authorization;
+  if (!expected || expected.length < 32 || typeof authorization !== "string" || !authorization.startsWith("Bearer ")) return false;
+  const supplied = authorization.slice(7);
+  const digest = (value) => createHash("sha256").update(value).digest();
+  return timingSafeEqual(digest(expected), digest(supplied));
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"\x27]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "\x27": "&#39;" })[character]);
+}
+
+function safeWebUrl(value) {
+  try {
+    const url = new URL(String(value));
+    return ["http:", "https:"].includes(url.protocol) ? escapeHtml(url.href) : "#";
+  } catch {
+    return "#";
+  }
+}
 
 export const config = {
   api: {
@@ -11,6 +34,14 @@ export default async function handler(req, res) {
     res.setHeader("Allow", ["GET", "HEAD"]);
     res.status(405).json({ error: "Method not allowed. Use GET to download." });
     return;
+  }
+
+  res.setHeader("Cache-Control", "private, no-store, max-age=0");
+  res.setHeader("X-Robots-Tag", "noindex, nofollow");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  if (!canExport(req)) {
+    res.setHeader("WWW-Authenticate", "Bearer");
+    return res.status(401).json({ error: "Unauthorized" });
   }
 
   // JSON export
@@ -27,14 +58,14 @@ export default async function handler(req, res) {
         (r, i) => `
         <tr style="border-bottom: 1px solid #262626;">
           <td style="padding: 12px; color: #a3a3a3;">${i + 1}</td>
-          <td style="padding: 12px; color: #e5e5e5; white-space: nowrap;">${r["Date & Time (IST)"] || "—"}</td>
-          <td style="padding: 12px; font-weight: 600; color: #ffffff;">${r["Full Name"] || "—"}</td>
-          <td style="padding: 12px;"><a href="mailto:${r["Email Address"]}" style="color: #FFD600; text-decoration: none;">${r["Email Address"] || "—"}</a></td>
-          <td style="padding: 12px;"><a href="tel:${r["Phone Number"]}" style="color: #FFD600; text-decoration: none; font-weight: 600;">${r["Phone Number"] || "—"}</a></td>
-          <td style="padding: 12px;"><a href="${r["Website Audited"]}" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; text-decoration: underline;">${r["Website Audited"] || "—"}</a></td>
-          <td style="padding: 12px; text-align: center; color: #ffffff;">${r["SEO Score"] || "—"}</td>
-          <td style="padding: 12px; text-align: center; color: #ffffff;">${r["Performance Score"] || "—"}</td>
-          <td style="padding: 12px; text-align: center;"><span style="padding: 4px 8px; border-radius: 9999px; font-size: 11px; font-weight: 600; background: #22c55e20; color: #4ade80;">${r["Status"] || "Completed"}</span></td>
+          <td style="padding: 12px; color: #e5e5e5; white-space: nowrap;">${escapeHtml(r["Date & Time (IST)"] || "—")}</td>
+          <td style="padding: 12px; font-weight: 600; color: #ffffff;">${escapeHtml(r["Full Name"] || "—")}</td>
+          <td style="padding: 12px;"><a href="mailto:${escapeHtml(r["Email Address"])}" style="color: #FFD600; text-decoration: none;">${escapeHtml(r["Email Address"] || "—")}</a></td>
+          <td style="padding: 12px;"><a href="tel:${escapeHtml(r["Phone Number"])}" style="color: #FFD600; text-decoration: none; font-weight: 600;">${escapeHtml(r["Phone Number"] || "—")}</a></td>
+          <td style="padding: 12px;"><a href="${safeWebUrl(r["Website Audited"])}" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; text-decoration: underline;">${escapeHtml(r["Website Audited"] || "—")}</a></td>
+          <td style="padding: 12px; text-align: center; color: #ffffff;">${escapeHtml(r["SEO Score"] || "—")}</td>
+          <td style="padding: 12px; text-align: center; color: #ffffff;">${escapeHtml(r["Performance Score"] || "—")}</td>
+          <td style="padding: 12px; text-align: center;"><span style="padding: 4px 8px; border-radius: 9999px; font-size: 11px; font-weight: 600; background: #22c55e20; color: #4ade80;">${escapeHtml(r["Status"] || "Completed")}</span></td>
         </tr>
       `
       )
@@ -68,7 +99,7 @@ export default async function handler(req, res) {
               <p style="margin: 6px 0 0 0; color: #737373; font-size: 13px;">Live database of all website audit inquiries</p>
             </div>
             <div>
-              <a href="/api/download-leads" class="btn">📥 Download Excel (.xlsx)</a>
+              <span>Download Excel using an authorized API request.</span>
             </div>
           </div>
           <div style="overflow-x: auto;">

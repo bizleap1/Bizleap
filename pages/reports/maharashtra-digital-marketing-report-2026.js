@@ -4,10 +4,15 @@ import { FiArrowRight, FiBarChart2, FiCheckCircle, FiDatabase, FiTrendingUp } fr
 import { REPORT_2026_DATA, isReportReady } from "../../data/maharashtraReportData";
 
 export async function getStaticProps() {
+  const reportReady = isReportReady();
+  if (process.env.NODE_ENV === "production" && !reportReady) {
+    return { notFound: true };
+  }
+
   return {
     props: {
       report: REPORT_2026_DATA,
-      reportReady: isReportReady(),
+      reportReady,
     },
   };
 }
@@ -32,16 +37,18 @@ export default function MaharashtraReport2026({ report, reportReady }) {
         <title key="title">{`${report.title} | Bizleap`}</title>
         <meta name="description" key="description" content={report.subtitle} />
         <link rel="canonical" href={canonicalUrl} />
-        {!reportReady && <meta name="robots" content="noindex, nofollow" />}
+        {!reportReady && <meta name="robots" content="noindex, nofollow" key="robots" />}
         <meta property="og:title" content={`${report.title} | Bizleap`} key="og:title" />
         <meta property="og:description" content={report.subtitle} key="og:description" />
         <meta property="og:url" content={canonicalUrl} key="og:url" />
         <meta name="twitter:title" content={`${report.title} | Bizleap`} key="twitter:title" />
         <meta name="twitter:description" content={report.subtitle} key="twitter:description" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(reportSchema) }}
-        />
+        {reportReady && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(reportSchema) }}
+          />
+        )}
       </Head>
 
       <article className="bg-black text-white min-h-screen font-[family-name:var(--font-inter)] pt-32 lg:pt-36 pb-20 px-6 sm:px-8 lg:px-12">

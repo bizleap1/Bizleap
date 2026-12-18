@@ -6,25 +6,12 @@ import { motion, useInView } from "framer-motion";
 
 // ------------------- Scroll Animation -------------------
 function ScrollView({ children, delay = 0 }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -200px 0px" });
-
-  const variants = {
-    hidden: { opacity: 0, y: 20, filter: "blur(12px)" },
-    visible: {
-      opacity: 1,
-      y: 0,
-      filter: "blur(0px)",
-      transition: { delay, duration: 0.6, ease: "easeInOut" },
-    },
-  };
-
   return (
     <motion.div
-      ref={ref}
-      initial="hidden"
-      animate={inView ? "visible" : "hidden"}
-      variants={variants}
+      initial={{ opacity: 1, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px" }}
+      transition={{ delay, duration: 0.5, ease: "easeOut" }}
     >
       {children}
     </motion.div>
@@ -36,9 +23,8 @@ import { CLIENT_CATEGORIES } from "../data/clientsData";
 // ------------------- Infinite Logo Slider -------------------
 function InfiniteLogoSlider({ clients }) {
   const sliderRef = useRef(null);
-  // Duplicate the array multiple times so it always fills large screens, 
-  // even if a category only has 1 or 2 items.
-  const multiplier = 12;
+  // Keep enough duplicates for seamless wide-screen looping without inflating DOM nodes
+  const multiplier = Math.max(3, Math.ceil(14 / Math.max(clients.length, 1)));
   const total = Array(multiplier).fill(clients).flat();
 
   useEffect(() => {
@@ -100,6 +86,7 @@ function InfiniteLogoSlider({ clients }) {
                 alt={client.name}
                 width={200}
                 height={120}
+                sizes="(max-width: 640px) 100px, (max-width: 1024px) 130px, 160px"
                 className="object-contain w-full h-full transition-transform duration-300"
               />
             </div>

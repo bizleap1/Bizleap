@@ -748,6 +748,34 @@ function CreatorsHero() {
   );
 }
 
+// Deterministic ordering: featured names first, then entries with artwork, then text-only entries
+function sortCreatorItems(data, topNames = []) {
+  const topCreators = [];
+  const withImage = [];
+  const withoutImage = [];
+
+  data.forEach((item) => {
+    const isTopCreator = topNames.some((name) =>
+      item.name.toLowerCase().includes(name.toLowerCase())
+    );
+    if (isTopCreator) {
+      topCreators.push(item);
+    } else if (item.image && item.image !== "-") {
+      withImage.push(item);
+    } else {
+      withoutImage.push(item);
+    }
+  });
+
+  topCreators.sort((a, b) => {
+    const idxA = topNames.findIndex((name) => a.name.toLowerCase().includes(name.toLowerCase()));
+    const idxB = topNames.findIndex((name) => b.name.toLowerCase().includes(name.toLowerCase()));
+    return idxA - idxB;
+  });
+
+  return [...topCreators, ...withImage, ...withoutImage];
+}
+
 // ------------------- Main Component -------------------
 export default function CreatorsSection() {
   const [filter, setFilter] = useState("influencer");
@@ -762,50 +790,12 @@ export default function CreatorsSection() {
   const [influencerGenderFilter, setInfluencerGenderFilter] = useState([]);
   const [influencerLocationFilter, setInfluencerLocationFilter] = useState([]);
 
-  const [shuffledData, setShuffledData] = useState({
-    influencer: influencersData,
-    magazine: magazinesData,
-    newspaper: newspapersData,
-    digital: digitalPlatformsData,
-  });
-
-  useEffect(() => {
-    const customSort = (data, topNames = []) => {
-      // First, shuffle the data
-      const shuffled = [...data];
-
-      const topCreators = [];
-      const withImage = [];
-      const withoutImage = [];
-
-      shuffled.forEach(item => {
-        const isTopCreator = topNames.some(name => item.name.toLowerCase().includes(name.toLowerCase()));
-        if (isTopCreator) {
-          topCreators.push(item);
-        } else if (item.image && item.image !== "-") {
-          withImage.push(item);
-        } else {
-          withoutImage.push(item);
-        }
-      });
-
-      // Ensure topCreators strictly follow the order defined in topNames
-      topCreators.sort((a, b) => {
-        const idxA = topNames.findIndex(name => a.name.toLowerCase().includes(name.toLowerCase()));
-        const idxB = topNames.findIndex(name => b.name.toLowerCase().includes(name.toLowerCase()));
-        return idxA - idxB;
-      });
-
-      return [...topCreators, ...withImage, ...withoutImage];
-    };
-
-    setShuffledData({
-      influencer: customSort(influencersData, []),
-      magazine: customSort(magazinesData),
-      newspaper: customSort(newspapersData),
-      digital: customSort(digitalPlatformsData),
-    });
-  }, []);
+  const [shuffledData] = useState(() => ({
+    influencer: sortCreatorItems(influencersData, []),
+    magazine: sortCreatorItems(magazinesData),
+    newspaper: sortCreatorItems(newspapersData),
+    digital: sortCreatorItems(digitalPlatformsData),
+  }));
 
   const sections = [
     { label: "Influencers", key: "influencer", data: shuffledData.influencer },
@@ -1503,7 +1493,7 @@ const magazinesData = [
   { id: 4, name: "Femina", websiteLink: "https://www.femina.in/", genre: "Lifestyle", readership: 1100000, frequency: "Monthly", adRate: "₹3,00,000/page", minBudget: 300000, language: "English", recommended: false, image: "/Creators/femina.png" },
   { id: 5, name: "Digit", websiteLink: "https://www.digit.in/", genre: "Technology", readership: 300000, frequency: "Monthly", adRate: "₹1,50,000/page", minBudget: 150000, language: "English", recommended: false, image: "/Creators/digit.png" },
   { id: 6, name: "Outlook Traveller", websiteLink: "https://www.outlookindia.com/traveller/", genre: "Travel", readership: 450000, frequency: "Monthly", adRate: "₹2,00,000/page", minBudget: 200000, language: "English", recommended: false, image: "/Creators/Outlook Traveller.png" },
-  { id: 7, name: "Grihshobha", websiteLink: "#", genre: "Lifestyle", readership: 5000000, frequency: "Monthly", adRate: "₹1,80,000/page", minBudget: 180000, language: "Hindi", recommended: true, image: "/Creators/grihshobha.png" },
+  { id: 7, name: "Grihshobha", websiteLink: "#", genre: "Lifestyle", readership: 5000000, frequency: "Monthly", adRate: "₹1,80,000/page", minBudget: 180000, language: "Hindi", recommended: true, image: "-" },
   { id: 8, name: "Forbes India", websiteLink: "https://www.forbesindia.com/", genre: "Business", readership: 500000, frequency: "Monthly", adRate: "₹5,00,000/page", minBudget: 500000, language: "English", recommended: false, image: "/Creators/Forbes India.png" }
 ];
 

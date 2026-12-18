@@ -5,6 +5,8 @@
  * /case-studies/[slug], landing page links, and sitemap-0.xml).
  */
 
+import { BUSINESS_INFO } from "../lib/businessInfo";
+
 export const CASE_STUDIES_HUB = {
   url: "/case-studies",
   metaTitle: "Meta Ads Case Studies | Bizleap – Digital Marketing Agency Nagpur",
@@ -27,8 +29,8 @@ export const CASE_STUDY_CTA = {
   heading: "Want results like these for your business?",
   description:
     "Bizleap has managed more than ₹1 crore in ad spend for 350+ brands. Book a free ads audit and we'll show you where your budget is leaking.",
-  phoneDisplay: "+91 812 812 1004",
-  phoneHref: "tel:+918128121004",
+  phoneDisplay: BUSINESS_INFO.primaryPhone,
+  phoneHref: BUSINESS_INFO.primaryPhoneHref,
   emailDisplay: "Kaushal@bizleap.in",
   emailHref: "mailto:Kaushal@bizleap.in",
 };
@@ -37,6 +39,7 @@ export const CASE_STUDIES_DATA = [
   {
     slug: "asma-education-meta-ads",
     published: true,
+    leadId: "praveer-tarudkar",
     client: "Advait Share Market Academy (ASMA)",
     industry: "Education & Stock Market Coaching",
     city: "Nagpur, Maharashtra",
@@ -49,7 +52,7 @@ export const CASE_STUDIES_DATA = [
       "digital-marketing-agency-for-startups-and-smes-maharashtra",
       "digital-marketing-agency-nagpur-marathi",
     ],
-    metaTitle: "ASMA Case Study: 12x ROAS on Meta Ads for Education | Bizleap",
+    metaTitle: "ASMA Case Study: ~12x Campaign ROAS on Meta Ads | Bizleap",
     metaDescription:
       "How Bizleap fixed mistargeted Meta Ads for a Nagpur stock market academy and turned ₹16.8K in ad spend into 22 walk-ins and 5 admissions.",
     keywords: [
@@ -57,10 +60,14 @@ export const CASE_STUDIES_DATA = [
       "Meta ads for coaching institute",
       "admission ads agency",
     ],
-    h1: "From Poor-Quality Leads to 12x ROAS for a Stock Market Academy",
-    headline: "From Poor-Quality Leads to 12x ROAS for a Stock Market Academy",
+    h1: "From Poor-Quality Leads to ~12x Campaign ROAS for a Stock Market Academy",
+    headline: "From Poor-Quality Leads to ~12x Campaign ROAS for a Stock Market Academy",
     summary:
       "How Bizleap fixed mistargeted Meta Ads for a Nagpur stock market academy and turned ₹16.8K in ad spend into 22 walk-ins and 5 admissions.",
+    businessContext:
+      "Advait Share Market Academy (ASMA) operates stock market training programs in Nagpur targeting graduates, professionals, and retail investors looking for structured financial market education.",
+    campaignObjective:
+      "Generate qualified local enquiries from adult learners inside Nagpur willing to attend in-person academy counselling and enroll in ₹40,000+ courses, while staying compliant with Meta's financial education ad rules.",
     challenge:
       "ASMA, a stock market education academy in Nagpur, was getting plenty of enquiries, but very few of them turned into admissions. The ads were also getting rejected under Meta's financial services policy.",
     whatWeFound: [
@@ -81,7 +88,7 @@ export const CASE_STUDIES_DATA = [
       "₹16,854 ad spend",
       "22 walk-ins at the academy",
       "5 admissions, about ₹2,00,000 in course revenue",
-      "About 12x return on ad spend",
+      "About 12x campaign return on ad spend (November 2026 campaign)",
     ],
     timeline: "November 2026",
     servicesUsed: [
@@ -90,11 +97,32 @@ export const CASE_STUDIES_DATA = [
       "Policy-Compliant Copywriting",
       "Admission Tracking",
     ],
+    relatedServiceLinks: [
+      { label: "Meta Ads Agency in Nagpur", href: "/meta-ads-agency-in-nagpur" },
+      { label: "Social Media & Performance Marketing", href: "/socialmedia" },
+      { label: "PPC & Lead Generation", href: "/ppc-advertising-agency" },
+      { label: "Digital Marketing in Nagpur", href: "/digital-marketing-agency-in-nagpur" },
+    ],
+    metricDefinitions:
+      "Campaign ROAS (~12x) reflects reported November 2026 enrolled course fee revenue (~₹2,00,000 across 5 admissions) divided by ₹16,854 direct Meta ad spend (~11.87x rounded to ~12x). Walk-ins (22) track prospects who visited the Nagpur academy after enquiry.",
+    attributionLimitations:
+      "Reflects the documented November 2026 Meta Ads campaign window only and excludes counselor salaries, classroom overheads, agency management fee, and any non-ad walk-ins from organic word-of-mouth.",
+    lessonsLearned: [
+      "Auditing geo-targeting and placements uncovered All-India leakage and wasted WhatsApp Status impressions before raising budget.",
+      "High-ticket classroom courses (₹40,000+) convert materially better when age targeting reflects decision-makers (21+) living near commuter radii.",
+      "Framing ad copy strictly around educational curriculum eliminates policy rejections while attracting serious academy visitors.",
+    ],
+    relatedGuideLinks: [
+      { label: "12-Point Nagpur Agency Checklist", href: "/blogs/how-to-choose-digital-marketing-agency-nagpur" },
+      { label: "Top 10 Agencies in Nagpur (2026)", href: "/blogs/top-digital-marketing-agencies-in-nagpur" },
+    ],
     datePublished: "2026-12-06",
+    dateModified: "2026-12-18",
   },
   {
     slug: "toni-and-guy-salon-meta-ads",
     published: true,
+    leadId: "praveer-tarudkar",
     client: "TONI&GUY Nagpur",
     industry: "Luxury Salon & Beauty",
     city: "Nagpur, Maharashtra",
@@ -108,23 +136,27 @@ export const CASE_STUDIES_DATA = [
       "digital-marketing-agency-nagpur-marathi",
     ],
     metaTitle:
-      "TONI&GUY Nagpur Case Study: 193 Salon Bookings via Meta Ads | Bizleap",
+      "TONI&GUY Nagpur Case Study: 193 WhatsApp Conversations via Meta Ads | Bizleap",
     metaDescription:
-      "How Bizleap drove 193 WhatsApp booking enquiries for TONI&GUY Nagpur, with cost per conversation as low as ₹4.55 on reels.",
+      "How Bizleap drove 193 WhatsApp conversations for TONI&GUY Nagpur in one month on Meta Ads, with Back Facial reels at ₹4.55 per conversation.",
     keywords: [
       "salon marketing Nagpur",
       "Meta ads for salons",
       "beauty business lead generation",
     ],
-    h1: "193 Booking Conversations for a Premium Salon in One Month",
-    headline: "193 Booking Conversations for a Premium Salon in One Month",
+    h1: "193 WhatsApp Conversations for a Premium Salon in One Month",
+    headline: "193 WhatsApp Conversations for a Premium Salon in One Month",
     summary:
-      "How Bizleap drove 193 WhatsApp booking enquiries for TONI&GUY Nagpur, with cost per conversation as low as ₹4.55 on reels.",
+      "How Bizleap drove 193 WhatsApp conversations for TONI&GUY Nagpur in one month on Meta Ads, with cost per conversation as low as ₹4.55 on reels.",
+    businessContext:
+      "TONI&GUY Nagpur is a luxury hair, scalp care, and beauty salon serving clients across Nagpur's affluent neighborhoods.",
+    campaignObjective:
+      "Drive direct Click-to-WhatsApp service enquiry conversations for signature high-ticket treatments during the festive season without bloating media spend.",
     challenge:
-      "TONI&GUY Nagpur wanted more bookings for premium services such as Kérastase Head Spa, Back Facial and Glam Makeup, from customers in Nagpur's premium neighbourhoods.",
+      "TONI&GUY Nagpur wanted more enquiry conversations for premium services such as Kérastase Head Spa, Back Facial and Glam Makeup, from customers in Nagpur's premium neighbourhoods.",
     strategyHeading: "Our Strategy",
     whatWeDid: [
-      "Click-to-WhatsApp ads, so customers could book directly in chat.",
+      "Click-to-WhatsApp ads, so customers could start an enquiry directly in chat.",
       "Service-wise ad sets for Head Spa, Back Facial and Makeup.",
       "Static and reel creatives tested side by side, with the winners scaled.",
       "Festive creatives timed to Karwa Chauth and Diwali.",
@@ -132,7 +164,7 @@ export const CASE_STUDIES_DATA = [
     ],
     resultsHeading: "Results (13 Oct – 10 Nov 2026)",
     results: [
-      "193 WhatsApp booking conversations",
+      "193 WhatsApp booking conversations initiated",
       "₹6,097 total spend including GST",
       "Hair Spa & Back campaign: 157 conversations at ₹21.59 each",
       "Back Facial reel: ₹4.55 per conversation, the best performer",
@@ -145,11 +177,32 @@ export const CASE_STUDIES_DATA = [
       "Reels & Static Creative Testing",
       "Festive Campaign Execution",
     ],
+    relatedServiceLinks: [
+      { label: "Social Media Marketing Services", href: "/socialmedia" },
+      { label: "Meta Ads Agency in Nagpur", href: "/meta-ads-agency-in-nagpur" },
+      { label: "Social Media Marketing Agency", href: "/social-media-marketing-agency" },
+      { label: "Digital Marketing in Nagpur", href: "/digital-marketing-agency-in-nagpur" },
+    ],
+    metricDefinitions:
+      "193 WhatsApp conversations tracks total messaging conversations initiated via Click-to-WhatsApp ads between 13 Oct and 10 Nov 2026 on ₹6,097 total platform spend including GST (overall Hair Spa & Back campaign: 157 conversations at ₹21.59 each; Back Facial reel ad: ₹4.55 per conversation; 1.56% link/ad CTR).",
+    attributionLimitations:
+      "Measures initiated WhatsApp enquiry chats inside Meta Ads Manager rather than final billed salon POS appointments; front-desk confirmation and showroom walk-in closing remain tracked separately by the salon reception team.",
+    lessonsLearned: [
+      "Splitting specific treatments (Head Spa, Back Facial, Glam Makeup) into individual ad sets outperforms generic salon awareness ads.",
+      "Testing static graphics alongside vertical service Reels revealed major cost-per-conversation efficiency on focused Reels.",
+      "Festive timing around Karwa Chauth and Diwali pairs naturally with fast WhatsApp scheduling links.",
+    ],
+    relatedGuideLinks: [
+      { label: "Top 10 Agencies in Nagpur (2026)", href: "/blogs/top-digital-marketing-agencies-in-nagpur" },
+      { label: "Creator & Influencer Partnerships Guide", href: "/blogs/creator-influencer-partnerships-guide" },
+    ],
     datePublished: "2026-12-06",
+    dateModified: "2026-12-18",
   },
   {
     slug: "tifstay-lead-generation",
     published: true,
+    leadId: "praveer-tarudkar",
     client: "Tifstay",
     industry: "Food-Tech & PG Marketplace",
     city: "Nagpur, Maharashtra",
@@ -174,6 +227,10 @@ export const CASE_STUDIES_DATA = [
     headline: "192 Leads in 8 Days for a Tiffin & PG Marketplace",
     summary:
       "How Bizleap generated 192 leads in 8 days for Tifstay, Nagpur's tiffin and PG marketplace, by targeting students and working professionals.",
+    businessContext:
+      "Tifstay is a local food-tech and accommodation discovery marketplace in Nagpur helping college students and young working professionals find verified tiffin subscriptions and PG housing.",
+    campaignObjective:
+      "Validate student versus working-professional demand rapidly and scale lead volume at low acquisition cost during an October 2026 sprint.",
     challenge:
       "Tifstay connects students and working professionals in Nagpur with tiffin services and PG accommodation. It needed a steady, affordable flow of enquiries.",
     strategyHeading: "Our Strategy",
@@ -197,11 +254,31 @@ export const CASE_STUDIES_DATA = [
       "Startup Lead Generation",
       "Budget Optimization",
     ],
+    relatedServiceLinks: [
+      { label: "Meta Ads Agency in Nagpur", href: "/meta-ads-agency-in-nagpur" },
+      { label: "Startups & SMEs Marketing", href: "/digital-marketing-agency-for-startups-and-smes-maharashtra" },
+      { label: "PPC Advertising Agency", href: "/ppc-advertising-agency" },
+      { label: "Digital Marketing in Nagpur", href: "/digital-marketing-agency-in-nagpur" },
+    ],
+    metricDefinitions:
+      "192 leads reflects Meta Ads Manager lead submissions across the 8-day October 2026 campaign at an average CPL of ₹21.53 including GST (2-day test sprint: 22 leads at ₹11.86 CPL; Students ad set: ₹17.95 CPL).",
+    attributionLimitations:
+      "Captures ad-attributed enquiries within the 8-day October 2026 test-and-scale sprint; downstream subscription duration or PG lease tenure is managed independently by Tifstay.",
+    lessonsLearned: [
+      "Running a 48-hour validation budget before scaling separates high-response student clusters from slower segments without burning launch capital.",
+      "Segmenting college hostel zones separately from corporate hubs clarifies exactly where budget scales cleanly.",
+    ],
+    relatedGuideLinks: [
+      { label: "Top Agencies for Startups & SMEs in Maharashtra", href: "/blogs/top-digital-marketing-agencies-maharashtra-startups-smes" },
+      { label: "12-Point Nagpur Agency Checklist", href: "/blogs/how-to-choose-digital-marketing-agency-nagpur" },
+    ],
     datePublished: "2026-12-06",
+    dateModified: "2026-12-18",
   },
   {
     slug: "miraya-fashion-hiring-ads",
     published: true,
+    leadId: "praveer-tarudkar",
     client: "Miraya By Garima",
     industry: "Fashion Boutique & Retail",
     city: "Nagpur, Maharashtra",
@@ -226,6 +303,10 @@ export const CASE_STUDIES_DATA = [
     headline: "35 Job Applicants in One Week for a Fashion Boutique",
     summary:
       "How Bizleap used Meta Ads to bring 35 job applicants to a Nagpur fashion boutique in one week, at ₹20.73 per applicant.",
+    businessContext:
+      "Miraya By Garima is a fashion boutique and apparel retail brand headquartered in Nagpur with seasonal shopper reach extending across Vidarbha.",
+    campaignObjective:
+      "Source Sales Manager job candidates within one week using a micro-budget hyperlocal WhatsApp campaign instead of traditional recruitment portals.",
     challenge:
       "Miraya By Garima, a fashion boutique in Nagpur, needed to hire Sales Managers quickly, without paying for a job portal or a recruiter.",
     strategyHeading: "Our Strategy",
@@ -250,11 +331,30 @@ export const CASE_STUDIES_DATA = [
       "Static Ad Design",
       "Regional Diwali Campaigns",
     ],
+    relatedServiceLinks: [
+      { label: "Meta Ads Agency in Nagpur", href: "/meta-ads-agency-in-nagpur" },
+      { label: "Digital Marketing in Vidarbha", href: "/digital-marketing-agency-in-vidarbha" },
+      { label: "Social Media Marketing Services", href: "/socialmedia" },
+      { label: "Small Business Marketing", href: "/digital-marketing-for-small-businesses" },
+    ],
+    metricDefinitions:
+      "35 job applicants counts direct WhatsApp application conversations received during the 7-day Nagpur recruitment flight out of ₹725 total ad spend including GST (₹20.73 per applicant vs ₹25–55 benchmark forecast of 15–35 applicants).",
+    attributionLimitations:
+      "Measures initial candidate enquiries initiated on WhatsApp; candidate screening, store interviews, and final retention are outside ad platform metrics. Note on the regional Diwali sales campaign mentions geographic scope only without unverified revenue claims.",
+    lessonsLearned: [
+      "Removing multi-page resume forms in favor of a clear static role card + 1-tap Click-to-WhatsApp CTA drives fast local candidate response.",
+      "Micro-budgets (under ₹1,000) work effectively when targeting radius and role copy match local retail talent.",
+    ],
+    relatedGuideLinks: [
+      { label: "Top Agencies in Vidarbha (2026)", href: "/blogs/top-digital-marketing-agencies-in-vidarbha" },
+    ],
     datePublished: "2026-12-06",
+    dateModified: "2026-12-18",
   },
   {
     slug: "suko-d2c-fashion-meta-ads",
     published: true,
+    leadId: "praveer-tarudkar",
     client: "SUKO",
     industry: "D2C Women's Workwear",
     city: "Maharashtra & Pan-India D2C",
@@ -281,6 +381,10 @@ export const CASE_STUDIES_DATA = [
     headline: "Launching a Premium Women's Workwear Brand with Full-Funnel Ads",
     summary:
       "How Bizleap built awareness and high-intent leads for SUKO, a premium Indian women's workwear brand, with a full-funnel Meta Ads strategy.",
+    businessContext:
+      "SUKO (ICW by Suko) is an Indian D2C women's executive workwear brand positioning tailored garments above ₹10,000 for professional women.",
+    campaignObjective:
+      "Build initial brand reach among working women across key metro/Maharashtra audiences and convert interest into direct buyer conversations for high-ticket apparel.",
     challenge:
       "SUKO sells premium executive workwear for Indian women, with products priced above ₹10,000. As a new brand, it needed awareness first and then serious buyers.",
     strategyHeading: "Our Strategy",
@@ -305,11 +409,31 @@ export const CASE_STUDIES_DATA = [
       "Website Conversion Testing",
       "WhatsApp / Messaging Ads",
     ],
+    relatedServiceLinks: [
+      { label: "E-Commerce Digital Marketing", href: "/ecommerce-digital-marketing-agency" },
+      { label: "Social Media Marketing Services", href: "/socialmedia" },
+      { label: "Brand Identity Design", href: "/brandidentity" },
+      { label: "Maharashtra Digital Marketing Hub", href: "/best-digital-marketing-agency-in-maharashtra" },
+    ],
+    metricDefinitions:
+      "1.42 lakh reach and 1.67 lakh impressions reflect top-of-funnel Meta campaign delivery; 39 buyer conversations and 2.09% CTR reflect the Diwali messaging funnel performance.",
+    attributionLimitations:
+      "Tracks reach, impressions, messaging CTR, and buyer conversations generated via Meta Ads Manager; private concierge invoice closing and repeat order LTV stay inside brand store records.",
+    lessonsLearned: [
+      "New apparel labels above ₹10,000 AOV frequently see stronger buyer confidence through one-to-one sizing and styling conversations than immediate cold cart checkouts.",
+      "Warm video/engagement pools built at top-of-funnel lower messaging resistance during seasonal festive peaks.",
+    ],
+    relatedGuideLinks: [
+      { label: "Psychology of Conversions in UI/UX", href: "/blogs/psychology-of-conversions-ui-ux" },
+      { label: "Omnichannel Brand Scaling Guide", href: "/blogs/data-driven-brand-scaling" },
+    ],
     datePublished: "2026-12-06",
+    dateModified: "2026-12-18",
   },
   {
     slug: "publycare-b2b-pharmacy-ads",
     published: true,
+    leadId: "praveer-tarudkar",
     client: "PublyCare",
     industry: "Healthcare & B2B App Platform",
     city: "Sitabuldi, Nagpur",
@@ -334,6 +458,10 @@ export const CASE_STUDIES_DATA = [
     headline: "Hyperlocal B2B Ads to Onboard Pharmacies onto a Healthcare App",
     summary:
       "How Bizleap used hyperlocal Meta Ads to reach pharmacy owners near Sitabuldi, Nagpur, and onboard them onto the PublyCare app.",
+    businessContext:
+      "PublyCare is a Nagpur-based local healthcare discovery platform connecting patients with neighborhood pharmacies, doctors, and ambulance services.",
+    campaignObjective:
+      "Reach pharmacy store owners concentrated around Sitabuldi market via low-budget hyperlocal ads and start direct B2B app-listing onboarding conversations.",
     challenge:
       "PublyCare, a pharmacy, doctor and ambulance platform in Nagpur, needed pharmacy owners to list on its app. That is a niche B2B audience that's hard to reach.",
     strategyHeading: "Our Strategy",
@@ -356,7 +484,26 @@ export const CASE_STUDIES_DATA = [
       "Placement Analysis",
       "UGC Reels & Click-to-WhatsApp",
     ],
+    relatedServiceLinks: [
+      { label: "Meta Ads Agency in Nagpur", href: "/meta-ads-agency-in-nagpur" },
+      { label: "PPC Advertising Agency", href: "/ppc-advertising-agency" },
+      { label: "Digital Strategy Company", href: "/digital-strategy-company" },
+      { label: "Digital Marketing in Nagpur", href: "/digital-marketing-agency-in-nagpur" },
+    ],
+    metricDefinitions:
+      "18 pharmacy owner conversations measures Click-to-WhatsApp chats initiated on ₹2,000 total budget including GST (~₹111 average spend per B2B owner conversation).",
+    attributionLimitations:
+      "Reports ad-driven WhatsApp conversations near Sitabuldi; final pharmacy KYC verification and live app catalog activation are completed by PublyCare's onboarding team.",
+    lessonsLearned: [
+      "Peer UGC reels featuring real local pharmacy owners establish immediate B2B trust faster than polished product mockups.",
+      "Tight commercial-cluster radius targeting around wholesale/retail zones (such as Sitabuldi) prevents small B2B budgets from leaking across residential suburbs.",
+    ],
+    relatedGuideLinks: [
+      { label: "B2B Marketing Automation Playbook", href: "/blogs/marketing-automation-b2b" },
+      { label: "Top Agencies for Startups & SMEs in Maharashtra", href: "/blogs/top-digital-marketing-agencies-maharashtra-startups-smes" },
+    ],
     datePublished: "2026-12-06",
+    dateModified: "2026-12-18",
   },
   {
     slug: "britannia",

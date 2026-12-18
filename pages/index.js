@@ -1,4 +1,5 @@
 import Head from "next/head";
+import { HOME_FAQS } from "../data/homeFaqs";
 import dynamic from "next/dynamic";
 import AboutSection from "../components/AboutSection";
 import Hero from "../components/Hero";
@@ -16,16 +17,16 @@ export default function Home() {
     <>
     <Head>
         <title key="title">Bizleap - Best Digital Marketing Agency in Nagpur, Maharashtra</title>
-        <meta name="description" content="Bizleap is a digital marketing and web development agency helping brands grow online through SEO, modern websites, creative design, and technology-driven solutions." key="description" />
+        <meta name="description" content="Bizleap is a digital marketing agency in Nagpur, Maharashtra helping businesses grow with SEO, web development, branding, Meta Ads, and AI solutions." key="description" />
         <link rel="canonical" href="https://www.bizleap.in/" />
         <meta property="og:title" content="Bizleap - Best Digital Marketing Agency in Nagpur, Maharashtra" key="og:title" />
-        <meta property="og:description" content="Bizleap is a digital marketing and web development agency helping brands grow online through SEO, modern websites, creative design, and technology-driven solutions." key="og:description" />
+        <meta property="og:description" content="Bizleap is a digital marketing agency in Nagpur, Maharashtra helping businesses grow with SEO, web development, branding, Meta Ads, and AI solutions." key="og:description" />
         <meta property="og:url" content="https://www.bizleap.in/" key="og:url" />
         <meta name="twitter:title" content="Bizleap - Best Digital Marketing Agency in Nagpur, Maharashtra" key="twitter:title" />
-        <meta name="twitter:description" content="Bizleap is a digital marketing and web development agency helping brands grow online through SEO, modern websites, creative design, and technology-driven solutions." key="twitter:description" />
+        <meta name="twitter:description" content="Bizleap is a digital marketing agency in Nagpur, Maharashtra helping businesses grow with SEO, web development, branding, Meta Ads, and AI solutions." key="twitter:description" />
         <meta
           name="keywords"
-          content="bizleap, digital marketing, web development, branding, seo services, B2B web design USA, creative design London UK, SEO agency Dubai UAE, global brand growth"
+          content="bizleap, best digital marketing agency in nagpur, digital marketing agency in nagpur, digital marketing company in nagpur, seo company in nagpur, web development nagpur, digital marketing maharashtra"
         />
         <script
           type="application/ld+json"
@@ -37,8 +38,8 @@ export default function Home() {
                   "@type": "WebPage",
                   "@id": "https://www.bizleap.in/#webpage",
                   "url": "https://www.bizleap.in/",
-                  "name": "Bizleap - The best digital marketing company in Nagpur",
-                  "description": "Bizleap is a digital marketing and web development agency helping brands grow online through SEO, modern websites, creative design, and technology-driven solutions.",
+                  "name": "Bizleap - Best Digital Marketing Agency in Nagpur, Maharashtra",
+                  "description": "Bizleap is a digital marketing agency in Nagpur, Maharashtra helping businesses grow with SEO, web development, branding, Meta Ads, and AI solutions.",
                   "isPartOf": { "@id": "https://www.bizleap.in/#website" },
                   "about": { "@id": "https://www.bizleap.in/#organization" },
                   "breadcrumb": {
@@ -50,23 +51,11 @@ export default function Home() {
                 },
                 {
                   "@type": "FAQPage",
-                  "mainEntity": [
-                    {
-                      "@type": "Question",
-                      "name": "What services does Bizleap offer?",
-                      "acceptedAnswer": { "@type": "Answer", "text": "Bizleap offers UI/UX & Web Design, Brand Identity Design, SEO & Website Audits, Social Media Marketing, AI Services, and Influencer Marketing." }
-                    },
-                    {
-                      "@type": "Question",
-                      "name": "Where is Bizleap located?",
-                      "acceptedAnswer": { "@type": "Answer", "text": "Bizleap is located at 8, Wardha Rd, Near Sai Mandir, Sawarkar Nagar, Gajanan Nagar, Nagpur, Maharashtra 440015, India." }
-                    },
-                    {
-                      "@type": "Question",
-                      "name": "How can I contact Bizleap?",
-                      "acceptedAnswer": { "@type": "Answer", "text": "You can reach Bizleap at +91 70970 95152 or via email at bizleapinc@gmail.com." }
-                    }
-                  ]
+                  "mainEntity": HOME_FAQS.map(({ question, answer }) => ({
+                    "@type": "Question",
+                    "name": question,
+                    "acceptedAnswer": { "@type": "Answer", "text": answer }
+                  }))
                 }
               ]
             })

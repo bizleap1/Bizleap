@@ -4,6 +4,10 @@ export default function Document() {
   return (
     <Html lang="en" className="scroll-smooth">
       <Head>
+        {/* Google Tag Manager (GTM-MHXJLHNC) */}
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MHXJLHNC" />
+        {/* End Google Tag Manager (GTM-MHXJLHNC) */}
+
         {/* Google Tag Manager */}
         <script
           dangerouslySetInnerHTML={{
@@ -21,9 +25,6 @@ export default function Document() {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
         <meta name="google-site-verification" content="XuetXPhZawkYQinUNS-qbpYv5vrNEV4voDgVVGuAPxQ" />
-
-        {/* Basic SEO */}
-        <meta name="robots" content="index, follow" />
 
         {/* Google Analytics (GA4) */}
         <script async src={`https://www.googletagmanager.com/gtag/js?id=G-6Z90883EN6`}></script>
@@ -62,7 +63,7 @@ export default function Document() {
         {/* Google Tag Manager (noscript) */}
         <noscript
           dangerouslySetInnerHTML={{
-            __html: `<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TD6L89S5" height="0" width="0" style="display:none;visibility:hidden"></iframe>`,
+            __html: `<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TD6L89S5" height="0" width="0" style="display:none;visibility:hidden"></iframe><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MHXJLHNC" height="0" width="0" style="display:none;visibility:hidden"></iframe>`,
           }}
         />
         {/* End Google Tag Manager (noscript) */}

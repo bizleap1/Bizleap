@@ -1,8 +1,10 @@
 import Head from 'next/head';
+import { BUSINESS_INFO } from '../lib/businessInfo';
 
 const GlobalSchema = () => {
     const siteUrl = "https://www.bizleap.in";
     const brandName = "Bizleap";
+    const nagpur = BUSINESS_INFO.locations.nagpur;
 
     const schema = {
         "@context": "https://schema.org",
@@ -11,7 +13,7 @@ const GlobalSchema = () => {
                 "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
                 "@id": `${siteUrl}/#organization`,
                 "name": brandName,
-                "legalName": "Bizleap INC",
+                "legalName": BUSINESS_INFO.name,
                 "alternateName": "Bizleap",
                 "url": siteUrl,
                 "image": `${siteUrl}/og-image.png`,
@@ -24,31 +26,17 @@ const GlobalSchema = () => {
                 "description": "Bizleap INC (Bizleap) is a full-service digital marketing and technology agency headquartered in Nagpur with a 35+ member team serving 350+ brands across Maharashtra, Gujarat, Delhi, Karnataka, and West Bengal.",
                 "address": {
                     "@type": "PostalAddress",
-                    "streetAddress": "2 Wardha Road, Sawarkar Nagar",
-                    "addressLocality": "Nagpur",
-                    "addressRegion": "Maharashtra",
-                    "postalCode": "440015",
-                    "addressCountry": "IN"
+                    "streetAddress": nagpur.streetAddress,
+                    "addressLocality": nagpur.city,
+                    "addressRegion": nagpur.state,
+                    "postalCode": nagpur.postalCode,
+                    "addressCountry": nagpur.country
                 },
-                // TODO: confirm exact Google Maps pin coordinates for 2 Wardha Road, Sawarkar Nagar, Nagpur 440015
-                "geo": {
-                    "@type": "GeoCoordinates",
-                    "latitude": "21.1180",
-                    "longitude": "79.0640"
-                },
-                "hasMap": "https://www.google.com/maps/search/?api=1&query=Bizleap,+2+Wardha+Road,+Sawarkar+Nagar,+Nagpur+440015",
+                "hasMap": `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BUSINESS_INFO.mapsQuery)}`,
                 "priceRange": "₹₹",
-                "telephone": "+91 812 812 1004",
-                "email": "bizleapinc@gmail.com",
-                // TODO: confirm opening hours (currently listed Mon-Sat 10:00-19:00)
-                "openingHoursSpecification": [
-                    {
-                        "@type": "OpeningHoursSpecification",
-                        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-                        "opens": "10:00",
-                        "closes": "19:00"
-                    }
-                ],
+                "telephone": nagpur.phone,
+                "email": BUSINESS_INFO.email,
+                "openingHoursSpecification": nagpur.openingHoursSpecification,
                 "areaServed": [
                     { "@type": "City", "name": "Nagpur" },
                     { "@type": "Place", "name": "Vidarbha" },
@@ -101,39 +89,35 @@ const GlobalSchema = () => {
                     },
                     {
                         "@type": "Person",
-                        "@id": `${siteUrl}/authors/praveer-tarudkar#person`,
+                        "@id": "https://praveertarudkar.in/#person",
                         "name": "Praveer Sunil Tarudkar",
                         "alternateName": "Praveer Tarudkar",
-                        "jobTitle": "Meta Ads Specialist & Web Developer, Bizleap",
-                        "url": `${siteUrl}/authors/praveer-tarudkar`,
+                        "jobTitle": "Ads Expert & Software Developer",
+                        "url": "https://praveertarudkar.in",
+                        "mainEntityOfPage": `${siteUrl}/authors/praveer-tarudkar`,
                         "sameAs": [
                             "https://praveertarudkar.in",
+                            `${siteUrl}/authors/praveer-tarudkar`,
                             "https://www.linkedin.com/in/praveer-tarudkar-5806a936b",
-                            "https://www.instagram.com/praveer_tarudkar"
+                            "https://github.com/praveertarudkar",
+                            "https://www.instagram.com/praveer_tarudkar",
+                            "https://g.page/r/CVtuuwvx34ADEAI"
                         ]
                     }
                 ],
                 "sameAs": [
                     "https://www.linkedin.com/company/bizleapinc",
                     "https://www.instagram.com/bizleap.in/",
-                    "https://www.facebook.com/bizleap.in/"
+                    "https://www.facebook.com/bizleap.in/",
+                    nagpur.gbpUrl
                 ],
-                "aggregateRating": {
-                    "@type": "AggregateRating",
-                    "ratingValue": "4.9",
-                    "bestRating": "5",
-                    "worstRating": "1",
-                    "reviewCount": "301"
-                },
-                // Empty-ready awards field (add verified award names only; no unverified awards)
-                "award": [],
                 "contactPoint": {
                     "@type": "ContactPoint",
-                    "telephone": "+91 812 812 1004",
+                    "telephone": nagpur.phone,
                     "contactType": "customer service",
-                    "email": "bizleapinc@gmail.com",
+                    "email": BUSINESS_INFO.email,
                     "areaServed": "IN",
-                    "availableLanguage": ["English", "Hindi"]
+                    "availableLanguage": ["English", "Hindi", "Marathi"]
                 }
             },
             {
@@ -141,13 +125,8 @@ const GlobalSchema = () => {
                 "@id": `${siteUrl}/#website`,
                 "url": siteUrl,
                 "name": brandName,
-                "description": "Bizleap is a digital marketing and web development agency helping brands grow online through SEO, modern websites, creative design, and technology-driven solutions.",
-                "publisher": { "@id": `${siteUrl}/#organization` },
-                "potentialAction": {
-                    "@type": "SearchAction",
-                    "target": `${siteUrl}/?s={search_term_string}`,
-                    "query-input": "required name=search_term_string"
-                }
+                "description": "Bizleap is a digital marketing agency in Nagpur, Maharashtra helping businesses grow with SEO, web development, branding, Meta Ads, and AI solutions.",
+                "publisher": { "@id": `${siteUrl}/#organization` }
             },
             {
                 "@type": "Service",

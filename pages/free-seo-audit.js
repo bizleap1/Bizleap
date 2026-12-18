@@ -124,9 +124,6 @@ export default function FreeSeoAuditPage() {
   useEffect(() => {
     if (step !== 3) return;
 
-    setLoadingMsgIndex(0);
-    setProgressPct(12);
-
     const msgTimer = setInterval(() => {
       setLoadingMsgIndex((prev) => (prev + 1) % LOADING_MESSAGES.length);
     }, 4200);
@@ -202,6 +199,8 @@ export default function FreeSeoAuditPage() {
       website: normalizedUrl,
     });
 
+    setLoadingMsgIndex(0);
+    setProgressPct(12);
     setStep(3);
 
     // Send immediate lead capture alert directly to bizleapinc@gmail.com

@@ -9,16 +9,30 @@ import {
 } from "../../data/blogsData";
 import { AUTHORS_DATA, getAuthorSlug } from "../../data/authorsData";
 
+function formatReadableDate(isoValue, fallback = "") {
+  if (!isoValue) return fallback;
+  const parsed = new Date(`${String(isoValue).trim()}T00:00:00Z`);
+  if (Number.isNaN(parsed.getTime())) return fallback || isoValue;
+  return parsed.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 // Maps categories to relevant service pages on the existing Bizleap website
 const CATEGORY_SERVICE_MAP = {
-  "AI & Tech": { label: "AI Integration Services", href: "/" },
+  "AI & Tech": { label: "AI & Automation Services", href: "/aiservices" },
   "SEO & Audits": { label: "SEO & Technical Audits", href: "/seowebsite" },
   "Marketing": { label: "Social Media Marketing", href: "/socialmedia" },
-  "Web Design": { label: "Web Design Services", href: "/" },
+  "Web Design": { label: "UI/UX & Web Design", href: "/webdesign" },
 };
 
 export async function getStaticPaths() {
-  const paths = BLOGS_DATA.map((blog) => ({
+  const source =
+    process.env.NODE_ENV === "production" ? getPublishedBlogs() : BLOGS_DATA;
+  const paths = source.map((blog) => ({
     params: { slug: blog.id },
   }));
   return { paths, fallback: false };
@@ -28,13 +42,21 @@ export async function getStaticProps({ params }) {
   const blog = BLOGS_DATA.find((b) => b.id === params.slug);
   if (!blog) return { notFound: true };
 
-  const authorDetails = AUTHORS_DATA.find((a) => a.name === blog.author) || null;
+  const isPublished = isBlogPublished(blog);
+  if (process.env.NODE_ENV === "production" && !isPublished) {
+    return { notFound: true };
+  }
+
+  const matchesAuthor = (name, author) =>
+    Boolean(name) &&
+    (author.name === name || (author.alternateName && author.alternateName === name));
+
+  const authorDetails = AUTHORS_DATA.find((a) => matchesAuthor(blog.author, a)) || null;
   const authorSlug = getAuthorSlug(blog.author);
   const reviewerDetails = blog.reviewedBy
-    ? AUTHORS_DATA.find((a) => a.name === blog.reviewedBy) || null
+    ? AUTHORS_DATA.find((a) => matchesAuthor(blog.reviewedBy, a)) || null
     : null;
   const reviewerSlug = blog.reviewedBy ? getAuthorSlug(blog.reviewedBy) : null;
-  const isPublished = isBlogPublished(blog);
 
   // Related articles: published articles in the same category, excluding current post
   const relatedBlogs = getPublishedBlogs()
@@ -67,6 +89,14 @@ export default function BlogPost({
   const serviceLink = blog.ctaLink || CATEGORY_SERVICE_MAP[blog.category] || null;
   const datePublished = blog.publishedAt || blog.date;
   const dateModified = blog.updatedAt || blog.publishedAt || blog.date;
+  const formattedUpdatedDate = formatReadableDate(blog.updatedAt, blog.date);
+
+  const authorId =
+    authorDetails?.personId ||
+    (authorSlug ? `https://www.bizleap.in/authors/${authorSlug}#person` : null);
+  const reviewerId =
+    reviewerDetails?.personId ||
+    (reviewerSlug ? `https://www.bizleap.in/authors/${reviewerSlug}#person` : null);
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -80,12 +110,14 @@ export default function BlogPost({
     "image": blog.image || undefined,
     "author": {
       "@type": "Person",
+      ...(authorId && { "@id": authorId }),
       "name": blog.author,
       ...(authorSlug && { "url": `https://www.bizleap.in/authors/${authorSlug}` }),
     },
     ...(blog.reviewedBy && {
       "reviewedBy": {
         "@type": "Person",
+        ...(reviewerId && { "@id": reviewerId }),
         "name": blog.reviewedBy,
         ...(reviewerSlug && { "url": `https://www.bizleap.in/authors/${reviewerSlug}` }),
       },
@@ -116,7 +148,7 @@ export default function BlogPost({
         <title key="title">{blog.metaTitle || `${blog.title} | Bizleap Blog`}</title>
         <meta name="description" key="description" content={blog.metaDescription || blog.description} />
         <link rel="canonical" href={canonicalUrl} />
-        {!isPublished && <meta name="robots" content="noindex, nofollow" />}
+        {!isPublished && <meta name="robots" content="noindex, nofollow" key="robots" />}
 
         {/* Open Graph */}
         <meta property="og:type" content="article" key="og:type" />
@@ -135,29 +167,33 @@ export default function BlogPost({
         <meta name="twitter:description" content={blog.metaDescription || blog.description} key="twitter:description" />
         {blog.image && <meta name="twitter:image" content={blog.image} key="twitter:image" />}
 
-        {/* Structured Data */}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+        {/* Structured Data (published articles only — keep drafts clean) */}
+        {isPublished && (
+          <>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+          </>
+        )}
       </Head>
 
       <main className="min-h-screen bg-[#0a0a0a] text-white">
         <div className="w-full">
           {/* Hero Image */}
-          <div className="relative w-full h-[55vh] md:h-[75vh] overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/50 to-[#0a0a0a] z-10" />
+          <div className="relative w-full min-h-[55vh] md:min-h-[75vh] overflow-hidden flex flex-col justify-end">
+            <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/50 to-[#0a0a0a] z-10 pointer-events-none" />
             {blog.image ? (
               <img
                 src={blog.image}
                 alt={blog.title}
                 decoding="async"
-                className="w-full h-full object-cover object-center"
+                className="absolute inset-0 w-full h-full object-cover object-center"
               />
             ) : (
-              <div className="w-full h-full bg-gradient-to-br from-neutral-900 to-neutral-800" />
+              <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-neutral-900 to-neutral-800" />
             )}
 
             {/* Hero overlay */}
-            <div className="absolute inset-0 z-20 flex flex-col justify-end px-6 md:px-12 lg:px-24 pb-20 md:pb-28 max-w-[1400px] mx-auto w-full">
+            <div className="relative z-20 flex flex-col justify-end px-6 md:px-12 lg:px-24 pt-32 md:pt-36 pb-16 md:pb-28 max-w-[1400px] mx-auto w-full">
               {/* Breadcrumb */}
               <nav aria-label="Breadcrumb" className="mb-6">
                 <ol className="flex items-center gap-2 text-sm text-neutral-400">
@@ -213,7 +249,7 @@ export default function BlogPost({
                 {blog.updatedAt && (
                   <>
                     <span className="text-neutral-500">·</span>
-                    <span>Updated {blog.date}</span>
+                    <span>Updated {formattedUpdatedDate}</span>
                   </>
                 )}
               </p>
@@ -239,7 +275,7 @@ export default function BlogPost({
                     {authorDetails?.image ? (
                       <img src={authorDetails.image} alt={`Profile photo of ${blog.author}`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                     ) : (
-                      <span>{blog.author.split(" ").map((n) => n[0]).join("")}</span>
+                      <span>{blog.author.replace(/\(.*?\)/g, "").trim().split(/\s+/).slice(0, 2).map((n) => n[0]).join("")}</span>
                     )}
                   </div>
                   <div>
@@ -252,7 +288,7 @@ export default function BlogPost({
                 /* Author not in approved registry — display name only, no link */
                 <div className="flex items-center gap-4">
                   <div className="w-14 h-14 rounded-full bg-neutral-800 flex items-center justify-center text-neutral-500 font-black text-xl shrink-0">
-                    {blog.author.split(" ").map((n) => n[0]).join("")}
+                    {blog.author.replace(/\(.*?\)/g, "").trim().split(/\s+/).slice(0, 2).map((n) => n[0]).join("")}
                   </div>
                   <div>
                     <p className="text-xs text-neutral-500 uppercase tracking-widest font-semibold mb-1">Written By</p>
@@ -318,12 +354,20 @@ export default function BlogPost({
             <article className="flex-1 order-1 lg:order-2">
               <div className="bg-[#111]/80 backdrop-blur-3xl border border-white/10 rounded-[2rem] md:rounded-[3rem] p-8 md:p-14 lg:p-16 shadow-[0_30px_100px_-15px_rgba(0,0,0,0.8)]">
                 {!isPublished && (
-                  <div className="mb-8 p-4 sm:p-5 rounded-xl bg-amber-500/10 border border-[#FFC000]/40 text-sm text-amber-100">
-                    <strong className="text-[#FFC000] uppercase tracking-wider text-xs block mb-1">
-                      Draft Guide · Noindex Enabled
+                  <div className="mb-8 p-4 sm:p-5 rounded-xl bg-amber-500/10 border border-[#FFC000]/40 text-sm text-amber-100 space-y-2">
+                    <strong className="text-[#FFC000] uppercase tracking-wider text-xs block">
+                      Unpublished Editorial Draft · Noindex Enabled · Pending Human Approval
                     </strong>
-                    This guide contains <code>[TODO]</code> price placeholders and is set to{" "}
-                    <code>noindex, nofollow</code> and excluded from the sitemap and public listings until verified figures are filled.
+                    <p>
+                      This draft is set to <code>noindex, nofollow</code> and excluded from the sitemap, navigation, blog listings, schema lists, and related links until verification and explicit human approval.
+                    </p>
+                    {Array.isArray(blog.draftApprovalRequirements) && blog.draftApprovalRequirements.length > 0 && (
+                      <ul className="list-disc pl-5 text-xs sm:text-sm text-amber-100/90 space-y-1 pt-1">
+                        {blog.draftApprovalRequirements.map((req, rIdx) => (
+                          <li key={rIdx}>{req}</li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 )}
 
@@ -376,21 +420,23 @@ export default function BlogPost({
                         </div>
                       ))}
                     </div>
-                    {/* FAQ Schema — only rendered when FAQs are visibly on page */}
-                    <script
-                      type="application/ld+json"
-                      dangerouslySetInnerHTML={{
-                        __html: JSON.stringify({
-                          "@context": "https://schema.org",
-                          "@type": "FAQPage",
-                          "mainEntity": blog.faqs.map((faq) => ({
-                            "@type": "Question",
-                            "name": faq.question,
-                            "acceptedAnswer": { "@type": "Answer", "text": faq.answer },
-                          })),
-                        }),
-                      }}
-                    />
+                    {/* FAQ Schema — only rendered on published articles when FAQs are visible */}
+                    {isPublished && (
+                      <script
+                        type="application/ld+json"
+                        dangerouslySetInnerHTML={{
+                          __html: JSON.stringify({
+                            "@context": "https://schema.org",
+                            "@type": "FAQPage",
+                            "mainEntity": blog.faqs.map((faq) => ({
+                              "@type": "Question",
+                              "name": faq.question,
+                              "acceptedAnswer": { "@type": "Answer", "text": faq.answer },
+                            })),
+                          }),
+                        }}
+                      />
+                    )}
                   </section>
                 )}
 
@@ -407,6 +453,40 @@ export default function BlogPost({
                     >
                       Learn More →
                     </Link>
+                  </div>
+                )}
+
+                {Array.isArray(blog.relatedCaseStudies) && blog.relatedCaseStudies.length > 0 && (
+                  <div className="mt-5 flex flex-wrap items-center gap-2">
+                    <span className="text-xs uppercase tracking-wider text-neutral-400 font-semibold mr-1">
+                      Related case studies:
+                    </span>
+                    {blog.relatedCaseStudies.map((cs) => (
+                      <Link
+                        key={cs.href}
+                        href={cs.href}
+                        className="px-3 py-1.5 rounded-full bg-yellow-400/10 border border-yellow-400/25 text-xs text-yellow-200 hover:border-yellow-400 hover:text-yellow-400 transition-colors"
+                      >
+                        {cs.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+
+                {Array.isArray(blog.relevantLandingSlugs) && blog.relevantLandingSlugs.length > 0 && (
+                  <div className="mt-6 flex flex-wrap items-center gap-2">
+                    <span className="text-xs uppercase tracking-wider text-neutral-400 font-semibold mr-1">
+                      Related hubs:
+                    </span>
+                    {blog.relevantLandingSlugs.map((relSlug) => (
+                      <Link
+                        key={relSlug}
+                        href={`/${relSlug}`}
+                        className="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs text-neutral-200 hover:border-yellow-400/50 hover:text-yellow-400 transition-colors"
+                      >
+                        /{relSlug}
+                      </Link>
+                    ))}
                   </div>
                 )}
 

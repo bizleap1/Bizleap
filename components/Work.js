@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { Playfair_Display, Inter } from "next/font/google";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -89,12 +90,14 @@ export default function Work() {
           <div className="flex gap-4">
             <button
               onClick={prevProject}
+              aria-label="Previous project"
               className="w-12 h-12 md:w-14 md:h-14 rounded-full border border-white/20 text-white flex justify-center items-center hover:bg-[#E5A900] hover:text-black hover:border-[#E5A900] transition-all duration-300 group shadow-xl"
             >
               <ChevronLeft className="w-5 h-5 md:w-6 md:h-6 group-hover:-translate-x-1 transition-transform" />
             </button>
             <button
               onClick={nextProject}
+              aria-label="Next project"
               className="w-12 h-12 md:w-14 md:h-14 rounded-full border border-white/20 text-white flex justify-center items-center hover:bg-[#E5A900] hover:text-black hover:border-[#E5A900] transition-all duration-300 group shadow-xl"
             >
               <ChevronRight className="w-5 h-5 md:w-6 md:h-6 group-hover:translate-x-1 transition-transform" />
@@ -102,15 +105,24 @@ export default function Work() {
           </div>
         </div>
 
+        <div className="flex flex-wrap items-center gap-6 mb-10 text-xs sm:text-sm font-semibold">
+          <Link href="/work" className="text-[#E5A900] hover:underline">
+            Explore full client work →
+          </Link>
+          <Link href="/case-studies" className="text-white/80 hover:text-[#E5A900] hover:underline transition-colors">
+            View Meta Ads case studies (ASMA ~12x campaign ROAS, TONI&amp;GUY 193 WhatsApp conversations) →
+          </Link>
+        </div>
+
         {/* ===== Horizontal Slider Module ===== */}
         <div className="relative">
           <AnimatePresence mode="wait">
             <motion.div
               key={current}
-              initial={{ opacity: 0, x: 50 }}
+              initial={{ opacity: 1, x: 16 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -50 }}
-              transition={{ duration: 0.5, ease: "easeOut" }}
+              exit={{ opacity: 0, x: -30 }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
               className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center"
             >
               

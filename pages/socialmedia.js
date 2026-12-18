@@ -9,19 +9,9 @@ import { FiArrowRight, FiArrowUpRight, FiPlay, FiLayers, FiX, FiEye } from "reac
 import { FaInstagram, FaFacebookF, FaLinkedinIn, FaYoutube } from "react-icons/fa6"
 import { Code2, Palette, Search, Settings } from "lucide-react"
 
-// ------------------- Scroll Reveal Component -------------------
-function ScrollReveal({ children, delay = 0, y = 20, duration = 0.5, className = "" }) {
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -20px 0px" }}
-      transition={{ delay, duration, ease: [0.25, 0.1, 0.25, 1.0] }}
-    >
-      {children}
-    </motion.div>
-  )
+// ------------------- Scroll Reveal Component (SSR-visible) -------------------
+function ScrollReveal({ children, className = "" }) {
+  return <div className={className}>{children}</div>
 }
 
 
@@ -284,7 +274,7 @@ export default function SocialMediaMarketingService() {
         <meta
           name="description"
           key="description"
-          content="We plan, create and manage social content that gives your brand a clear voice. Stop the scroll and start a conversation with Bizleap's social media services."
+          content="Grow engagement and enquiries with Bizleap's social media marketing services: Instagram Reels production, editorial calendars, and Click-to-WhatsApp Meta Ads."
         />
         <meta name="keywords" content="social media marketing, Instagram management, content creation, social strategy, paid social campaigns" />
         <link rel="canonical" href="https://www.bizleap.in/socialmedia" />
@@ -293,7 +283,7 @@ export default function SocialMediaMarketingService() {
         <meta property="og:title" content="Social Media Marketing Services | Bizleap" key="og:title" />
         <meta
           property="og:description"
-          content="We plan, create and manage social content that gives your brand a clear voice. Stop the scroll and start a conversation."
+          content="Grow engagement and enquiries with Bizleap's social media marketing services: Instagram Reels production, editorial calendars, and Click-to-WhatsApp Meta Ads."
           key="og:description"
         />
         <meta property="og:url" content="https://www.bizleap.in/socialmedia" key="og:url" />
@@ -301,7 +291,7 @@ export default function SocialMediaMarketingService() {
         <meta name="twitter:title" content="Social Media Marketing Services | Bizleap" key="twitter:title" />
         <meta
           name="twitter:description"
-          content="We plan, create and manage social content that gives your brand a clear voice. Stop the scroll and start a conversation."
+          content="Grow engagement and enquiries with Bizleap's social media marketing services: Instagram Reels production, editorial calendars, and Click-to-WhatsApp Meta Ads."
           key="twitter:description"
         />
         <script
@@ -375,8 +365,8 @@ export default function SocialMediaMarketingService() {
 
               <ScrollReveal delay={0.1}>
                 <h1 className={`font-serif text-5xl sm:text-6xl lg:text-[72px] font-bold tracking-tight text-white leading-[1.08] mb-6 font-[family-name:var(--font-playfair)]`}>
-                  Stop the scroll.<br />
-                  Start a<br />
+                  Stop the scroll.{" "}<br />
+                  Start a{" "}<br />
                   <span className="font-serif italic font-medium text-[#FFC000]">conversation.</span>
                 </h1>
               </ScrollReveal>
@@ -993,6 +983,102 @@ export default function SocialMediaMarketingService() {
               ))}
             </div>
 
+          </div>
+        </section>
+
+        {/* Verified Case Studies & Performance Ads Proof */}
+        <section className="py-16 px-6 sm:px-8 lg:px-12 bg-[#07080B] border-t border-white/5">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+              <div className="max-w-2xl">
+                <span className="text-xs sm:text-sm font-semibold tracking-[0.25em] text-[#FFC000] uppercase font-sans block mb-3">
+                  VERIFIED CAMPAIGN OUTCOMES
+                </span>
+                <h2 className={`font-serif text-3xl sm:text-4xl font-bold text-white leading-tight font-[family-name:var(--font-playfair)]`}>
+                  Real social &amp; Meta Ads results across Maharashtra
+                </h2>
+              </div>
+              <div className="flex flex-wrap gap-2.5 font-sans">
+                <Link
+                  href="/case-studies"
+                  className="px-4 py-2.5 rounded-lg bg-[#FFC000] text-black text-xs sm:text-sm font-semibold hover:bg-[#ffcf33] transition-colors"
+                >
+                  View All Case Studies
+                </Link>
+                <Link
+                  href="/meta-ads-agency-in-nagpur"
+                  className="px-4 py-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-gray-200 hover:border-[#FFC000]/50 hover:text-[#FFC000] transition-colors"
+                >
+                  Meta Ads Agency in Nagpur
+                </Link>
+                <Link
+                  href="/ppc-advertising-agency"
+                  className="px-4 py-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-gray-200 hover:border-[#FFC000]/50 hover:text-[#FFC000] transition-colors"
+                >
+                  PPC Advertising
+                </Link>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 font-sans">
+              {[
+                {
+                  slug: "asma-education-meta-ads",
+                  client: "ASMA (Nagpur)",
+                  metric: "~12x Campaign ROAS",
+                  detail: "₹16,854 ad spend in the Nov 2026 campaign drove 22 walk-ins and 5 admissions (~₹2,00,000 course revenue).",
+                },
+                {
+                  slug: "toni-and-guy-salon-meta-ads",
+                  client: "TONI&GUY Nagpur",
+                  metric: "193 WhatsApp Chats",
+                  detail: "193 WhatsApp booking conversations initiated in one month at ₹6,097 total spend (₹4.55 per conversation on Back Facial reels).",
+                },
+                {
+                  slug: "tifstay-lead-generation",
+                  client: "Tifstay",
+                  metric: "192 Leads / 8 Days",
+                  detail: "₹21.53 overall CPL incl. GST, with the student ad set converting at ₹17.95 CPL.",
+                },
+                {
+                  slug: "suko-d2c-fashion-meta-ads",
+                  client: "SUKO (D2C)",
+                  metric: "1.42 Lakh Reach",
+                  detail: "1.67 lakh impressions and 39 high-intent buyer conversations at 2.09% CTR.",
+                },
+              ].map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/case-studies/${item.slug}`}
+                  className="group p-6 rounded-2xl bg-[#0B0D12] border border-white/10 hover:border-[#FFC000]/45 transition-colors flex flex-col justify-between"
+                >
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-gray-400 block mb-1.5">
+                      {item.client}
+                    </span>
+                    <div className="text-2xl font-bold text-[#FFC000] mb-2">{item.metric}</div>
+                    <p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-4">
+                      {item.detail}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white group-hover:text-[#FFC000] transition-colors">
+                    Read breakdown <FiArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+
+            <p className="mt-6 text-xs sm:text-sm text-gray-400 font-sans">
+              Meta Ads campaigns at Bizleap are led by{" "}
+              <Link href="/authors/praveer-tarudkar" className="text-[#FFC000] hover:underline font-medium">
+                Praveer Tarudkar
+              </Link>{" "}
+              alongside our organic{" "}
+              <Link href="/social-media-marketing-agency" className="text-gray-200 hover:text-[#FFC000] underline decoration-white/20 underline-offset-4">
+                social media creative &amp; community management team
+              </Link>
+              .
+            </p>
           </div>
         </section>
 

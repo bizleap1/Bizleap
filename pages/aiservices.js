@@ -148,14 +148,14 @@ export default function AIServicesPage() {
     <>
       <Head>
         <title key="title">AI Automation &amp; Chatbot Services for Business | Bizleap</title>
-        <meta name="description" content="Unlock the potential of Artificial Intelligence with Bizleap. We provide Generative AI, Automation, and Custom AI solutions for modern businesses." key="description" />
+        <meta name="description" content="Deploy custom AI chatbots, LLM workflows, and automated lead-routing systems built by Bizleap to streamline operations and accelerate business response times." key="description" />
         <meta name="keywords" content="artificial intelligence, generative ai, custom llm, ai automation, bizleap ai" />
         <link rel="canonical" href="https://www.bizleap.in/aiservices" />
         <meta property="og:title" content="AI Automation &amp; Chatbot Services for Business | Bizleap" key="og:title" />
-        <meta property="og:description" content="Unlock the potential of Artificial Intelligence with Bizleap. We provide Generative AI, Automation, and Custom AI solutions for modern businesses." key="og:description" />
+        <meta property="og:description" content="Deploy custom AI chatbots, LLM workflows, and automated lead-routing systems built by Bizleap to streamline operations and accelerate business response times." key="og:description" />
         <meta property="og:url" content="https://www.bizleap.in/aiservices" key="og:url" />
         <meta name="twitter:title" content="AI Automation &amp; Chatbot Services for Business | Bizleap" key="twitter:title" />
-        <meta name="twitter:description" content="Unlock the potential of Artificial Intelligence with Bizleap. We provide Generative AI, Automation, and Custom AI solutions for modern businesses." key="twitter:description" />
+        <meta name="twitter:description" content="Deploy custom AI chatbots, LLM workflows, and automated lead-routing systems built by Bizleap to streamline operations and accelerate business response times." key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -208,8 +208,8 @@ export default function AIServicesPage() {
                 </ScrollReveal>
                 <ScrollReveal delay={0.1}>
                   <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-[1.1] tracking-tight">
-                    Build Smarter.<br />
-                    Automate Faster.<br />
+                    Build Smarter.{" "}<br />
+                    Automate Faster.{" "}<br />
                     <span className="font-serif italic font-medium text-yellow-500">Grow with AI.</span>
                   </h1>
                 </ScrollReveal>
@@ -826,6 +826,53 @@ export default function AIServicesPage() {
 
 
   
+      {/* AI Strategy & Regional Integration */}
+      <section className="py-14 px-6 sm:px-8 lg:px-12 bg-[#07080B] border-t border-white/[0.06] relative z-10">
+        <div className="max-w-7xl mx-auto rounded-2xl bg-[#0B0D12] border border-white/[0.08] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="max-w-2xl">
+            <span className="text-xs font-bold tracking-[0.22em] text-[#FFC000] uppercase block mb-2">
+              APPLIED AI ARCHITECTURE
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">
+              Connect AI workflows with full-funnel growth &amp; lead systems
+            </h2>
+            <p className="text-sm text-gray-400 leading-relaxed">
+              Our automation engineering and LLM integrations are directed by{" "}
+              <Link href="/authors/kaushal-b" className="text-[#FFC000] hover:underline font-medium">
+                Kaushal B
+              </Link>{" "}
+              for growth-focused teams across Maharashtra and beyond.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2.5">
+            <Link
+              href="/digital-strategy-company"
+              className="px-4 py-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-gray-200 hover:border-[#FFC000]/50 hover:text-[#FFC000] transition-colors"
+            >
+              Digital Strategy Company
+            </Link>
+            <Link
+              href="/digital-marketing-agency-for-startups-and-smes-maharashtra"
+              className="px-4 py-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-gray-200 hover:border-[#FFC000]/50 hover:text-[#FFC000] transition-colors"
+            >
+              Startups &amp; SMEs Growth
+            </Link>
+            <Link
+              href="/blogs/generative-ai-enterprise"
+              className="px-4 py-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-gray-200 hover:border-[#FFC000]/50 hover:text-[#FFC000] transition-colors"
+            >
+              Enterprise Generative AI Guide
+            </Link>
+            <Link
+              href="/blogs/automating-growth-ai-marketing"
+              className="px-4 py-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-gray-200 hover:border-[#FFC000]/50 hover:text-[#FFC000] transition-colors"
+            >
+              AI Inbound Automation Playbook
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Beyond AI Services Section */}
       <section className="py-20 lg:py-28 px-6 sm:px-8 lg:px-12 bg-[#0a0a0c] border-t border-white/5 relative z-10">
         <div className="max-w-7xl mx-auto">

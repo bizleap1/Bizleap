@@ -297,14 +297,14 @@ export default function WebDesignService() {
     <>
       <Head>
         <title key="title">Website Design &amp; Development Services | Bizleap</title>
-        <meta name="description" content="Bizleap crafts intuitive, visually stunning websites and applications. Our user-centered UI/UX design approach ensures every decision drives engagement." key="description" />
+        <meta name="description" content="Custom UI/UX and Next.js website design services built by Bizleap for fast mobile performance, clear conversion pathways, and scalable business platforms." key="description" />
         <meta name="keywords" content="web design Nagpur, ui ux design agency, custom website development" />
         <link rel="canonical" href="https://www.bizleap.in/webdesign" />
         <meta property="og:title" content="Website Design &amp; Development Services | Bizleap" key="og:title" />
-        <meta property="og:description" content="Bizleap crafts intuitive, visually stunning websites and applications. Our user-centered UI/UX design approach ensures every decision drives engagement." key="og:description" />
+        <meta property="og:description" content="Custom UI/UX and Next.js website design services built by Bizleap for fast mobile performance, clear conversion pathways, and scalable business platforms." key="og:description" />
         <meta property="og:url" content="https://www.bizleap.in/webdesign" key="og:url" />
         <meta name="twitter:title" content="Website Design &amp; Development Services | Bizleap" key="twitter:title" />
-        <meta name="twitter:description" content="Bizleap crafts intuitive, visually stunning websites and applications. Our user-centered UI/UX design approach ensures every decision drives engagement." key="twitter:description" />
+        <meta name="twitter:description" content="Custom UI/UX and Next.js website design services built by Bizleap for fast mobile performance, clear conversion pathways, and scalable business platforms." key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -376,8 +376,8 @@ export default function WebDesignService() {
 
               <ScrollReveal delay={0.1}>
                 <h1 className={`text-5xl sm:text-6xl lg:text-[70px] xl:text-[76px] font-bold tracking-tight text-white leading-[1.08] mb-6 font-[family-name:var(--font-playfair)]`}>
-                  Digital experiences<br />
-                  designed to<br />
+                  Digital experiences{" "}<br />
+                  designed to{" "}<br />
                   <span className="font-serif italic font-medium text-[#FFC000]">work beautifully.</span>
                 </h1>
               </ScrollReveal>
@@ -664,6 +664,53 @@ export default function WebDesignService() {
             </ScrollReveal>
 
             <ProjectsCarousel />
+          </div>
+        </section>
+
+        {/* Conversion Web & Regional Coverage */}
+        <section className="py-14 px-6 sm:px-8 lg:px-16 bg-[#07080B] border-t border-white/[0.06]">
+          <div className="max-w-7xl mx-auto rounded-2xl bg-[#0B0D12] border border-white/[0.08] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 font-sans">
+            <div className="max-w-2xl">
+              <span className="text-xs font-bold tracking-[0.22em] text-[#FFC000] uppercase block mb-2">
+                DESIGN, SPEED &amp; CONVERSION
+              </span>
+              <h2 className={`text-2xl sm:text-3xl font-bold text-white mb-2 font-[family-name:var(--font-playfair)]`}>
+                Pair high-converting web design with technical SEO &amp; brand systems
+              </h2>
+              <p className="text-sm text-gray-400 leading-relaxed">
+                Explore B2B web conversion frameworks overseen by{" "}
+                <Link href="/authors/akshat-soni" className="text-[#FFC000] hover:underline font-medium">
+                  Akshat Soni
+                </Link>{" "}
+                alongside our full-funnel digital teams in Nagpur and Maharashtra.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              <Link
+                href="/ecommerce-digital-marketing-agency"
+                className="px-4 py-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-gray-200 hover:border-[#FFC000]/50 hover:text-[#FFC000] transition-colors"
+              >
+                E-Commerce Solutions
+              </Link>
+              <Link
+                href="/digital-marketing-agency-in-nagpur"
+                className="px-4 py-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-gray-200 hover:border-[#FFC000]/50 hover:text-[#FFC000] transition-colors"
+              >
+                Nagpur Studio
+              </Link>
+              <Link
+                href="/blogs/anatomy-high-converting-web-design"
+                className="px-4 py-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-gray-200 hover:border-[#FFC000]/50 hover:text-[#FFC000] transition-colors"
+              >
+                B2B Web Design Guide
+              </Link>
+              <Link
+                href="/blogs/psychology-of-conversions-ui-ux"
+                className="px-4 py-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-gray-200 hover:border-[#FFC000]/50 hover:text-[#FFC000] transition-colors"
+              >
+                UI/UX Conversion Psychology
+              </Link>
+            </div>
           </div>
         </section>
 

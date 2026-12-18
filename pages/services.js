@@ -58,7 +58,7 @@ export default function ServicesPage() {
         <title key="title">Digital Marketing &amp; Technology Services | Bizleap</title>
         <meta
           name="description"
-          content="Bizleap offers digital marketing, web development, branding, SEO, and creative services designed to help businesses grow and succeed online."
+          content="Explore Bizleap's full-stack services in Nagpur and Maharashtra: technical SEO, Meta & Google Ads, custom websites, brand identity design, and AI automation."
           key="description"
         />
         <meta name="keywords" content="bizleap services, seo web design branding Nagpur" />
@@ -66,14 +66,14 @@ export default function ServicesPage() {
         <meta property="og:title" content="Digital Marketing &amp; Technology Services | Bizleap" key="og:title" />
         <meta
           property="og:description"
-          content="Bizleap offers digital marketing, web development, branding, SEO, and creative services designed to help businesses grow and succeed online."
+          content="Explore Bizleap's full-stack services in Nagpur and Maharashtra: technical SEO, Meta & Google Ads, custom websites, brand identity design, and AI automation."
           key="og:description"
         />
         <meta property="og:url" content="https://www.bizleap.in/services" key="og:url" />
         <meta name="twitter:title" content="Digital Marketing &amp; Technology Services | Bizleap" key="twitter:title" />
         <meta
           name="twitter:description"
-          content="Bizleap offers digital marketing, web development, branding, SEO, and creative services designed to help businesses grow and succeed online."
+          content="Explore Bizleap's full-stack services in Nagpur and Maharashtra: technical SEO, Meta & Google Ads, custom websites, brand identity design, and AI automation."
           key="twitter:description"
         />
       </Head>
@@ -113,7 +113,7 @@ export default function ServicesPage() {
               </div>
 
               <motion.h1
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 1, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
                 className={`text-3xl sm:text-5xl md:text-[68px] lg:text-[80px] font-bold leading-[1.12] md:leading-[1.05] tracking-tight text-white max-w-[900px] ${playfair.className}`}
@@ -123,7 +123,7 @@ export default function ServicesPage() {
               </motion.h1>
 
               <motion.div
-                initial={{ opacity: 0 }}
+                initial={{ opacity: 1 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.1 }}
                 className="mt-4 sm:mt-6 md:mt-8 max-w-xl"
@@ -157,7 +157,7 @@ export default function ServicesPage() {
                   {/* TEXT COLUMN */}
                   <div className="w-full lg:w-[46%] flex flex-col justify-center">
                     <motion.div
-                      initial={{ opacity: 0, y: 15 }}
+                      initial={{ opacity: 1, y: 10 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: "0px" }}
                       transition={{ duration: 0.5, ease: "easeOut" }}
@@ -197,7 +197,7 @@ export default function ServicesPage() {
                       {service.features.map((feature, fIndex) => (
                         <motion.div
                           key={feature.name}
-                          initial={{ opacity: 0, y: 10 }}
+                          initial={{ opacity: 1, y: 8 }}
                           whileInView={{ opacity: 1, y: 0 }}
                           viewport={{ once: true, margin: "0px" }}
                           transition={{ duration: 0.4, delay: fIndex * 0.05 }}
@@ -224,23 +224,38 @@ export default function ServicesPage() {
                     </div>
 
                     {/* Action Button */}
-                    <div>
-                      <Link
-                        href={service.url}
-                        target={service.url.startsWith("http") ? "_blank" : undefined}
-                        rel={service.url.startsWith("http") ? "noopener noreferrer" : undefined}
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#FFC000] hover:bg-[#ffcd33] active:scale-[0.98] text-black font-semibold text-sm transition-all duration-300 shadow-lg shadow-yellow-500/10 hover:shadow-yellow-500/25 cursor-pointer text-center group"
-                      >
-                        <span>View details</span>
-                        <span className="text-base font-bold leading-none transition-transform duration-300 group-hover:translate-x-1">→</span>
-                      </Link>
+                    <div className="space-y-4">
+                      <div>
+                        <Link
+                          href={service.url}
+                          target={service.url.startsWith("http") ? "_blank" : undefined}
+                          rel={service.url.startsWith("http") ? "noopener noreferrer" : undefined}
+                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#FFC000] hover:bg-[#ffcd33] active:scale-[0.98] text-black font-semibold text-sm transition-all duration-300 shadow-lg shadow-yellow-500/10 hover:shadow-yellow-500/25 cursor-pointer text-center group"
+                        >
+                          <span>View details</span>
+                          <span className="text-base font-bold leading-none transition-transform duration-300 group-hover:translate-x-1">→</span>
+                        </Link>
+                      </div>
+                      {Array.isArray(service.secondaryLinks) && service.secondaryLinks.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-gray-400">
+                          {service.secondaryLinks.map((subLink) => (
+                            <Link
+                              key={subLink.href}
+                              href={subLink.href}
+                              className="hover:text-[#FFC000] underline decoration-white/20 underline-offset-4 transition-colors"
+                            >
+                              {subLink.label}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
 
                   {/* DESKTOP IMAGE COLUMN (hidden on mobile, visible on lg) */}
                   <div className="hidden lg:flex w-full lg:w-[54%] items-center justify-center">
                     <motion.div
-                      initial={{ opacity: 0, scale: 0.98 }}
+                      initial={{ opacity: 1, scale: 0.99 }}
                       whileInView={{ opacity: 1, scale: 1 }}
                       viewport={{ once: true, margin: "0px" }}
                       transition={{ duration: 0.6 }}
@@ -260,6 +275,42 @@ export default function ServicesPage() {
             );
           })}
         </div>
+
+        {/* Regional Growth Hubs & Proof Links */}
+        <section className="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-[60px] lg:px-[72px] py-14 border-t border-[#1a1a1a]">
+          <div className="rounded-2xl bg-[#0B0D12] border border-white/10 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="max-w-xl">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFC000] block mb-2">
+                Regional Coverage &amp; Results
+              </span>
+              <h2 className={`text-2xl sm:text-3xl font-bold text-white mb-2 ${playfair.className}`}>
+                Full-stack execution across Nagpur &amp; Maharashtra
+              </h2>
+              <p className="text-sm text-gray-400 leading-relaxed">
+                Explore dedicated regional service hubs and documented campaign outcomes across education, salons, D2C fashion, and B2B platforms.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              {[
+                { label: "Nagpur Agency Hub", href: "/digital-marketing-agency-in-nagpur" },
+                { label: "Maharashtra Hub", href: "/best-digital-marketing-agency-in-maharashtra" },
+                { label: "Pune", href: "/digital-marketing-agency-in-pune" },
+                { label: "Mumbai", href: "/digital-marketing-agency-in-mumbai" },
+                { label: "Vidarbha", href: "/digital-marketing-agency-in-vidarbha" },
+                { label: "Meta Ads Case Studies", href: "/case-studies" },
+                { label: "Free SEO Audit", href: "/free-seo-audit" },
+              ].map((hub) => (
+                <Link
+                  key={hub.href}
+                  href={hub.href}
+                  className="px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-gray-200 hover:border-[#FFC000]/50 hover:text-[#FFC000] transition-colors"
+                >
+                  {hub.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
     </>
   );

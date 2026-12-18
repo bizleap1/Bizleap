@@ -2,6 +2,9 @@
 const nextConfig = {
   reactStrictMode: true,
   skipProxyUrlNormalize: true,
+  outputFileTracingExcludes: {
+    '*': ['./data/**/*.xlsx', 'data/**/*.xlsx', './data/seo-audit-leads.xlsx', 'data/seo-audit-leads.xlsx'],
+  },
   images: {
     qualities: [75],
     remotePatterns: [
@@ -46,6 +49,12 @@ const nextConfig = {
       {
         source: '/indrajit-kshirsagar',
         destination: '/authors/indrajit-kshirsagar',
+        permanent: true,
+      },
+      // Canonical renamed author portrait (JPEG renamed from .png)
+      {
+        source: '/team/praveer.png',
+        destination: '/team/praveer-tarudkar-nagpur.jpg',
         permanent: true,
       },
       // Legacy temporary routes → live destinations (permanent)

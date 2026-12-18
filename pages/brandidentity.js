@@ -19,21 +19,10 @@ function Badge({ children, variant = "secondary", className = "" }) {
   return <span className={`${base} ${colors[variant]} ${className}`}>{children}</span>
 }
 
-// ------------------- InView Scroll Reveal -------------------
-function ScrollReveal({ children, delay = 0, y = 20, duration = 0.5, className = "", as = "div" }) {
-  const Component = as === "li" ? motion.li : motion.div
-
-  return (
-    <Component
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -20px 0px" }}
-      transition={{ delay, duration, ease: [0.25, 0.1, 0.25, 1.0] }}
-    >
-      {children}
-    </Component>
-  )
+// ------------------- InView Scroll Reveal (SSR-visible) -------------------
+function ScrollReveal({ children, className = "", as = "div" }) {
+  const Component = as === "li" ? "li" : "div"
+  return <Component className={className}>{children}</Component>
 }
 
 // ------------------- Deliverable Card -------------------
@@ -357,14 +346,14 @@ export default function BrandIdentityService() {
     <>
       <Head>
         <title key="title">Branding &amp; Logo Design Services | Bizleap</title>
-        <meta name="description" content="Bizleap crafts memorable brand identities that connect emotionally with your audience. From logos to complete brand systems, we build foundations for lasting success." key="description" />
+        <meta name="description" content="Craft recognizable brands with Bizleap's logo design, typography systems, packaging, and comprehensive brand identity guidelines for B2B and D2C teams." key="description" />
         <meta name="keywords" content="brand identity, logo design Nagpur, corporate branding, brand systems" />
         <link rel="canonical" href="https://www.bizleap.in/brandidentity" />
         <meta property="og:title" content="Branding &amp; Logo Design Services | Bizleap" key="og:title" />
-        <meta property="og:description" content="Bizleap crafts memorable brand identities that connect emotionally with your audience. From logos to complete brand systems, we build foundations for lasting success." key="og:description" />
+        <meta property="og:description" content="Craft recognizable brands with Bizleap's logo design, typography systems, packaging, and comprehensive brand identity guidelines for B2B and D2C teams." key="og:description" />
         <meta property="og:url" content="https://www.bizleap.in/brandidentity" key="og:url" />
         <meta name="twitter:title" content="Branding &amp; Logo Design Services | Bizleap" key="twitter:title" />
-        <meta name="twitter:description" content="Bizleap crafts memorable brand identities that connect emotionally with your audience. From logos to complete brand systems, we build foundations for lasting success." key="twitter:description" />
+        <meta name="twitter:description" content="Craft recognizable brands with Bizleap's logo design, typography systems, packaging, and comprehensive brand identity guidelines for B2B and D2C teams." key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -429,7 +418,7 @@ export default function BrandIdentityService() {
 
             <ScrollReveal delay={0.1}>
               <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.08] mb-6">
-                A brand people<br />
+                A brand people{" "}<br />
                 <span className="font-serif italic font-light text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-yellow-400 to-yellow-600">recognise.</span>
               </h1>
             </ScrollReveal>
@@ -788,6 +777,58 @@ export default function BrandIdentityService() {
       </section>
 
       {/* Beyond Identity Services Section */}
+      {/* Brand Strategy, Content & Portfolio Ecosystem */}
+      <section className="py-14 px-6 sm:px-8 lg:px-12 bg-[#07080B] border-t border-white/5">
+        <div className="max-w-7xl mx-auto rounded-2xl bg-[#0B0D12] border border-white/[0.08] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 font-sans">
+          <div className="max-w-2xl">
+            <span className="text-xs font-bold tracking-[0.22em] text-[#FFC000] uppercase block mb-2">
+              STRATEGY, POSITIONING &amp; PROOF
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">
+              Pair visual identity with messaging &amp; market execution
+            </h2>
+            <p className="text-sm text-gray-400 leading-relaxed">
+              Explore our creative direction led by{" "}
+              <Link href="/authors/akshat-soni" className="text-[#FFC000] hover:underline font-medium">
+                Akshat Soni
+              </Link>
+              , D2C identity-to-launch work such as{" "}
+              <Link href="/case-studies/suko-d2c-fashion-meta-ads" className="text-gray-200 hover:text-[#FFC000] underline decoration-white/20 underline-offset-4">
+                SUKO
+              </Link>
+              , and regional brand systems across Maharashtra.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2.5">
+            <Link
+              href="/branding-agency"
+              className="px-4 py-2.5 rounded-lg bg-[#FFC000] text-black text-xs sm:text-sm font-semibold hover:bg-[#ffcf33] transition-colors inline-flex items-center gap-1.5"
+            >
+              <span>Branding Agency</span>
+              <FiArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <Link
+              href="/content-marketing-agency"
+              className="px-4 py-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-gray-200 hover:border-[#FFC000]/50 hover:text-[#FFC000] transition-colors"
+            >
+              Content Marketing
+            </Link>
+            <Link
+              href="/work"
+              className="px-4 py-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-gray-200 hover:border-[#FFC000]/50 hover:text-[#FFC000] transition-colors"
+            >
+              Selected Work
+            </Link>
+            <Link
+              href="/best-digital-marketing-agency-in-maharashtra"
+              className="px-4 py-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-gray-200 hover:border-[#FFC000]/50 hover:text-[#FFC000] transition-colors"
+            >
+              Maharashtra Hub
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section className="py-20 lg:py-28 px-6 sm:px-8 lg:px-12 bg-[#0a0a0c] border-t border-white/5">
         <div className="max-w-7xl mx-auto">
           <ScrollReveal>

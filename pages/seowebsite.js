@@ -7,19 +7,9 @@ import Link from "next/link"
 import ExploreMoreSolutions from "../components/ExploreMoreSolutions"
 import { FiArrowRight, FiArrowUpRight, FiSearch, FiBarChart2, FiTrendingUp, FiGlobe, FiTool, FiTarget, FiZap, FiShield } from "react-icons/fi"
 
-// ------------------- InView Scroll Reveal -------------------
-function ScrollReveal({ children, delay = 0, className = "" }) {
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -20px 0px" }}
-      transition={{ delay, duration: 0.5, ease: [0.25, 0.1, 0.25, 1.0] }}
-    >
-      {children}
-    </motion.div>
-  )
+// ------------------- InView Scroll Reveal (SSR-visible) -------------------
+function ScrollReveal({ children, className = "" }) {
+  return <div className={className}>{children}</div>
 }
 
 
@@ -360,15 +350,15 @@ export default function SEOAuditsService() {
       <Head>
         <title key="title">SEO Services &amp; Website Audits | Bizleap</title>
         <meta name="keywords" content="seo Nagpur, technical seo audit, core web vitals speed audit" />
-        <meta name="description" key="description" content="Improve your search visibility with Bizleap's SEO and website audits covering technical SEO, content, keywords, and backlinks." />
+        <meta name="description" key="description" content="Improve organic rankings with Bizleap's technical SEO services and website audits: Core Web Vitals fixes, schema markup, crawl health, and keyword strategy." />
         <link rel="canonical" href="https://www.bizleap.in/seowebsite" />
         
         {/* Open Graph & Twitter */}
         <meta property="og:title" content="SEO Services &amp; Website Audits | Bizleap" key="og:title" />
-        <meta property="og:description" content="Improve your search visibility with Bizleap's SEO and website audits covering technical SEO, content, keywords, and backlinks." key="og:description" />
+        <meta property="og:description" content="Improve organic rankings with Bizleap's technical SEO services and website audits: Core Web Vitals fixes, schema markup, crawl health, and keyword strategy." key="og:description" />
         <meta property="og:url" content="https://www.bizleap.in/seowebsite" key="og:url" />
         <meta name="twitter:title" content="SEO Services &amp; Website Audits | Bizleap" key="twitter:title" />
-        <meta name="twitter:description" content="Improve your search visibility with Bizleap's SEO and website audits covering technical SEO, content, keywords, and backlinks." key="twitter:description" />
+        <meta name="twitter:description" content="Improve organic rankings with Bizleap's technical SEO services and website audits: Core Web Vitals fixes, schema markup, crawl health, and keyword strategy." key="twitter:description" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -439,7 +429,7 @@ export default function SEOAuditsService() {
 
               <ScrollReveal delay={0.1}>
                 <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[76px] xl:text-[84px] font-bold tracking-tight text-white leading-[1.05] mb-5">
-                  <span className="block font-serif">Be found.</span>
+                  <span className="block font-serif">Be found.</span>{" "}
                   <span className="block font-serif italic text-[#FFC000]">
                     Be chosen.
                   </span>
@@ -1078,6 +1068,53 @@ export default function SEOAuditsService() {
       </section>
 
 
+
+      {/* Local SEO & Technical Authority Coverage */}
+      <section className="py-14 px-6 sm:px-8 lg:px-16 bg-[#07080B] border-t border-white/[0.06] relative z-10">
+        <div className="max-w-7xl mx-auto rounded-2xl bg-[#0B0D12] border border-white/[0.08] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="max-w-2xl">
+            <span className="font-sans text-xs font-bold tracking-[0.22em] text-[#FFC000] uppercase block mb-2">
+              TECHNICAL SEO &amp; LOCAL VISIBILITY
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">
+              Run an instant site diagnostic or explore Nagpur SEO services
+            </h2>
+            <p className="font-sans text-sm text-gray-400 leading-relaxed">
+              Our technical audits pair Core Web Vitals engineering and schema architecture with local search execution led by{" "}
+              <Link href="/authors/indrajit-kshirsagar" className="text-[#FFC000] hover:underline font-medium">
+                Indrajit Kshirsagar
+              </Link>
+              .
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2.5 font-sans">
+            <Link
+              href="/free-seo-audit"
+              className="px-4 py-2.5 rounded-lg bg-[#FFC000] text-black text-xs sm:text-sm font-semibold hover:bg-[#ffcf33] transition-colors"
+            >
+              Run Free SEO Audit
+            </Link>
+            <Link
+              href="/seo-company-in-nagpur"
+              className="px-4 py-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-gray-200 hover:border-[#FFC000]/50 hover:text-[#FFC000] transition-colors"
+            >
+              SEO Company in Nagpur
+            </Link>
+            <Link
+              href="/digital-marketing-agency-in-nagpur"
+              className="px-4 py-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-gray-200 hover:border-[#FFC000]/50 hover:text-[#FFC000] transition-colors"
+            >
+              Nagpur Digital Marketing
+            </Link>
+            <Link
+              href="/blogs/technical-seo-core-web-vitals"
+              className="px-4 py-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-gray-200 hover:border-[#FFC000]/50 hover:text-[#FFC000] transition-colors"
+            >
+              Technical SEO Guide
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Explore More Solutions */}
       <ExploreMoreSolutions currentSlug="seowebsite" />

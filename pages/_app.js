@@ -6,11 +6,42 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import FloatingButtons from "../components/FloatingButtons";
 import GlobalSchema from "../components/GlobalSchema";
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import Lenis from "lenis";
 import { useRouter } from "next/router";
 
 const ANNOUNCEMENT_STORAGE_KEY = "bizleap_seo_bar_dismissed";
+let announcementDismissedFallback = false;
+const announcementListeners = new Set();
+
+function subscribeAnnouncement(listener) {
+  announcementListeners.add(listener);
+  if (typeof window !== "undefined") {
+    window.addEventListener("storage", listener);
+    return () => {
+      announcementListeners.delete(listener);
+      window.removeEventListener("storage", listener);
+    };
+  }
+  return () => {
+    announcementListeners.delete(listener);
+  };
+}
+
+function getAnnouncementDismissedSnapshot() {
+  try {
+    return (
+      announcementDismissedFallback ||
+      window.sessionStorage.getItem(ANNOUNCEMENT_STORAGE_KEY) === "1"
+    );
+  } catch {
+    return announcementDismissedFallback;
+  }
+}
+
+function getAnnouncementDismissedServerSnapshot() {
+  return false;
+}
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -27,25 +58,21 @@ const inter = Inter({
 
 export default function App({ Component, pageProps }) {
   const router = useRouter();
-  const [showAnnouncement, setShowAnnouncement] = useState(true);
-
-  useEffect(() => {
-    try {
-      if (window.sessionStorage.getItem(ANNOUNCEMENT_STORAGE_KEY) === "1") {
-        setShowAnnouncement(false);
-      }
-    } catch {
-      // Ignore storage access errors (e.g. private mode)
-    }
-  }, []);
+  const isAnnouncementDismissed = useSyncExternalStore(
+    subscribeAnnouncement,
+    getAnnouncementDismissedSnapshot,
+    getAnnouncementDismissedServerSnapshot
+  );
+  const showAnnouncement = !isAnnouncementDismissed;
 
   const handleDismissAnnouncement = () => {
-    setShowAnnouncement(false);
     try {
       window.sessionStorage.setItem(ANNOUNCEMENT_STORAGE_KEY, "1");
     } catch {
-      // Ignore storage access errors
+      // Ignore storage access errors (e.g. private mode)
+      announcementDismissedFallback = true;
     }
+    announcementListeners.forEach((listener) => listener());
   };
 
   useEffect(() => {
@@ -90,13 +117,11 @@ export default function App({ Component, pageProps }) {
         <title key="title">Bizleap - The best digital marketing company in Nagpur</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content="Driven by Design. Backed by Results. Bizleap creates thoughtful design and digital experiences that help businesses grow." key="description" />
+        <meta name="robots" content="index, follow" key="robots" />
 
         {/* Geographic Targeting (Nagpur, Maharashtra) */}
         <meta name="geo.region" content="IN-MH" />
         <meta name="geo.placename" content="Nagpur, Maharashtra" />
-        {/* TODO: confirm exact Google Maps pin coordinates for 2 Wardha Road, Sawarkar Nagar, Nagpur 440015 */}
-        <meta name="geo.position" content="21.1180;79.0640" />
-        <meta name="ICBM" content="21.1180, 79.0640" />
 
         {/* Open Graph (Google / WhatsApp / LinkedIn) */}
         <meta property="og:title" content="Bizleap - The best digital marketing company in Nagpur" key="og:title" />

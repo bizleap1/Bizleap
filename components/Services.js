@@ -48,6 +48,11 @@ export const SERVICES_DATA = [
       "Improve your search visibility with practical SEO audits. We identify technical issues, content gaps, and opportunities for organic growth.",
     img: "/service/seo-website-audits.png",
     url: "/seowebsite",
+    secondaryLinks: [
+      { label: "SEO Company in Nagpur", href: "/seo-company-in-nagpur" },
+      { label: "Free SEO Audit", href: "/free-seo-audit" },
+      { label: "Nagpur Marketing Studio", href: "/digital-marketing-agency-in-nagpur" },
+    ],
     features: [
       { name: "Technical SEO", icon: "/service/technical-seo.png" },
       { name: "Keyword Strategy", icon: "/service/keyword-strategy.png" },
@@ -64,6 +69,12 @@ export const SERVICES_DATA = [
       "Build a consistent presence with content that connects. We plan, create, and manage social media campaigns to help your brand reach the right audience.",
     img: "/service/social-media-marketing.png",
     url: "/socialmedia",
+    secondaryLinks: [
+      { label: "Meta Ads Agency in Nagpur", href: "/meta-ads-agency-in-nagpur" },
+      { label: "Social Media Agency", href: "/social-media-marketing-agency" },
+      { label: "PPC Advertising", href: "/ppc-advertising-agency" },
+      { label: "Meta Ads Case Studies", href: "/case-studies" },
+    ],
     features: [
       { name: "Meta Ads", icon: "/service/meta-ads.png" },
       { name: "Instagram Reels", icon: "/service/instagram-reels.png" },
@@ -80,6 +91,10 @@ export const SERVICES_DATA = [
       "From wireframes to polished interfaces, we design intuitive websites and apps with a clear focus on usability and your business goals.",
     img: "/service/development-services.png",
     url: "https://www.bizdevelopment.in/",
+    secondaryLinks: [
+      { label: "UI/UX & Web Design", href: "/webdesign" },
+      { label: "E-Commerce Marketing", href: "/ecommerce-digital-marketing-agency" },
+    ],
     features: [
       { name: "Figma", icon: "/service/figma.png" },
       { name: "Wireframing", icon: "/service/wireframing.png" },
@@ -96,6 +111,11 @@ export const SERVICES_DATA = [
       "Create a consistent brand that people recognise. We design logos, guidelines, and visual assets that bring your identity together across every touchpoint.",
     img: "/service/brand-identity-design.png",
     url: "/brandidentity",
+    secondaryLinks: [
+      { label: "Branding & Strategy Agency", href: "/branding-agency" },
+      { label: "Content Marketing", href: "/content-marketing-agency" },
+      { label: "Selected Client Work", href: "/work" },
+    ],
     features: [
       { name: "Logo Design", icon: "/service/logo-design.png" },
       { name: "Brand Guidelines", icon: "/service/brand-guidelines.png" },
@@ -112,6 +132,11 @@ export const SERVICES_DATA = [
       "We integrate cutting-edge AI into your business workflows — from intelligent chatbots to generative content engines that work while you sleep.",
     img: "/service/Golden wireframe AI hand and network.png",
     url: "/aiservices",
+    secondaryLinks: [
+      { label: "Digital Strategy Company", href: "/digital-strategy-company" },
+      { label: "Startups & SMEs in Maharashtra", href: "/digital-marketing-agency-for-startups-and-smes-maharashtra" },
+      { label: "Maharashtra Growth Hub", href: "/best-digital-marketing-agency-in-maharashtra" },
+    ],
     features: [
       { name: "AI Automation", icon: "bot" },
       { name: "ChatBot Integration", icon: "chat" },
@@ -129,7 +154,7 @@ export default function ServicesSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "0px" }}
           transition={{ duration: 0.6, ease: "easeOut" }}
@@ -168,7 +193,7 @@ export default function ServicesSection() {
                   {/* TEXT COLUMN */}
                   <div className="w-full lg:w-[48%] flex flex-col justify-center">
                     <motion.div
-                      initial={{ opacity: 0, y: 15 }}
+                      initial={{ opacity: 1, y: 10 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: "0px" }}
                       transition={{ duration: 0.5, ease: "easeOut" }}
@@ -208,7 +233,7 @@ export default function ServicesSection() {
                       {service.features.map((feature, fIndex) => (
                         <motion.div
                           key={feature.name}
-                          initial={{ opacity: 0, y: 10 }}
+                          initial={{ opacity: 1, y: 8 }}
                           whileInView={{ opacity: 1, y: 0 }}
                           viewport={{ once: true, margin: "0px" }}
                           transition={{ duration: 0.4, delay: fIndex * 0.05 }}
@@ -235,23 +260,38 @@ export default function ServicesSection() {
                     </div>
 
                     {/* Action Button */}
-                    <div>
-                      <Link
-                        href={service.url}
-                        target={service.url.startsWith("http") ? "_blank" : undefined}
-                        rel={service.url.startsWith("http") ? "noopener noreferrer" : undefined}
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#FFC000] hover:bg-[#ffcd33] active:scale-[0.98] text-black font-semibold text-sm transition-all duration-300 shadow-lg shadow-yellow-500/10 hover:shadow-yellow-500/25 cursor-pointer text-center group"
-                      >
-                        <span>View details</span>
-                        <span className="text-base font-bold leading-none transition-transform duration-300 group-hover:translate-x-1">→</span>
-                      </Link>
+                    <div className="space-y-4">
+                      <div>
+                        <Link
+                          href={service.url}
+                          target={service.url.startsWith("http") ? "_blank" : undefined}
+                          rel={service.url.startsWith("http") ? "noopener noreferrer" : undefined}
+                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#FFC000] hover:bg-[#ffcd33] active:scale-[0.98] text-black font-semibold text-sm transition-all duration-300 shadow-lg shadow-yellow-500/10 hover:shadow-yellow-500/25 cursor-pointer text-center group"
+                        >
+                          <span>View details</span>
+                          <span className="text-base font-bold leading-none transition-transform duration-300 group-hover:translate-x-1">→</span>
+                        </Link>
+                      </div>
+                      {Array.isArray(service.secondaryLinks) && service.secondaryLinks.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-gray-400">
+                          {service.secondaryLinks.map((subLink) => (
+                            <Link
+                              key={subLink.href}
+                              href={subLink.href}
+                              className="hover:text-[#FFC000] underline decoration-white/20 underline-offset-4 transition-colors"
+                            >
+                              {subLink.label}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
 
                   {/* DESKTOP IMAGE COLUMN (hidden on mobile, visible on lg) */}
                   <div className="hidden lg:flex w-full lg:w-[52%] items-center justify-center">
                     <motion.div
-                      initial={{ opacity: 0, scale: 0.98 }}
+                      initial={{ opacity: 1, scale: 0.99 }}
                       whileInView={{ opacity: 1, scale: 1 }}
                       viewport={{ once: true, margin: "0px" }}
                       transition={{ duration: 0.6 }}
